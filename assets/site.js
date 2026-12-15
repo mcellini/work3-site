@@ -1,6 +1,15 @@
 (function () {
-  var META_PIXEL_ID = "1473589161254534";
+  // Meta pixel. The ID is not known yet.
+  // Replace REPLACE_WITH_META_PIXEL_ID with the real pixel ID.
+  // While the value still starts with REPLACE_WITH_, this file must not load
+  // fbevents.js and must not call fbq, even after cookie consent.
+  // Once a real ID is set, the pixel still loads only after Accept.
+  var META_PIXEL_ID = "REPLACE_WITH_META_PIXEL_ID";
   var CONSENT_KEY = "work3-meta-consent";
+
+  function pixelReady() {
+    return !!META_PIXEL_ID && META_PIXEL_ID.indexOf("REPLACE_WITH_") !== 0;
+  }
 
   function consent() {
     try {
@@ -19,6 +28,7 @@
   }
 
   function loadMeta() {
+    if (!pixelReady()) return;
     if (window.__work3Meta) return;
     window.__work3Meta = true;
     !(function (f, b, e, v, n, t, s) {
@@ -45,7 +55,7 @@
     if (window.umami && typeof window.umami.track === "function") {
       window.umami.track(name);
     }
-    if (consent() === "accept" && meta) {
+    if (pixelReady() && consent() === "accept" && meta) {
       loadMeta();
       if (meta === "Lead") window.fbq("track", "Lead");
       else window.fbq("trackCustom", meta);

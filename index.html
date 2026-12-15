@@ -28,9 +28,22 @@
   <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css">
-  <!-- Umami Cloud. Website ID is not in the brief. Replace REPLACE_WITH_UMAMI_WEBSITE_ID
-       after work3.ai is added in Umami. The ID is not a secret. Cookieless: no consent required. -->
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="REPLACE_WITH_UMAMI_WEBSITE_ID"></script>
+  <!-- Umami Cloud, cookieless, no consent required.
+       Matteo has no Umami account yet. REPLACE_WITH_UMAMI_WEBSITE_ID is a placeholder.
+       The script below returns immediately while the ID still starts with REPLACE_WITH_,
+       so cloud.umami.is is not requested and no pageview is sent.
+       When the real website ID exists, replace only that string. The ID is not a secret. -->
+  <script>
+    (function () {
+      var websiteId = "REPLACE_WITH_UMAMI_WEBSITE_ID";
+      if (!websiteId || websiteId.indexOf("REPLACE_WITH_") === 0) return;
+      var script = document.createElement("script");
+      script.defer = true;
+      script.src = "https://cloud.umami.is/script.js";
+      script.setAttribute("data-website-id", websiteId);
+      document.head.appendChild(script);
+    })();
+  </script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Work3", "url": "https://work3.ai/", "email": "hello@work3.ai", "logo": "https://work3.ai/assets/work3-logo.png", "description": "Weekly essays by Matteo Cellini and Andy Spence on how AI, agents and platforms change jobs, companies and careers. 29,873 readers.", "sameAs": ["https://wrk3.substack.com"]}</script>
 </head>
 <body data-page="home">
@@ -94,7 +107,7 @@
       <li><p class="proof-value">29,873</p><p class="proof-label">subscribers</p></li>
       <li><p class="proof-value">43%</p><p class="proof-label">of readers are in the US, followed by Europe and Asia</p></li>
       <li><p class="proof-value">24%</p><p class="proof-label">open rate</p></li>
-      <li><p class="proof-value">2021</p><p class="proof-label">Writing since 2021</p><p class="confirm"><span class="flag">Confirm before launch</span> year</p></li>
+      <li><p class="proof-value">2021</p><p class="proof-label">Writing since 2021</p><p class="confirm"><span class="flag">Confirm before launch</span> Founding year is shown as 2021. The CVs say Work3 started in 2022. The Substack archive&#x27;s first post is 30 June 2021.</p></li>
     </ul>
     <p class="source-note">Workforce Futurist merged into Work3 in March 2025. Source: Work3 media deck, Nov 2026.</p>
   </div>
@@ -241,7 +254,7 @@
       </div>
     </div>
     <h2>Social</h2>
-    <aside class="tbd" role="note"><p class="flag">Still open</p><p>Social profile URLs are not confirmed: LinkedIn, Substack, X, Bluesky, Instagram. Links that are already published are on the About page. No other profiles are shown.</p></aside>
+    <aside class="tbd" role="note"><p class="flag">Still open</p><p>X, Bluesky, Instagram and a YouTube channel URL are not confirmed. LinkedIn and Substack profiles for Matteo and Andy are on the About page.</p></aside>
     <div class="footer-base">
       <p>Sponsored content is always labelled.</p>
       <p><button type="button" class="link-button" id="cookie-settings">Cookie settings</button></p>

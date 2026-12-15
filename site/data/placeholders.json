@@ -1,7 +1,7 @@
 [
   {
     "kind": "confirm",
-    "text": "year"
+    "text": "Founding year is shown as 2021. The CVs say Work3 started in 2022. The Substack archive's first post is 30 June 2021."
   },
   {
     "kind": "tbd",
@@ -21,7 +21,7 @@
   },
   {
     "kind": "tbd",
-    "text": "Social profile URLs are not confirmed: LinkedIn, Substack, X, Bluesky, Instagram. Links that are already published are on the About page. No other profiles are shown."
+    "text": "X, Bluesky, Instagram and a YouTube channel URL are not confirmed. LinkedIn and Substack profiles for Matteo and Andy are on the About page."
   },
   {
     "kind": "confirm",
@@ -29,19 +29,31 @@
   },
   {
     "kind": "tbd",
-    "text": "Matteo's speaker bio in two or three lines, his talk topics, and the languages he speaks in, for example Italian or English"
+    "text": "Portrait of Matteo Cellini. No professional photo is available. A casual 2017 photo and AI-generated portraits are not used."
+  },
+  {
+    "kind": "confirm",
+    "text": "Alkemy title, and whether to name Alkemy. The CVs list the role as 2020 to present, with different titles: Director, AI and Growth Marketing; Director, Digital Marketing; Director, Growth Marketing. A May 2026 podcast description says Chief Marketing Officer."
+  },
+  {
+    "kind": "confirm",
+    "text": "Whether Luiss Business School teaching is current. Two CVs say 2023 to present, one says 2023 to 2025, and one does not list it. A Luiss email of 22 December 2025 still addressed him as Prof. Cellini for the Executive Programme in Managing Artificial Intelligence."
   },
   {
     "kind": "tbd",
-    "text": "portrait of Matteo"
+    "text": "Portrait of Andy. Matteo's slot is on his card: no professional photo is available, and the 2017 photo and AI-generated portraits are not used."
+  },
+  {
+    "kind": "confirm",
+    "text": "UrbeTalks 2022 speaking slot. It is inferred from his slides and from a mention in the event post. Confirm with Matteo before treating the slot as settled."
   },
   {
     "kind": "tbd",
-    "text": "portraits of Andy and Matteo"
+    "text": "Talk titles and descriptions beyond We Make Future 2024 and UrbeTalks 2022. His current talk topics are not in the dossier."
   },
   {
-    "kind": "tbd",
-    "text": "titles and one-line descriptions of Matteo's talks. Until Matteo provides them, this block stays visible."
+    "kind": "confirm",
+    "text": "The Human Cloud episode title says CMO, and the Cosmico description says Chief Marketing Officer di Alkemy. Those titles are not confirmed. See the Alkemy title note above."
   },
   {
     "kind": "confirm",
@@ -201,27 +213,31 @@
   },
   {
     "kind": "tbd",
-    "text": "Matteo to confirm whether the podcast is still active and whether Work3 has its own. The speaker-page URL was not copied into this brief, so it is not linked."
+    "text": "Matteo to confirm whether the Workforce Futurist podcast is still active and whether Work3 has its own. The speaker-page URL was not copied into the brief, so it is not linked."
   },
   {
     "kind": "confirm",
-    "text": "year"
+    "text": "Founding year is shown as 2021. The CVs say Work3 started in 2022. The Substack archive's first post is 30 June 2021, and a July 2023 LinkedIn article says it had been more than a year since launch."
   },
   {
     "kind": "tbd",
-    "text": "Photo of Matteo"
+    "text": "Portrait of Matteo Cellini. No professional photo is available. A casual 2017 photo and AI-generated portraits are not used."
   },
   {
     "kind": "confirm",
-    "text": "the last clause is a voice suggestion, remove if Matteo dislikes it"
+    "text": "Alkemy title, and whether to name Alkemy. The CVs list the role as 2020 to present, with different titles: Director, AI and Growth Marketing; Director, Digital Marketing; Director, Growth Marketing. A May 2026 podcast description says Chief Marketing Officer."
   },
   {
-    "kind": "tbd",
-    "text": "current role, past roles, one fact for credibility, languages"
+    "kind": "confirm",
+    "text": "Whether Luiss Business School teaching is current. Two CVs say 2023 to present, one says 2023 to 2025, and one does not list it. A Luiss email of 22 December 2025 still addressed him as Prof. Cellini for the Executive Programme in Managing Artificial Intelligence."
   },
   {
-    "kind": "tbd",
-    "text": "LinkedIn of Matteo"
+    "kind": "confirm",
+    "text": "Talent Management, Harvard University, 2022, appears only in the April 2026 CV. It is not in the May 2026 CV, so it is not stated here as a credential."
+  },
+  {
+    "kind": "confirm",
+    "text": "Social handles other than LinkedIn and the Work3 Substack profile. X @matteocellini is not confirmed. The personal site matteocellini.is is on one CV and did not respond on 15 December 2026. Bluesky, Instagram and YouTube are not listed."
   },
   {
     "kind": "tbd",
@@ -253,7 +269,7 @@
   },
   {
     "kind": "tbd",
-    "text": "Social URLs: LinkedIn, Substack, X, Bluesky, Instagram."
+    "text": "X, Bluesky, Instagram and a YouTube channel URL are not confirmed. LinkedIn and Substack profiles are on the About page."
   },
   {
     "kind": "confirm",

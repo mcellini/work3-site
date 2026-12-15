@@ -16,10 +16,11 @@ def esc(value):
     return html.escape("" if value is None else str(value), quote=True)
 
 
-def tbd(text):
+def tbd(text, extra_class=""):
     PLACEHOLDERS.append({"kind": "tbd", "text": text})
+    classes = "tbd" + (f" {extra_class}" if extra_class else "")
     return (
-        '<aside class="tbd" role="note"><p class="flag">Still open</p><p>'
+        f'<aside class="{classes}" role="note"><p class="flag">Still open</p><p>'
         + esc(text)
         + "</p></aside>"
     )
@@ -151,9 +152,22 @@ def head(title, description, path, robots=None, og_name="home", json_ld=None):
   <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css">
-  <!-- Umami Cloud. Website ID is not in the brief. Replace REPLACE_WITH_UMAMI_WEBSITE_ID
-       after work3.ai is added in Umami. The ID is not a secret. Cookieless: no consent required. -->
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="REPLACE_WITH_UMAMI_WEBSITE_ID"></script>
+  <!-- Umami Cloud, cookieless, no consent required.
+       Matteo has no Umami account yet. REPLACE_WITH_UMAMI_WEBSITE_ID is a placeholder.
+       The script below returns immediately while the ID still starts with REPLACE_WITH_,
+       so cloud.umami.is is not requested and no pageview is sent.
+       When the real website ID exists, replace only that string. The ID is not a secret. -->
+  <script>
+    (function () {{
+      var websiteId = "REPLACE_WITH_UMAMI_WEBSITE_ID";
+      if (!websiteId || websiteId.indexOf("REPLACE_WITH_") === 0) return;
+      var script = document.createElement("script");
+      script.defer = true;
+      script.src = "https://cloud.umami.is/script.js";
+      script.setAttribute("data-website-id", websiteId);
+      document.head.appendChild(script);
+    }})();
+  </script>
   {ld}
 </head>"""
 
@@ -220,8 +234,8 @@ def footer():
 
 def _footer_html():
     social = tbd(
-        "Social profile URLs are not confirmed: LinkedIn, Substack, X, Bluesky, Instagram. "
-        "Links that are already published are on the About page. No other profiles are shown."
+        "X, Bluesky, Instagram and a YouTube channel URL are not confirmed. "
+        "LinkedIn and Substack profiles for Matteo and Andy are on the About page."
     )
     return f"""<footer class="site-footer band-dark">
   <div class="wrap">

@@ -28,10 +28,23 @@
   <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css">
-  <!-- Umami Cloud. Website ID is not in the brief. Replace REPLACE_WITH_UMAMI_WEBSITE_ID
-       after work3.ai is added in Umami. The ID is not a secret. Cookieless: no consent required. -->
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="REPLACE_WITH_UMAMI_WEBSITE_ID"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "name": "Matteo Cellini", "description": "Writer and operator based in Rome. Writes about AI-native work, agents, careers and skills.", "homeLocation": {"@type": "Place", "name": "Rome"}, "email": "hello@work3.ai", "url": "https://work3.ai/about/", "sameAs": ["https://substack.com/@wrk3"]}, {"@type": "Person", "name": "Andy Spence", "description": "Workforce futurist and keynote speaker.", "email": "hello@work3.ai", "url": "https://work3.ai/about/", "sameAs": ["https://www.linkedin.com/in/andrewspencehrtransformation", "https://substack.com/@workforcefuturist"]}]}</script>
+  <!-- Umami Cloud, cookieless, no consent required.
+       Matteo has no Umami account yet. REPLACE_WITH_UMAMI_WEBSITE_ID is a placeholder.
+       The script below returns immediately while the ID still starts with REPLACE_WITH_,
+       so cloud.umami.is is not requested and no pageview is sent.
+       When the real website ID exists, replace only that string. The ID is not a secret. -->
+  <script>
+    (function () {
+      var websiteId = "REPLACE_WITH_UMAMI_WEBSITE_ID";
+      if (!websiteId || websiteId.indexOf("REPLACE_WITH_") === 0) return;
+      var script = document.createElement("script");
+      script.defer = true;
+      script.src = "https://cloud.umami.is/script.js";
+      script.setAttribute("data-website-id", websiteId);
+      document.head.appendChild(script);
+    })();
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "name": "Matteo Cellini", "description": "Founder of Work3, based in Rome. Writes the newsletter with Andy Spence.", "homeLocation": {"@type": "Place", "name": "Rome"}, "email": "hello@work3.ai", "url": "https://work3.ai/about/", "sameAs": ["https://www.linkedin.com/in/matteocellini", "https://substack.com/@wrk3"]}, {"@type": "Person", "name": "Andy Spence", "description": "Workforce futurist and keynote speaker.", "email": "hello@work3.ai", "url": "https://work3.ai/about/", "sameAs": ["https://www.linkedin.com/in/andrewspencehrtransformation", "https://substack.com/@workforcefuturist"]}]}</script>
 </head>
 <body data-page="about">
 <a class="skip" href="#main">Skip to content</a>
@@ -76,25 +89,41 @@
   <div class="wrap">
     <h1>Two writers and one stubborn question</h1>
     <p class="narrow">Work3 is a weekly newsletter and research project on work after jobs. It started in 2021, and in March 2025 the Workforce Futurist newsletter merged into it. We write for operators, founders, executives, people leaders, policy thinkers and workers who want a sharper map of the transition.</p>
-    <p class="confirm"><span class="flag">Confirm before launch</span> year</p>
+    <p class="confirm"><span class="flag">Confirm before launch</span> Founding year is shown as 2021. The CVs say Work3 started in 2022. The Substack archive&#x27;s first post is 30 June 2021, and a July 2023 LinkedIn article says it had been more than a year since launch.</p>
   </div>
 </section>
 <section class="section surface">
   <div class="wrap grid two">
     <article>
       <h2>Matteo Cellini</h2>
-      <aside class="tbd" role="note"><p class="flag">Still open</p><p>Photo of Matteo</p></aside>
-      <p>Matteo is a writer and operator based in Rome. He writes about AI-native work, agents, careers, skills and the power shifts underneath the future-of-work story, and he distrusts anything that calls itself a revolution.</p>
-      <p class="confirm"><span class="flag">Confirm before launch</span> the last clause is a voice suggestion, remove if Matteo dislikes it</p>
-      <aside class="tbd" role="note"><p class="flag">Still open</p><p>current role, past roles, one fact for credibility, languages</p></aside>
+      <aside class="tbd portrait-slot" role="note"><p class="flag">Still open</p><p>Portrait of Matteo Cellini. No professional photo is available. A casual 2017 photo and AI-generated portraits are not used.</p></aside>
+      <p>Matteo Cellini is the founder of Work3, a weekly newsletter and research project on the future of work that he writes with Andy Spence. He started Work3 from Rome, where he is based.</p>
+      <p>He has worked in digital marketing since 2007, starting as a social media analyst at Yahoo! in London. He then spent seven years at Expedia Group in Rome, first in SEO and social media and later as Director, Performance Marketing, with global responsibility for campaigns in 29+ markets and 12 languages. From 2017 to 2020 he was Chief Marketing and Operations Officer at the startup DayBreakHotels. Since 2020 he has been a marketing director at the consultancy Alkemy, where he led a team of 50+ marketers across 5 markets and designed AI tools for internal use.</p>
+      <p>At Luiss Business School he teaches in the Executive Programme in Managing Artificial Intelligence. He is writing the book Knowledge Capital.</p>
+      <p class="confirm"><span class="flag">Confirm before launch</span> Alkemy title, and whether to name Alkemy. The CVs list the role as 2020 to present, with different titles: Director, AI and Growth Marketing; Director, Digital Marketing; Director, Growth Marketing. A May 2026 podcast description says Chief Marketing Officer.</p>
+      <p class="confirm"><span class="flag">Confirm before launch</span> Whether Luiss Business School teaching is current. Two CVs say 2023 to present, one says 2023 to 2025, and one does not list it. A Luiss email of 22 December 2025 still addressed him as Prof. Cellini for the Executive Programme in Managing Artificial Intelligence.</p>
+      <p class="confirm"><span class="flag">Confirm before launch</span> Talent Management, Harvard University, 2022, appears only in the April 2026 CV. It is not in the May 2026 CV, so it is not stated here as a credential.</p>
+      <h3>Career</h3>
+      <ul>
+        <li>2007 to 2008. Social Media Analyst, Yahoo!, London.</li>
+        <li>2009 to 2013. Head of SEO and Social Media Marketing, Expedia Group, Rome. Joined as a junior SEO specialist and took team leadership after two years.</li>
+        <li>2013 to 2016. Director, Performance Marketing, Expedia Group, Rome. Global responsibility for performance channels in 29+ markets and 12 languages.</li>
+        <li>2017 to 2020. Chief Marketing and Operations Officer, DayBreakHotels, Rome.</li>
+        <li>2020 to present. Marketing director, Alkemy, Rome, leading a team of 50+ marketers across 5 markets.</li>
+        <li>Founder, Work3, Rome. The CVs date this from 2022. This page shows the founding year as 2021, marked above for confirmation.</li>
+      </ul>
+      <h3>Teaching</h3>
+      <p>Luiss Business School, Executive Programme in Managing Artificial Intelligence. The Leadership Lab module is taught in Italian: developing AI products for marketing and putting them into practice. Whether the teaching is current is marked above.</p>
+      <p>Languages: Italian, native or bilingual; English, full professional proficiency; French, limited working proficiency.</p>
       <p>Lens: AI-native work and the post-job economy</p>
       <p>Recurring questions: What replaces jobs, what becomes a skill, and who owns the work graph?</p>
       <h3>Selected essays</h3>
       <ul><li><a href="https://wrk3.substack.com/p/managing-ai-employees">Managing AI Employees</a></li><li><a href="https://wrk3.substack.com/p/the-nonlinear-advantage-and-system">The Nonlinear Advantage and Systems Thinking</a></li><li><a href="https://wrk3.substack.com/p/a-share-of-the-rent">A Share of the Rent</a></li><li><a href="https://wrk3.substack.com/p/excited-unprepared-distrustful-how">Excited, Reformed, Distrustful: How Italy, Spain and the UK Are Betting on AI</a></li></ul>
       <p>Matteo gives talks and runs workshops. <a href="/services/speaking/">Speaking</a></p>
-      <p>LinkedIn <aside class="tbd" role="note"><p class="flag">Still open</p><p>LinkedIn of Matteo</p></aside></p>
+      <p><a href="https://www.linkedin.com/in/matteocellini">LinkedIn</a></p>
       <p><a href="https://substack.com/@wrk3">Substack profile</a></p>
       <p>Contact via <a href="mailto:hello@work3.ai">hello@work3.ai</a></p>
+      <p class="confirm"><span class="flag">Confirm before launch</span> Social handles other than LinkedIn and the Work3 Substack profile. X @matteocellini is not confirmed. The personal site matteocellini.is is on one CV and did not respond on 15 December 2026. Bluesky, Instagram and YouTube are not listed.</p>
     </article>
     <article>
       <h2>Andy Spence</h2>
@@ -172,7 +201,7 @@
       </div>
     </div>
     <h2>Social</h2>
-    <aside class="tbd" role="note"><p class="flag">Still open</p><p>Social profile URLs are not confirmed: LinkedIn, Substack, X, Bluesky, Instagram. Links that are already published are on the About page. No other profiles are shown.</p></aside>
+    <aside class="tbd" role="note"><p class="flag">Still open</p><p>X, Bluesky, Instagram and a YouTube channel URL are not confirmed. LinkedIn and Substack profiles for Matteo and Andy are on the About page.</p></aside>
     <div class="footer-base">
       <p>Sponsored content is always labelled.</p>
       <p><button type="button" class="link-button" id="cookie-settings">Cookie settings</button></p>
