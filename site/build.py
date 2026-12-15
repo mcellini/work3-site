@@ -1,0 +1,1457 @@
+#!/usr/bin/env python3
+"""Build the static Work3 site into the repository root for GitHub Pages.
+
+Does not deploy. A push to main publishes work3.ai, so this only writes files.
+There is no scheduled workflow: a commit to main would go live without a review.
+"""
+
+import json
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+from lib import (
+    PLACEHOLDERS,
+    ROOT,
+    SITE,
+    confirm,
+    essay_card,
+    esc,
+    load_json,
+    page,
+    redirect,
+    subscribe_form,
+    tbd,
+    video_button,
+    write_page,
+)
+
+ESSAYS = load_json("essays.json")
+TOPICS = load_json("topics.json")
+TOPIC_OF = TOPICS.get("map") or {}
+POSTS = ESSAYS["posts"]
+
+
+def bullets(items):
+    return "<ul>" + "".join(f"<li>{esc(item)}</li>" for item in items) + "</ul>"
+
+
+def start_here():
+    rows = [
+        (
+            "Death of Entry Level Jobs",
+            "Are we building a world of work with no way for beginners to begin?",
+            "https://wrk3.substack.com/p/death-of-entry-level-jobs",
+        ),
+        (
+            "The Last Stand of the Corporate Peacock",
+            "Why return-to-office mandates may be less about productivity and more about power, status and old habits refusing to die.",
+            "https://wrk3.substack.com/p/the-last-stand-of-the-corporate-peacock",
+        ),
+        (
+            "The Decentralised Workforce",
+            "How freelancers, creators and one-person empires are reshaping work, wealth and the future of the firm.",
+            "https://wrk3.substack.com/p/the-decentralised-workforce",
+        ),
+        (
+            "The Global Mega Trends Shaping the Future of Work",
+            "A big-picture guide to the forces unbundling jobs, organisations, careers and the social contract.",
+            "https://wrk3.substack.com/p/the-global-mega-trends-shaping-the",
+        ),
+        (
+            "Future of Jobs Report 2025",
+            "What the World Economic Forum's jobs forecast gets right, and where leaders should read it with caution.",
+            "https://wrk3.substack.com/p/future-of-jobs-report-2025",
+        ),
+        (
+            "AI-geism",
+            "Will AI help older workers stay relevant, or become another excuse to write them off?",
+            "https://wrk3.substack.com/p/ai-geism",
+        ),
+    ]
+    items = []
+    for title, text, url in rows:
+        items.append(
+            f'<li><a href="{esc(url)}">{esc(title)}</a>. {esc(text)}</li>'
+        )
+    return "<ol>" + "".join(items) + "</ol>"
+
+
+def proof_strip():
+    return f"""<section class="section-tight">
+  <div class="wrap">
+    <ul class="proof">
+      <li><p class="proof-value">29,873</p><p class="proof-label">subscribers</p></li>
+      <li><p class="proof-value">43%</p><p class="proof-label">of readers are in the US, followed by Europe and Asia</p></li>
+      <li><p class="proof-value">24%</p><p class="proof-label">open rate</p></li>
+      <li><p class="proof-value">2021</p><p class="proof-label">Writing since 2021</p>{confirm("year")}</li>
+    </ul>
+    <p class="source-note">Workforce Futurist merged into Work3 in March 2025. Source: Work3 media deck, Nov 2026.</p>
+  </div>
+</section>"""
+
+
+def questions():
+    cards = [
+        ("The post-job economy", "What happens when the job stops being the default container for income, status and learning?"),
+        ("AI operating systems", "Who owns the layer where work is planned, delegated, done, remembered and measured?"),
+        ("Agentic organizations", "How do companies change when teams of people and agents share the same processes?"),
+        ("Skills and memory", "When execution gets cheap, what stays scarce? Context, taste, judgment and trust, for a start."),
+        ("Labor, power and ownership", "Who benefits when worker knowledge turns into data, automation and platform rent?"),
+        ("Careers after platforms", "How do you build leverage, reputation and resilience in AI-native markets?"),
+    ]
+    html = []
+    for i, (title, text) in enumerate(cards, start=1):
+        html.append(
+            f'<article class="card"><p class="index-no">{i:02d}</p><h3><a href="/articles/">{esc(title)}</a></h3><p>{esc(text)}</p></article>'
+        )
+    return f"""<section class="section surface">
+  <div class="wrap">
+    <h2>Six questions we keep asking</h2>
+    <p class="narrow">The future of work is a bundle of separate markets. Here is the part of it we follow.</p>
+    {tbd("topic slugs. These cards open the essays hub without a topic filter, because posts are not mapped to topics yet.")}
+    <div class="grid three">{''.join(html)}</div>
+  </div>
+</section>"""
+
+
+def service_cards():
+    cards = [
+        ("Speaking", "Keynotes and briefings on work after jobs, agentic organizations and the AI operating system.", "/services/speaking/", "See speaking"),
+        ("Workshops", "Sessions that give a team a shared language for what is changing and what to do next. 60 minutes to a full day.", "/services/workshops/", "See workshops"),
+        ("Advisory", "Strategy for AI-native work: operating model, skills, workflows, organizational memory.", "/services/advisory/", "See advisory"),
+        ("Custom research", "Original research and reports on a question your organization needs answered.", "/services/research/", "See research"),
+    ]
+    html = []
+    for title, text, href, label in cards:
+        html.append(
+            f'<article class="card"><h3>{esc(title)}</h3><p>{esc(text)}</p><p><a href="{href}">{esc(label)}</a></p></article>'
+        )
+    return '<div class="grid two">' + "".join(html) + "</div>"
+
+
+def quotes_block():
+    quotes = [
+        ("Outstanding speculation on the future of work.", "Hung Lee, Recruiting Brainfood"),
+        ("Their thinking is consistently a few years ahead of the vast majority of analysts and consultants in our space.", "David Green, People Analytics leader"),
+        ("A provocational and thoughtful piece of future-projecting.", "Perry Timms"),
+    ]
+    html = []
+    for text, name in quotes:
+        extra = ""
+        if name.startswith("Perry"):
+            extra = confirm("the published quote is longer; use the exact excerpt Matteo prefers")
+        html.append(
+            f'<figure class="card quote"><blockquote><p>{esc(text)}</p></blockquote><figcaption>{esc(name)}</figcaption>{extra}</figure>'
+        )
+    return (
+        '<div class="quote-grid">'
+        + "".join(html)
+        + "</div>"
+        + confirm("permission to reuse each name on the site")
+    )
+
+
+def people_cards():
+    return f"""<div class="grid two">
+    <article class="card person">
+      <h3>Matteo Cellini</h3>
+      <p>Writer and operator based in Rome. Writes about AI-native work, agents, careers and skills.</p>
+      <p><a href="/about/">About Matteo</a></p>
+    </article>
+    <article class="card person">
+      <h3>Andy Spence</h3>
+      <p>Workforce futurist, keynote speaker, 20+ years helping organisations change how they work.</p>
+      <p><a href="/about/">About Andy</a></p>
+    </article>
+  </div>
+  {tbd("portraits of Matteo and Andy")}
+  <p>Both Matteo and Andy give talks and run workshops. <a href="/services/speaking/">Speaking and workshops</a></p>"""
+
+
+def home():
+    latest = []
+    for post in POSTS[:6]:
+        latest.append(essay_card(post, TOPIC_OF.get(post["slug"], "")))
+    body = f"""<section class="hero band-dark">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <h1>The future of work, minus the press release.</h1>
+    <p class="lede">Work3 is a weekly newsletter and research project by Matteo Cellini and Andy Spence. We follow what AI agents, platforms and new ownership models do to jobs, companies and careers, and we skip the part where everything is "transformative."</p>
+    {subscribe_form("Free. One email a week. Unsubscribe whenever you like.", "home-hero")}
+    <p class="button-row"><a class="button secondary" href="/services/">Work with us</a></p>
+  </div>
+</section>
+{proof_strip()}
+{questions()}
+<section class="section">
+  <div class="wrap">
+    <h2>Latest essays</h2>
+    <div class="essay-list">{''.join(latest)}</div>
+    <p><a href="/articles/">All essays</a></p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>If you only read six</h2>
+    <p>These are our most-read essays, picked by the numbers and not by our mood.</p>
+    {start_here()}
+  </div>
+</section>
+<section class="section surface">
+  <div class="wrap">
+    <h2>Four ways to use us</h2>
+    {service_cards()}
+    <p><a href="/contact/">Not sure which fits? Tell us what you're trying to achieve.</a></p>
+    <p>Brands that want to be part of the conversation: see <a href="/partners/">Partnerships</a>.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>What readers say</h2>
+    {quotes_block()}
+  </div>
+</section>
+<section class="section surface">
+  <div class="wrap">
+    <h2>Who is behind this</h2>
+    {people_cards()}
+  </div>
+</section>
+<section class="section band-dark">
+  <div class="wrap">
+    <h2>One email a week. Mostly arguments.</h2>
+    {subscribe_form(form_id="home-end")}
+    <p><a href="/newsletter/#plans">See paid plans</a></p>
+  </div>
+</section>"""
+    org = {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Work3",
+        "url": SITE + "/",
+        "email": "hello@work3.ai",
+        "logo": SITE + "/assets/work3-logo.png",
+        "description": "Weekly essays by Matteo Cellini and Andy Spence on how AI, agents and platforms change jobs, companies and careers. 29,873 readers.",
+        "sameAs": ["https://wrk3.substack.com"],
+    }
+    return page(
+        "Work3: the future of work, without the hype",
+        "Weekly essays by Matteo Cellini and Andy Spence on how AI, agents and platforms change jobs, companies and careers. 29,873 readers.",
+        "",
+        "home",
+        body,
+        og_name="home",
+        json_ld=org,
+        page_id="home",
+    )
+
+
+def services():
+    body = f"""<section class="hero band-dark">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <h1>Work with Work3</h1>
+    <p class="lede">Four ways to put our thinking to work. They draw on the same ideas and ask for different amounts of your calendar.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    {service_cards()}
+  </div>
+</section>
+<section class="section surface">
+  <div class="wrap narrow">
+    <h2>Not sure which fits?</h2>
+    <p>A keynote and a workshop use the same material. The difference is how much your people have to do. Tell us what you want to achieve and we will suggest a route.</p>
+    <p><a class="button" href="/contact/?topic=other">Start a conversation</a></p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap narrow">
+    <h2>Looking to sponsor or co-create content?</h2>
+    <p>That is a different conversation, with editorial rules. See Partnerships.</p>
+    <p><a class="button secondary" href="/partners/">Partnerships</a></p>
+  </div>
+</section>"""
+    return page(
+        "Services: speaking, workshops, advisory, research | Work3",
+        "Keynotes, workshops, advisory and custom research on AI-native work from Matteo Cellini and Andy Spence. Tell us the problem, we suggest a route.",
+        "services",
+        "services",
+        body,
+    )
+
+
+def speaking():
+    andy_talks = [
+        ("Rewriting the Rules of Work (signature keynote)", "The assumptions behind how we hire, manage and organise work are coming undone. Drawing on the global mega trends, the talk connects technology, demographics and changing employment models and shows which assumptions to challenge and which decisions cannot wait."),
+        ("Work After Jobs", "For a century the job has been the building block of organisations and careers. AI is challenging that. What happens when work is organised around tasks, skills and outcomes instead, and who benefits?"),
+        ("The Agentic Organisation", "AI agents can coordinate and carry out work, not only assist. What does that mean for teams, managers and accountability, and who controls the systems through which work gets done?"),
+        ("A Day in the Working Life 2035", "A story-led keynote that makes the future tangible, then brings the audience back to Monday morning."),
+        ("The New Talent Equation", "Your organisation may already have the skills it needs, hidden behind job titles and structures. How can leaders find them, develop people and move talent toward changing priorities?"),
+    ]
+    talk_html = []
+    for title, text in andy_talks:
+        talk_html.append(f"<h3>{esc(title)}</h3><p>{esc(text)}</p>")
+    stages = "Cultivate Talent Summit by Eightfold (London), Corporate Research Forum (Lisbon), Next Learning (Den Bosch), Global Leaders Summit (Istanbul), Global HR Summit (Istanbul), TALiNT Partners (London), Future.Works (Lisbon), Hartmanns Academy (Denmark), NHS, Zoho, UNLEASH, Blockchain Live, TechHR Singapore, large HR conferences in Shanghai and Beijing"
+    body = f"""<section class="hero band-dark">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <h1>Keynotes on the future of work, without the hype</h1>
+    <p class="lede">Most organisations do not have a future of work strategy. They have a collection of assumptions that no longer hold. Our talks help leaders see which ones, and what to do before the next planning cycle.</p>
+    <p><a class="button" href="/contact/?topic=speaking">Discuss your event</a></p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>Two speakers, one argument</h2>
+    <p>Work3 talks are given by Andy Spence and Matteo Cellini, separately or together. Tell us your audience and we suggest who fits.</p>
+    <div class="grid two">
+      <article class="card">
+        <h3>Andy Spence</h3>
+        <p>Andy combines a master's in Cognitive Science and Artificial Intelligence with more than 20 years of helping organisations change how they work. He has 13 years of speaking experience across more than 20 countries. Expect a clear point of view, global data, real transformation stories and a dash of humour.</p>
+        {video_button("oMHWoD5OOYU", "60 seconds at Next Learning 2025")}
+        {confirm("this is the right clip")}
+      </article>
+      <article class="card">
+        <h3>Matteo Cellini</h3>
+        <p>Matteo co-writes Work3 and gives talks and workshops on AI-native work, agents, careers and skills.</p>
+        {tbd("Matteo's speaker bio in two or three lines, his talk topics, and the languages he speaks in, for example Italian or English")}
+        {tbd("portrait of Matteo")}
+        <p><a href="/about/">More about Matteo</a></p>
+      </article>
+    </div>
+    {tbd("portraits of Andy and Matteo")}
+  </div>
+</section>
+<section class="section surface">
+  <div class="wrap narrow">
+    <h2>The question behind the talks</h2>
+    <p>Many leaders ask "How do we implement AI?" There is a bigger question: "What kind of organisation do we want to become?" The talks start there.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>Talks, all adapted to your audience</h2>
+    <h3>Talks by Andy Spence</h3>
+    {''.join(talk_html)}
+    <p>Every talk is tailored, and the best ones leave a room arguing productively over lunch.</p>
+    <h3>Talks by Matteo Cellini</h3>
+    {tbd("titles and one-line descriptions of Matteo's talks. Until Matteo provides them, this block stays visible.")}
+  </div>
+</section>
+<section class="section surface">
+  <div class="wrap">
+    <h2>Formats</h2>
+    {bullets(["Conference keynotes (20 to 45 minutes)", "Executive briefings", "Leadership offsites", "Fireside chats and panels", "Keynote plus workshop, to turn ideas into action"])}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>Selected stages</h2>
+    <p>{esc(stages)}</p>
+    {confirm("list is copied from the published speaker page")}
+    {tbd("image files and permission. Photo strip named in the brief: Next Learning Den Bosch April 2025, RST Forum Shanghai, Global HR Summit Istanbul June 2024. No image files are included.")}
+  </div>
+</section>
+<section class="section surface">
+  <div class="wrap">
+    <h2>What organisers say</h2>
+    <div class="quote-grid">
+      <figure class="card quote"><blockquote><p>Genuinely passionate, and highly professional.</p></blockquote><figcaption>Andy tailored his keynote thoughtfully to our audience, delivered it with calmness and humour, and even visited the venue a day early to prepare. Sam van der Schans, Conference Manager, Next Learning</figcaption></figure>
+      <figure class="card quote"><blockquote><p>A unique ability to understand global trends and connect them to technology.</p></blockquote><figcaption>Our audience was captivated by his insight. Chris Laney, CareerSource Suncoast, State of Talent Conference</figcaption></figure>
+      <figure class="card quote"><blockquote><p>Interesting, to the point, challenging for the traditional business mindset, and engaging.</p></blockquote><figcaption>Aggeliki Korre, Conference Producer, Digi HR Athens</figcaption></figure>
+    </div>
+    {confirm("all three are copied from the published speaker page")}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>Why it works</h2>
+    {bullets([
+        "Grounded in practice. 20+ years in workforce strategy and 30+ transformation programmes, with clients including the NHS, John Lewis Partnership, Novartis and Deloitte.",
+        "Early on AI. An MSc in Cognitive Science and AI in the 1990s, and early published research on blockchain and work alongside Don Tapscott.",
+        "Built to start arguments. The talks challenge common myths about AI and work and send audiences home with questions for their teams, not only slides.",
+        "An audience behind it. The Work3 newsletter has 29,873 subscribers, and 43% of readers are in the US, followed by Europe and Asia.",
+        "Affiliation: Andy is an Adjunct Senior Industry Fellow at RMIT University.",
+    ])}
+    {confirm("all claims copied from the published speaker page")}
+  </div>
+</section>
+<section class="section band-dark">
+  <div class="wrap">
+    <h2>Planning an event?</h2>
+    <p>Send the date, city, audience size and theme, and tell us if you have Andy, Matteo or both in mind. We reply with ideas and availability.</p>
+    <p><a class="button" href="/contact/?topic=speaking">Send an enquiry</a></p>
+    <p>There is no booking calendar. The enquiry form is the only way in.</p>
+    {tbd("PDF does not exist yet. Download the one-sheet (PDF) stays hidden as a file and is shown here as a placeholder.")}
+  </div>
+</section>"""
+    video = {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "60 seconds at Next Learning 2025",
+        "description": "60 seconds at Next Learning 2025",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/oMHWoD5OOYU",
+        "thumbnailUrl": "https://i.ytimg.com/vi/oMHWoD5OOYU/hqdefault.jpg",
+    }
+    return page(
+        "Future of work keynote speakers | Work3",
+        "Keynotes on AI, talent and organisational design without the hype, from Andy Spence and Matteo Cellini. Ask Work3 about a talk for your event.",
+        "services/speaking",
+        "speaking",
+        body,
+        json_ld=video,
+    )
+
+
+def workshops():
+    steps = [
+        "The future of work, minus the myths. What five technology cycles over 250 years teach us about what happens next.",
+        "Five global mega trends, each with signals, analysis and big questions: The Global Talent Reset (from build, buy and borrow to bundle, bots and barter). The Unbundling of Work (from jobs to tasks, from employees to ecosystems). The Human-AI Partnership (rewriting roles in an augmented workplace). The Rise of Self-Organised Teams (the drive for autonomy, flexibility and equity). The New Social Contract for Work (public policy responses to labour market change).",
+        "Table discussions. Each table takes one trend, with a one-page worksheet and scenario cards, dystopian and utopian, to test the impact on its industry, organisation and HR.",
+        "Feedback to the room. A few tables share what they found and the room draws it together.",
+        "Live poll and next steps. Which trend will hit your organisation hardest in the next 5 to 10 years? We vote live, then show how to keep going.",
+    ]
+    body = f"""<section class="hero band-dark">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <h1>Give your team a shared language for work after jobs</h1>
+    <p class="lede">Most organisations do not lack information about the future of work. They lack a way to decide which changes matter and what to do about them. Our workshops combine global research, real examples and structured table discussion, so people leave with shared vocabulary and clear priorities.</p>
+    <p><a class="button" href="/contact/?topic=workshop">Request a proposal</a></p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>Evolve or Endure? Designing a future-fit organisation</h2>
+    <p class="narrow">A fast, participative session built around five global mega trends. Teams see how each trend already shows up across industries, then work out what it means for their own industry, organisation and HR function.</p>
+    <ul class="proof">
+      <li><p class="proof-value">60–90</p><p class="proof-label">minutes</p></li>
+      <li><p class="proof-value">8–200</p><p class="proof-label">participants at tables of about ten</p></li>
+      <li><p class="proof-value">In person</p><p class="proof-label">or virtual</p></li>
+    </ul>
+  </div>
+</section>
+<section class="section surface">
+  <div class="wrap">
+    <h2>How the session runs</h2>
+    <ol class="steps">{''.join(f'<li>{esc(step)}</li>' for step in steps)}</ol>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>What your people take away</h2>
+    {bullets([
+        "A clearer view of what is changing and what is overhyped",
+        "A simple way to test workforce and organisational strategy",
+        "Practical examples from Buurtzorg, Haier, GitLab and others",
+        "A shared language across functions",
+        'A copy of the Work3 PDF report "Nine Global Mega Trends Shaping the Future of Work"',
+    ])}
+  </div>
+</section>
+<section class="section surface">
+  <div class="wrap">
+    <h2>AI-native work</h2>
+    <p>For teams moving from scattered AI experiments to a clear model of agents, skills, workflows and organisational change.</p>
+    <h3>Modules</h3>
+    {bullets([
+        "Foundations (what is changing, what is overhyped, which assumptions no longer hold).",
+        "Workflow redesign (map real work, find the delegation points, separate automation theatre from durable leverage).",
+        "Skills, memory and agents (the new capability stack of judgment, context, orchestration and reusable agent skills).",
+    ])}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap grid two">
+    <div>
+      <h2>Formats</h2>
+      {bullets([
+          "60 to 90 minute keynote with built-in table discussion",
+          "90 minute executive briefing",
+          "Half-day team workshop",
+          "Full-day strategy sprint",
+          "Custom series for HR, product, leadership or transformation teams",
+      ])}
+    </div>
+    <div>
+      <h2>Who it is for</h2>
+      {bullets([
+          "Executive and leadership teams.",
+          "HR and people leaders.",
+          "Strategy and transformation teams.",
+          "Technology and innovation leaders.",
+          "Conferences, member forums and cross-functional groups dealing with change.",
+      ])}
+    </div>
+  </div>
+</section>
+<section class="section surface">
+  <div class="wrap">
+    <h2>Where we have run them</h2>
+    <p>Workshops for European pharma companies and executive masterclasses in Singapore. Recent events include Rethink Work with Corporate Research Forum in Lisbon and the Future of Talent Summit in London with TALiNT Partners.</p>
+    {confirm("copied from the published Work with Work3 page; no client names beyond those")}
+    <p>Facilitators: Andy Spence and Matteo Cellini. Workshops are run by Andy, by Matteo, or by both together.</p>
+    <p>Andy: workforce futurist with 20+ years helping organisations change how they work, and the author of the "Evolve or Endure?" workshop.</p>
+    {confirm("from the published speaker page")}
+    <p>Matteo: co-writer of Work3, on AI-native work, agents, careers and skills.</p>
+    {tbd("Matteo's workshop bio, the sessions he runs, and languages")}
+  </div>
+</section>
+<section class="section band-dark">
+  <div class="wrap">
+    <h2>Tell us what you are working on</h2>
+    <p>Every session is tailored to your people and priorities. Send a short brief and we will return a proposal within two working days.</p>
+    <p><a class="button" href="/contact/?topic=workshop">Request a proposal</a></p>
+  </div>
+</section>"""
+    return page(
+        "Future of work workshops for teams | Work3",
+        "Interactive workshops on AI, skills and organisational change. 60 minutes to a full day, 8 to 200 people, in person or online. Proposal in two days.",
+        "services/workshops",
+        "workshops",
+        body,
+    )
+
+
+def advisory():
+    body = f"""<section class="hero band-dark">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <h1>Strategy for AI-native work</h1>
+    <p class="lede">Work3 helps organisations work out how AI agents, workflows, skills and organisational memory change their market, operating model and talent strategy. We are paid to say what the vendor decks leave out.</p>
+    <p><a class="button" href="/contact/?topic=advisory">Bring us a question</a></p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap grid two">
+    <div>
+      <h2>Best for</h2>
+      {bullets([
+          "Founders building work, talent, HR, education or productivity products",
+          "Leadership teams rethinking the operating model around AI",
+          "People, talent and transformation teams planning AI adoption beyond a tool rollout",
+          "Investors and strategists mapping the future-of-work market",
+      ])}
+    </div>
+    <div>
+      <h2>What an engagement can include</h2>
+      {bullets([
+          "AI-native work strategy and opportunity mapping",
+          "Agentic organisation design",
+          "Market and category narrative and positioning",
+          "Workflow, skill and organisational-memory audits",
+          "Research briefings and executive memos",
+      ])}
+    </div>
+  </div>
+</section>
+<section class="section surface">
+  <div class="wrap">
+    <h2>From question to next move</h2>
+    <ol class="steps">
+      <li>A 30-minute call to define the question. {tbd("confirm length")}</li>
+      <li>A written scope with deliverables and timing. {tbd("typical timing")}</li>
+      <li>The work, with a short readout for your team. {tbd("Matteo and Andy to confirm the process and the engagement sizes. Pricing: on request until they decide.")}</li>
+    </ol>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>Who you work with</h2>
+    <p>Matteo Cellini and Andy Spence. <a href="/about/">About Matteo and Andy</a>.</p>
+    {tbd("Which of the two leads which kind of engagement")}
+    <h2>Selected work</h2>
+    {tbd("Matteo and Andy to name any advisory engagements that can be shown publicly. No placeholder logos are used. Leave this section out of a launch build if there are none.")}
+  </div>
+</section>
+<section class="section band-dark">
+  <div class="wrap">
+    <h2>Bring a concrete question</h2>
+    <p>A market, a product or a transformation problem is enough. We will help turn the shift into a sharper map and a practical next move.</p>
+    <p><a class="button" href="/contact/?topic=advisory">Send the question</a></p>
+  </div>
+</section>"""
+    return page(
+        "AI-native work strategy and advisory | Work3",
+        "Strategy advice on agents, workflows, skills and organisational memory for leadership, HR and product teams. Work with Matteo Cellini and Andy Spence.",
+        "services/advisory",
+        "advisory",
+        body,
+    )
+
+
+def research():
+    body = f"""<section class="hero band-dark">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <h1>Research you can put in front of a board</h1>
+    <p class="lede">Generic trend reports are easy to find. If your question is specific (a sector, a workforce, a decision), Work3 can research it and write it up in plain language, with the charts to prove it.</p>
+    <p><a class="button" href="/contact/?topic=research">Describe your question</a></p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>What we can do</h2>
+    <ul>
+      <li>Original research and reports on a question you choose. {tbd("typical formats: survey, desk research, interviews, benchmarks")}</li>
+      <li>Briefings and executive summaries for leadership teams</li>
+      <li>Charts and data stories in the style of the Work3 "7 Charts" series</li>
+      <li>Optional launch: webinar, roundtable or co-published essay. {tbd("confirm which of these are available outside a partnership")}</li>
+    </ul>
+  </div>
+</section>
+<section class="section surface">
+  <div class="wrap">
+    <h2>What it looks like</h2>
+    <p>Our own flagship report, "Nine Global Mega Trends Shaping the Future of Work", runs to 30+ pages with 65 further resources and a Q&amp;A worksheet. Custom work can follow the same shape, scaled to your question.</p>
+    {confirm("figures are from the published Community page")}
+    {tbd("Matteo to choose a public sample, for example an extract of the mega trends report. Download a sample report is not linked.")}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>How it works</h2>
+    {tbd("confirm the steps")}
+    <ol class="steps">
+      <li>Define the question.</li>
+      <li>Agree method and timeline.</li>
+      <li>Deliver the report and a readout.</li>
+      <li>Publish, if the client wants it published.</li>
+    </ol>
+    {tbd("Timeline is not set. Price: on request.")}
+    <h2>Editorial independence</h2>
+    <p>We write what the evidence says. If you commission research, you can shape the question and not the conclusion.</p>
+    {confirm("rule must match the partnership editorial principles")}
+  </div>
+</section>
+<section class="section band-dark">
+  <div class="wrap">
+    <h2>What do you need to know?</h2>
+    <p>Tell us the question, and anything that sets the scope: audience, deadline, format. We reply with an approach and a quote.</p>
+    <p>Custom research is priced on request.</p>
+    <p><a class="button" href="/contact/?topic=research">Send the brief</a></p>
+  </div>
+</section>"""
+    return page(
+        "Custom future of work research | Work3",
+        "Original research and reports on work, AI and talent, written for your organisation by the team behind the Work3 newsletter and mega trends reports.",
+        "services/research",
+        "research",
+        body,
+    )
+
+
+def partners():
+    articles = [
+        ("LinkedIn", "Learning AI Feels Like a Second Job", "https://wrk3.substack.com/p/learning-ai-feels-like-a-second-job"),
+        ("LinkedIn", "Skilling Me Softly: How to Manage Your Career When Job Titles Become Meaningless", "https://wrk3.substack.com/p/skilling-me-softly-how-to-manage"),
+        ("Glean", "The Enterprise Graph: The Missing Layer in Your AI Stack", "https://wrk3.substack.com/p/the-enterprise-graph-the-missing"),
+        ("Eightfold", "Eight Big Shifts Redefining Work Today", "https://wrk3.substack.com/p/eight-big-shifts-redefining-work"),
+        ("Eightfold", "Rebuilding the People Function", "https://wrk3.substack.com/p/rebuilding-the-people-function"),
+    ]
+    items = "".join(
+        f'<li>{esc(partner)}: <a href="{esc(url)}">{esc(title)}</a></li>'
+        for partner, title, url in articles
+    )
+    missing = (
+        "<li>ServiceNow: Seven Tips for Using Technology to Make Work Better. "
+        + tbd("Published URL was not in the Work3 archive snapshot of 15 Dec 2026. The title is not linked, so a slug is not guessed.")
+        + "</li><li>Visier: Don't Be Just Another Person With Data. "
+        + tbd("Published URL was not in the Work3 archive snapshot of 15 Dec 2026. The title is not linked, so a slug is not guessed.")
+        + "</li>"
+    )
+    body = f"""<section class="hero band-dark">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <h1>Partner with Work3</h1>
+    <p class="lede">We work with a small number of organisations each year. A partnership is a few months of shared work on ideas that matter to our readers. If you want a banner, we are the wrong place.</p>
+    <p class="button-row"><a class="button" href="/contact/?topic=partnership">Start a conversation</a></p>
+    {tbd("no media kit PDF exists. Download the media kit stays off the page as a file. It is not linked.")}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>Who is on the other end</h2>
+    <p>29,873 subscribers worldwide. 43% of readers are in the US, followed by Europe and Asia. HR leaders, organisational designers, strategists, founders and technology decision-makers. (Figures from the Work3 media deck, Nov 2026.)</p>
+    <ul class="proof">
+      <li><p class="proof-value">29,873</p><p class="proof-label">subscribers</p></li>
+      <li><p class="proof-value">24%</p><p class="proof-label">open rate (last 6 months)</p></li>
+      <li><p class="proof-value">43%</p><p class="proof-label">of readers are in the US, followed by Europe and Asia</p></li>
+    </ul>
+  </div>
+</section>
+<section class="section surface">
+  <div class="wrap">
+    <h2>Themes we cover</h2>
+    {bullets(["AI and the future of work.", "Talent and workforce strategy.", "Learning and skills.", "Employee experience.", "Organisational design.", "Workplace technology.", "New models of leadership and coordination."])}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>Built around your goals</h2>
+    <p>Most partnerships combine several of these.</p>
+    {bullets([
+        "Co-created articles and editorial series, with your expertise shaped by our editorial voice",
+        "Original research and reports",
+        "Webinars and roundtable discussions",
+        "Interviews with experts and organisational leaders",
+        "Event participation",
+        "Sponsored newsletter placements: four over 16 weeks, with prominent positioning, a clear link to a Work3 theme and a direct call to action. Spread over four months, your message builds instead of appearing once and vanishing.",
+        "Distribution across Work3 and partner channels, including LinkedIn, X, Bluesky, Scoop.it and Flipboard",
+    ])}
+    <p>Partnerships are scoped individually. Tell us your goals and we will send a proposal.</p>
+    <h2>Editorial principles</h2>
+    <p>We assess every partnership for editorial relevance, credibility and value to readers. Sponsored placements are always clearly labelled. Partners never influence our independent editorial.</p>
+  </div>
+</section>
+<section class="section surface">
+  <div class="wrap">
+    <h2>Articles from past partnerships</h2>
+    <ul>{items}{missing}</ul>
+    {confirm("each partner is happy to be named on the new site; logos need permission, so names are text until confirmed")}
+    <h2>How we start</h2>
+    {tbd("confirm these steps")}
+    <ol class="steps">
+      <li>You send an enquiry about your goals.</li>
+      <li>A written proposal with formats, dates and price.</li>
+      <li>A calendar of placements and a launch date.</li>
+    </ol>
+  </div>
+</section>
+<section class="section band-dark">
+  <div class="wrap">
+    <h2>Tell us about your goals</h2>
+    <p><a class="button" href="/contact/?topic=partnership">Send enquiry</a></p>
+    <p>The form opens with Sponsorship selected.</p>
+  </div>
+</section>"""
+    return page(
+        "Sponsor and partner with Work3 | 29,873 readers",
+        "Co-created articles, research, events and clearly labelled sponsored placements in front of 29,873 readers. A few partners a year. Start a conversation.",
+        "partners",
+        "partners",
+        body,
+    )
+
+
+def articles():
+    cards = []
+    for index, post in enumerate(POSTS):
+        hidden = " hidden" if index >= 12 else ""
+        card = essay_card(post, TOPIC_OF.get(post["slug"], ""))
+        if hidden:
+            card = card.replace("<article ", "<article hidden ", 1)
+        cards.append(card)
+    topic_options = "".join(
+        f'<option value="{esc(name)}">{esc(name)}</option>' for name in TOPICS["topics"]
+    )
+    body = f"""<section class="section">
+  <div class="wrap">
+    <h1>Essays</h1>
+    <p class="narrow">Weekly essays, written to be argued with. Browse by topic, author or most read.</p>
+    {confirm("topic names come from the May 2026 relaunch post; Substack does not tag posts by topic, so Matteo or Builder must map posts to topics once, in a data file")}
+    {tbd("data/topics.json map is empty. Topic filters match nothing until slugs are assigned. Reading time is not shown: the archive gives a word count, not a reading time.")}
+    {tbd("Posts before 2025, including the Workforce Futurist archive, are not imported.")}
+    <p class="source-note">Essay list is a snapshot from the Work3 Substack archive on 15 Dec 2026. One post, AI Land Reform, has an empty byline, so no author is shown.</p>
+    <div class="filters">
+      <label>Topic
+        <select id="filter-topic">
+          <option value="all">All topics</option>
+          {topic_options}
+        </select>
+      </label>
+      <label>Author
+        <select id="filter-author">
+          <option value="all">All authors</option>
+          <option value="matteo">Matteo</option>
+          <option value="andy">Andy</option>
+          <option value="guest">Guest</option>
+        </select>
+      </label>
+      <label>Access
+        <select id="filter-access">
+          <option value="all">All access</option>
+          <option value="free">Free</option>
+          <option value="subscribers">Subscribers</option>
+          <option value="paid">Paid</option>
+        </select>
+      </label>
+    </div>
+    <h2>Start here</h2>
+    {start_here()}
+    <div class="essay-list" id="essay-list">{''.join(cards)}</div>
+    <p id="essay-empty" hidden>Nothing here yet. Try another filter.</p>
+    <p><button type="button" class="button secondary" id="essay-more">Load more</button></p>
+  </div>
+</section>
+<section class="section band-dark">
+  <div class="wrap">
+    <h2>Get the next one in your inbox</h2>
+    {subscribe_form(form_id="articles-end")}
+  </div>
+</section>"""
+    return page(
+        "Essays on the future of work | Work3",
+        "Work3's essays on AI, jobs, skills, ownership and careers, by Matteo Cellini and Andy Spence. Browse by topic or start with the most read.",
+        "articles",
+        "articles",
+        body,
+    )
+
+
+def video():
+    body = f"""<section class="section">
+  <div class="wrap">
+    <h1>Video</h1>
+    <p>Short, opinionated, and usually under the length of a coffee.</p>
+    {tbd("confirm format and length")}
+    <h2>Email is dead</h2>
+    {tbd("Walt reported a video of that name planned for Wed 16 Dec. Matteo to confirm title, URL and publish time. No player is embedded.")}
+    <h2>Talks on video</h2>
+    {video_button("oMHWoD5OOYU", "60 seconds at Next Learning 2025")}
+    {confirm("this is the right clip")}
+    {tbd("Work3 YouTube channel URL. Subscribe on YouTube is not linked.")}
+    <p>More soon. The newsletter is the fastest way to get them.</p>
+    {tbd("Matteo to approve the line: More soon. The newsletter is the fastest way to get them.")}
+    {subscribe_form(form_id="video-sub")}
+  </div>
+</section>"""
+    video_ld = {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "60 seconds at Next Learning 2025",
+        "description": "60 seconds at Next Learning 2025",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/oMHWoD5OOYU",
+        "thumbnailUrl": "https://i.ytimg.com/vi/oMHWoD5OOYU/hqdefault.jpg",
+    }
+    return page(
+        "Work3 video: future of work in short films",
+        "Short videos from Work3 on AI, jobs and the future of work, by Matteo Cellini and Andy Spence. Watch here or on YouTube.",
+        "video",
+        "video",
+        body,
+        json_ld=video_ld,
+    )
+
+
+def charts():
+    body = f"""<section class="section">
+  <div class="wrap">
+    <h1>7 Charts</h1>
+    <p>Seven charts, one argument each, and the source printed under every one. Nobody gets to say "studies show."</p>
+    {tbd("tone check by Matteo")}
+    <article class="card">
+      <p class="essay-meta"><span class="badge badge-paid">Paid</span> <span class="essay-meta">For paid subscribers</span> Andy Spence, 1 Oct 2026</p>
+      <h2><a href="https://wrk3.substack.com/p/the-world-of-work-in-7-charts">The World of Work in 7 Charts</a></h2>
+      <p>On Substack, paid subscribers only. Public summary published on Substack: AI creates and destroys jobs at once, labour's share of output is at a record low, and the real question is who owns the value and who pays if the bet fails.</p>
+      {confirm("wording from the post's public preview")}
+    </article>
+    <h2>Chart gallery</h2>
+    {tbd("which charts are public. Four charts from the Nonlinear Advantage essay exist as images: jobs by age (NLSY), skills change, 100k independents (MBO), four capitals framework. They are not shown. Matteo to decide whether they belong in this hub and if the series is being restyled in magenta. Share-this-chart needs a public image, so there is no share button yet.")}
+  </div>
+</section>
+<section class="section band-dark">
+  <div class="wrap">
+    <h2>Get the next chart</h2>
+    {subscribe_form(form_id="charts-end")}
+  </div>
+</section>"""
+    return page(
+        "7 Charts: the world of work in numbers | Work3",
+        'The Work3 "7 Charts" series: seven charts that show where jobs, pay, skills and ownership are heading, with the argument behind each.',
+        "charts",
+        "charts",
+        body,
+    )
+
+
+def talks():
+    stages = [
+        "Next Learning (Den Bosch, April 2025)",
+        "Eightfold Cultivate (London, June 2025)",
+        "Corporate Research Forum (Lisbon)",
+        "Global HR Summit (Istanbul, June 2024)",
+        "RST Forum (Shanghai)",
+        "TALiNT Partners Future of Talent (London)",
+    ]
+    body = f"""<section class="section">
+  <div class="wrap">
+    <h1>Talks, podcasts and live sessions</h1>
+    <p>Where we speak, where we are interviewed, and the live conversation we run for members.</p>
+    <h2>Upcoming</h2>
+    {tbd("list of dated events. Nothing is confirmed, so no event is published. A candidate in internal notes must not be listed until it is confirmed.")}
+    <h2>Past stages</h2>
+    {bullets(stages)}
+    {confirm("dates from published pages")}
+    {tbd("Public links for these stages were not in the brief, so the names are text only.")}
+    <h2>Podcasts</h2>
+    <p>Workforce Futurist podcasts are linked from Andy's published speaker page.</p>
+    {tbd("Matteo to confirm whether the podcast is still active and whether Work3 has its own. The speaker-page URL was not copied into this brief, so it is not linked.")}
+    <h2>Work3 Brains Trust</h2>
+    <p>A live conversation for paid Work3 subscribers on the future of work. Recent topics: <a href="https://wrk3.substack.com/p/join-the-work3-brains-trust-what">What Comes After the Job?</a> and <a href="https://wrk3.substack.com/p/invitation-to-join-the-work3-brains">If AI Does the Work, Who Owns the Value?</a> (Brains Trust #7).</p>
+    <p><a href="/newsletter/#plans">Join as a paid subscriber</a></p>
+  </div>
+</section>
+<section class="section band-dark">
+  <div class="wrap">
+    <h2>Want one of us at your event?</h2>
+    <p><a class="button" href="/services/speaking/">Speaking</a></p>
+  </div>
+</section>"""
+    return page(
+        "Talks, podcasts and live sessions | Work3",
+        "Where to hear Matteo Cellini and Andy Spence: conference keynotes, podcasts and the monthly Work3 Brains Trust live conversation.",
+        "talks",
+        "talks",
+        body,
+    )
+
+
+def about():
+    matteo_essays = [
+        ("Managing AI Employees", "https://wrk3.substack.com/p/managing-ai-employees"),
+        ("The Nonlinear Advantage and Systems Thinking", "https://wrk3.substack.com/p/the-nonlinear-advantage-and-system"),
+        ("A Share of the Rent", "https://wrk3.substack.com/p/a-share-of-the-rent"),
+        ("Excited, Reformed, Distrustful: How Italy, Spain and the UK Are Betting on AI", "https://wrk3.substack.com/p/excited-unprepared-distrustful-how"),
+    ]
+    andy_essays = [
+        ("Five Myths About the Future of Work", "https://wrk3.substack.com/p/future-of-work-myths"),
+        ("The Future of Leisure", "https://wrk3.substack.com/p/the-future-of-leisure"),
+        ("The Punk Playbook: What 1976 Taught Us About Making a Living", "https://wrk3.substack.com/p/the-punk-playbook"),
+        ("Brazil's New Weekend", "https://wrk3.substack.com/p/brazils-new-weekend"),
+    ]
+
+    def essay_links(rows):
+        return "<ul>" + "".join(f'<li><a href="{esc(url)}">{esc(title)}</a></li>' for title, url in rows) + "</ul>"
+
+    body = f"""<section class="section">
+  <div class="wrap">
+    <h1>Two writers and one stubborn question</h1>
+    <p class="narrow">Work3 is a weekly newsletter and research project on work after jobs. It started in 2021, and in March 2025 the Workforce Futurist newsletter merged into it. We write for operators, founders, executives, people leaders, policy thinkers and workers who want a sharper map of the transition.</p>
+    {confirm("year")}
+  </div>
+</section>
+<section class="section surface">
+  <div class="wrap grid two">
+    <article>
+      <h2>Matteo Cellini</h2>
+      {tbd("Photo of Matteo")}
+      <p>Matteo is a writer and operator based in Rome. He writes about AI-native work, agents, careers, skills and the power shifts underneath the future-of-work story, and he distrusts anything that calls itself a revolution.</p>
+      {confirm("the last clause is a voice suggestion, remove if Matteo dislikes it")}
+      {tbd("current role, past roles, one fact for credibility, languages")}
+      <p>Lens: AI-native work and the post-job economy</p>
+      <p>Recurring questions: What replaces jobs, what becomes a skill, and who owns the work graph?</p>
+      <h3>Selected essays</h3>
+      {essay_links(matteo_essays)}
+      <p>Matteo gives talks and runs workshops. <a href="/services/speaking/">Speaking</a></p>
+      <p>LinkedIn {tbd("LinkedIn of Matteo")}</p>
+      <p><a href="https://substack.com/@wrk3">Substack profile</a></p>
+      <p>Contact via <a href="mailto:hello@work3.ai">hello@work3.ai</a></p>
+    </article>
+    <article>
+      <h2>Andy Spence</h2>
+      {tbd("Photo of Andy")}
+      <p>Andy is a workforce futurist and keynote speaker with a master's in Cognitive Science and Artificial Intelligence and more than 20 years of helping organisations change how they work. He has spoken in more than 20 countries and is an Adjunct Senior Industry Fellow at RMIT University.</p>
+      {confirm("all facts from the published speaker page")}
+      <p>Lens: organisations, strategy and adoption</p>
+      <p>Recurring questions: How should teams change, where does value move, and what should leaders do now?</p>
+      <h3>Selected essays</h3>
+      {essay_links(andy_essays)}
+      <p><a href="https://www.linkedin.com/in/andrewspencehrtransformation">LinkedIn</a></p>
+      <p><a href="https://substack.com/@workforcefuturist">Substack profile</a></p>
+      <p>Contact via <a href="mailto:hello@work3.ai">hello@work3.ai</a></p>
+    </article>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>Editorial independence</h2>
+    <p>Sponsored content is always labelled. Partners never influence our editorial. We write what we think, including about the technologies and companies that pay to sit near us.</p>
+    {confirm("second sentence, voice suggestion")}
+    <h2>What readers say</h2>
+    {quotes_block()}
+    {tbd("Hélène Stanway, Global Head of Technology Innovation, AXA, and Stowe Boyd, Work Futures, are named only if cleared. Their quotes are not in the copy, so they are not shown.")}
+    {confirm("reuse permission for any further names")}
+  </div>
+</section>
+<section class="section band-dark">
+  <div class="wrap">
+    <h2>Read us for a few weeks. It is free, and you can leave in one click.</h2>
+    {subscribe_form(form_id="about-end")}
+  </div>
+</section>"""
+    people = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Person",
+                "name": "Matteo Cellini",
+                "description": "Writer and operator based in Rome. Writes about AI-native work, agents, careers and skills.",
+                "homeLocation": {"@type": "Place", "name": "Rome"},
+                "email": "hello@work3.ai",
+                "url": SITE + "/about/",
+                "sameAs": ["https://substack.com/@wrk3"],
+            },
+            {
+                "@type": "Person",
+                "name": "Andy Spence",
+                "description": "Workforce futurist and keynote speaker.",
+                "email": "hello@work3.ai",
+                "url": SITE + "/about/",
+                "sameAs": [
+                    "https://www.linkedin.com/in/andrewspencehrtransformation",
+                    "https://substack.com/@workforcefuturist",
+                ],
+            },
+        ],
+    }
+    return page(
+        "About Matteo Cellini and Andy Spence | Work3",
+        "Work3 is written by Matteo Cellini and Andy Spence. Who we are, what we cover and how we keep sponsors out of the editorial.",
+        "about",
+        "about",
+        body,
+        json_ld=people,
+    )
+
+
+def contact():
+    body = f"""<section class="section">
+  <div class="wrap">
+    <h1>Tell us what you are working on</h1>
+    <p class="narrow">One form, a few lines. For events, the date, audience and goal help. For research, the question helps.</p>
+    <form class="enquiry-form" action="https://formsubmit.co/hello@work3.ai" method="post" accept-charset="UTF-8">
+      <input type="hidden" name="_subject" value="Work3 website enquiry: Other">
+      <input type="hidden" name="_next" value="https://work3.ai/thanks/">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_replyto" value="">
+      <label>Name
+        <input name="name" autocomplete="name" required>
+      </label>
+      <label>Work email
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <label>Organisation <span class="optional">(optional)</span>
+        <input name="organisation" autocomplete="organization">
+      </label>
+      <label>What is your enquiry about?
+        <select name="enquiry" required>
+          <option>Sponsorship</option>
+          <option>Talks/workshops</option>
+          <option>Custom research</option>
+          <option selected>Other</option>
+        </select>
+      </label>
+      <label>Message
+        <textarea name="message" required></textarea>
+        <span class="hint">For events, the date, city and audience size help.</span>
+      </label>
+      <div class="check">
+        <input id="privacy-ok" type="checkbox" name="privacy" value="I agree that Work3 can use these details to reply to me." required>
+        <label for="privacy-ok">I agree that Work3 can use these details to reply to me. <a href="/privacy/">Privacy</a></label>
+      </div>
+      <p><button class="button" type="submit">Send enquiry</button></p>
+      <p class="form-error" role="alert" hidden>Something broke on our side. Please email <a href="mailto:hello@work3.ai">hello@work3.ai</a> instead.</p>
+    </form>
+    <p>Prefer email? Write to <a href="mailto:hello@work3.ai">hello@work3.ai</a>. (Every enquiry goes to both Matteo and Andy.)</p>
+    <p>There is no booking calendar and no call scheduling.</p>
+    {tbd("Social URLs: LinkedIn, Substack, X, Bluesky, Instagram.")}
+    <p>Press and podcast invitations: <a href="mailto:hello@work3.ai">hello@work3.ai</a></p>
+  </div>
+</section>"""
+    contact_ld = {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "url": SITE + "/contact/",
+        "mainEntity": {
+            "@type": "Organization",
+            "name": "Work3",
+            "email": "hello@work3.ai",
+            "url": SITE + "/",
+        },
+    }
+    return page(
+        "Contact Work3: speaking, workshops, partnerships",
+        "Send an enquiry to Matteo Cellini and Andy Spence about sponsorship, talks, workshops, advisory or custom research. Or email hello@work3.ai.",
+        "contact",
+        "contact",
+        body,
+        json_ld=contact_ld,
+        page_id="contact",
+    )
+
+
+def newsletter():
+    body = f"""<section class="hero band-dark">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <h1>One email a week about work, and why it keeps changing</h1>
+    <p class="lede">Essays, charts and a few strong opinions on AI-native work. Free to read. Unsubscribe in one click.</p>
+    {subscribe_form(form_id="news-hero")}
+    <p class="micro">Powered by Substack. We will not sell your address.</p>
+    {confirm("sentence matches Substack's terms and Matteo's intent")}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>What you get</h2>
+    {bullets([
+        "Essays on AI, agents, jobs, ownership and careers",
+        'Charts and data stories ("7 Charts")',
+        "A monthly round-up with our actual opinions",
+        "Invitations to live Brains Trust sessions for paid members",
+    ])}
+    {confirm("cadence and free-tier rules. The May 2026 post says three essays a month, a monthly round-up, and one free essay a month on the free plan, but the archive shows more free posts than that. That count is not published as a promise.")}
+  </div>
+</section>
+<section class="section surface" id="plans">
+  <div class="wrap">
+    <h2>Plans</h2>
+    <div class="grid three">
+      <article class="card">
+        <h3>Free</h3>
+        <p>Reads the free essays and the monthly round-up.</p>
+        <p><a class="button" href="#news-hero-email">Subscribe free</a></p>
+      </article>
+      <article class="card">
+        <h3>Futurist</h3>
+        <p>$8 per month or $80 per year. All essays, the round-up, Brains Trust invitations, the mega trends PDF report and future quarterly reports, early access to the tools we are building.</p>
+        {confirm("prices and benefits from the May 2026 post; check the live Substack plan page before launch")}
+      </article>
+      <article class="card">
+        <h3>Founding Member</h3>
+        <p>$250 per year, limited to 100 people. Everything in Futurist, plus 1:1 time with Andy and Matteo and input on the roadmap.</p>
+        {confirm("still on sale and how many seats are left")}
+      </article>
+    </div>
+    {tbd("Builder to test the URL pattern that preselects a Substack plan. Paid plans are not linked to a guessed plan URL.")}
+    <p><a href="https://wrk3.substack.com/subscribe">Open the Substack subscribe page</a>. This link does not preselect a plan.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>Most-read essays</h2>
+    {start_here()}
+    <h2>FAQ</h2>
+    <h3>Is it really free?</h3>
+    <p>Yes, the free plan stays free. Paid plans add the full archive and the live sessions.</p>
+    {confirm("free plan wording")}
+    <h3>How often does it arrive?</h3>
+    {tbd("cadence")}
+    <h3>Can I read the archive first?</h3>
+    <p>Yes. See <a href="/articles/">Essays</a>.</p>
+    <h3>Can I sponsor it?</h3>
+    <p>See <a href="/partners/">Partnerships</a>.</p>
+    <p>Privacy: <a href="/privacy/">Privacy</a></p>
+  </div>
+</section>"""
+    return page(
+        "Subscribe to the Work3 newsletter | Free weekly essays",
+        "Join 29,873 readers. Weekly essays on AI, jobs, skills and ownership by Matteo Cellini and Andy Spence. Free, with paid plans for more.",
+        "newsletter",
+        "newsletter",
+        body,
+    )
+
+
+def privacy():
+    body = f"""<section class="section">
+  <div class="wrap narrow">
+    <h1>Privacy</h1>
+    {tbd("legal text. This is not the privacy policy. It needs: controller identity, what the enquiry form collects and that FormSubmit.co delivers it by email to hello@work3.ai, Substack as newsletter processor, Umami analytics (no cookies, no personal data), Meta pixel loaded only with consent, retention, contact hello@work3.ai. Matteo to provide the controller details or approve a standard template.")}
+    <p>Contact: <a href="mailto:hello@work3.ai">hello@work3.ai</a></p>
+  </div>
+</section>"""
+    return page(
+        "Privacy | Work3",
+        "How Work3 handles your data when you subscribe, contact us or browse this site.",
+        "privacy",
+        "privacy",
+        body,
+        robots="noindex",
+    )
+
+
+def thanks():
+    body = """<section class="section">
+  <div class="wrap narrow">
+    <h1>Got it.</h1>
+    <p>Your message is in. We read every enquiry and reply by email. While you wait, the essays are here.</p>
+    <p><a href="/articles/">Essays</a></p>
+  </div>
+</section>"""
+    return page(
+        "Got it | Work3",
+        "Your message is in.",
+        "thanks",
+        "thanks",
+        body,
+        robots="noindex",
+        page_id="thanks",
+    )
+
+
+def missing():
+    body = """<section class="section">
+  <div class="wrap narrow">
+    <h1>This page left the building.</h1>
+    <p>It may have been automated. Try the essays or go back home.</p>
+    <p class="button-row"><a class="button" href="/articles/">Essays</a> <a class="button secondary" href="/">Home</a></p>
+  </div>
+</section>"""
+    return page(
+        "Page not found | Work3",
+        "This page left the building.",
+        "404.html",
+        "missing",
+        body,
+        robots="noindex",
+        og_name="not-found",
+    )
+
+
+def render_og():
+    font_path = ROOT / "site" / "fonts" / "inter-700.ttf"
+    small_path = ROOT / "site" / "fonts" / "inter-400.ttf"
+    logo = Image.open(ROOT / "assets" / "work3-logo-transparent.png").convert("RGBA")
+    bbox = logo.getbbox()
+    if bbox:
+        logo = logo.crop(bbox)
+    pages = {
+        "home": ("The future of work, minus the press release.", "minus the press release."),
+        "services": ("Work with Work3", "Work3"),
+        "speaking": ("Keynotes on the future of work, without the hype", "without the hype"),
+        "workshops": ("Give your team a shared language for work after jobs", "work after jobs"),
+        "advisory": ("Strategy for AI-native work", "AI-native work"),
+        "research": ("Research you can put in front of a board", "in front of a board"),
+        "partners": ("Partner with Work3", "Work3"),
+        "articles": ("Essays", "Essays"),
+        "video": ("Video", "Video"),
+        "charts": ("7 Charts", "7 Charts"),
+        "talks": ("Talks, podcasts and live sessions", "live sessions"),
+        "about": ("Two writers and one stubborn question", "one stubborn question"),
+        "contact": ("Tell us what you are working on", "what you are working on"),
+        "newsletter": ("One email a week about work, and why it keeps changing", "why it keeps changing"),
+        "privacy": ("Privacy", "Privacy"),
+        "thanks": ("Got it.", "Got it."),
+        "not-found": ("This page left the building.", "left the building."),
+    }
+    out_dir = ROOT / "assets" / "og"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target_h = 430
+    ratio = target_h / logo.height
+    logo_s = logo.resize((int(logo.width * ratio), target_h), Image.Resampling.LANCZOS)
+    for name, (headline, accent) in pages.items():
+        image = Image.new("RGB", (1200, 630), "#121121")
+        image.paste(logo_s, (56, (630 - target_h) // 2), logo_s)
+        draw = ImageDraw.Draw(image)
+        font = ImageFont.truetype(str(font_path), 54)
+        small = ImageFont.truetype(str(small_path), 28)
+        x = 56 + logo_s.width + 48
+        max_w = 1200 - x - 56
+        size = 54
+        while size > 32:
+            font = ImageFont.truetype(str(font_path), size)
+            if _widest(draw, headline, font) <= max_w or size == 34:
+                break
+            size -= 2
+        draw.text((x, 150), "Work3", font=small, fill="#c9c7d6")
+        _draw_rich(draw, headline, accent, font, (x, 200), max_w)
+        path = out_dir / f"{name}.png"
+        image.save(path, "PNG", optimize=True)
+
+
+def _widest(draw, text, font):
+    return max(font.getlength(word) for word in text.split())
+
+
+def _draw_rich(draw, text, accent, font, origin, max_w):
+    if accent and accent in text:
+        pre, mid, post = text.partition(accent)
+        chunks = [(pre, "#ffffff"), (mid, "#f3109d"), (post, "#ffffff")]
+    else:
+        chunks = [(text, "#ffffff")]
+    words = []
+    for chunk, color in chunks:
+        for part in chunk.split():
+            words.append((part, color))
+    lines = []
+    current = []
+    width = 0
+    space = font.getlength(" ")
+    for word, color in words:
+        word_w = font.getlength(word)
+        extra = word_w if not current else space + word_w
+        if current and width + extra > max_w:
+            lines.append(current)
+            current = [(word, color)]
+            width = word_w
+        else:
+            current.append((word, color))
+            width = word_w if len(current) == 1 else width + extra
+    if current:
+        lines.append(current)
+    x0, y = origin
+    line_h = int(font.size * 1.18)
+    for line in lines:
+        x = x0
+        for index, (word, color) in enumerate(line):
+            draw.text((x, y), word, font=font, fill=color)
+            x += font.getlength(word)
+            if index < len(line) - 1:
+                x += space
+        y += line_h
+    draw.rectangle((x0, y + 12, x0 + 72, y + 18), fill="#f3109d")
+
+
+def sitemap():
+    paths = [
+        "",
+        "services/",
+        "services/speaking/",
+        "services/workshops/",
+        "services/advisory/",
+        "services/research/",
+        "partners/",
+        "articles/",
+        "video/",
+        "charts/",
+        "talks/",
+        "about/",
+        "contact/",
+        "newsletter/",
+    ]
+    urls = []
+    for path in paths:
+        loc = SITE + "/" + path
+        urls.append(
+            f"  <url><loc>{loc}</loc><lastmod>2026-12-15</lastmod></url>"
+        )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(urls)
+        + "\n</urlset>\n"
+    )
+    (ROOT / "sitemap.xml").write_text(xml, encoding="utf-8")
+    (ROOT / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\nDisallow: /thanks/\n\nSitemap: https://work3.ai/sitemap.xml\n",
+        encoding="utf-8",
+    )
+    manifest = {
+        "name": "Work3",
+        "short_name": "Work3",
+        "icons": [
+            {"src": "/assets/favicon-512.png", "sizes": "512x512", "type": "image/png"},
+            {"src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+        ],
+        "theme_color": "#121121",
+        "background_color": "#121121",
+        "display": "standalone",
+    }
+    (ROOT / "site.webmanifest").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    (ROOT / ".nojekyll").write_text("", encoding="utf-8")
+
+
+def check():
+    text = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in ROOT.rglob("*.html"))
+    problems = []
+    if "hello@work3.co" in text or "work3.co" in text:
+        problems.append("old work3.co address is still in the HTML")
+    if "REPLACE_WITH_UMAMI_WEBSITE_ID" not in text:
+        problems.append("Umami placeholder missing")
+    if "https://formsubmit.co/hello@work3.ai" not in text:
+        problems.append("FormSubmit action missing")
+    if b"work3.ai" != (ROOT / "CNAME").read_bytes():
+        problems.append("CNAME changed")
+    required = [
+        "index.html",
+        "services/index.html",
+        "services/speaking/index.html",
+        "services/workshops/index.html",
+        "services/advisory/index.html",
+        "services/research/index.html",
+        "partners/index.html",
+        "articles/index.html",
+        "video/index.html",
+        "charts/index.html",
+        "talks/index.html",
+        "about/index.html",
+        "contact/index.html",
+        "newsletter/index.html",
+        "privacy/index.html",
+        "thanks/index.html",
+        "404.html",
+        "services/consulting.html",
+        "services/speaking.html",
+        "services/workshops.html",
+        "about.html",
+        "sitemap.xml",
+        "robots.txt",
+    ]
+    for rel in required:
+        if not (ROOT / rel).exists():
+            problems.append("missing " + rel)
+    h1s = {
+        "index.html": "The future of work, minus the press release.",
+        "services/index.html": "Work with Work3",
+        "contact/index.html": "Tell us what you are working on",
+        "about/index.html": "Two writers and one stubborn question",
+        "privacy/index.html": "Privacy",
+        "404.html": "This page left the building.",
+    }
+    for rel, h1 in h1s.items():
+        if h1 not in (ROOT / rel).read_text(encoding="utf-8"):
+            problems.append(f"{rel} missing H1 {h1}")
+    if problems:
+        raise SystemExit("\n".join(problems))
+    kinds = {}
+    for item in PLACEHOLDERS:
+        kinds.setdefault(item["kind"], []).append(item["text"])
+    (ROOT / "site" / "data" / "placeholders.json").write_text(
+        json.dumps(PLACEHOLDERS, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    print(f"pages ok. placeholders: {len(kinds.get('tbd', []))} TBD, {len(kinds.get('confirm', []))} CONFIRM")
+
+
+def main():
+    old_css = ROOT / "styles.css"
+    if old_css.exists():
+        old_css.unlink()
+    render_og()
+    pages = {
+        "index.html": home(),
+        "services/index.html": services(),
+        "services/speaking/index.html": speaking(),
+        "services/workshops/index.html": workshops(),
+        "services/advisory/index.html": advisory(),
+        "services/research/index.html": research(),
+        "partners/index.html": partners(),
+        "articles/index.html": articles(),
+        "video/index.html": video(),
+        "charts/index.html": charts(),
+        "talks/index.html": talks(),
+        "about/index.html": about(),
+        "contact/index.html": contact(),
+        "newsletter/index.html": newsletter(),
+        "privacy/index.html": privacy(),
+        "thanks/index.html": thanks(),
+        "404.html": missing(),
+        "services/consulting.html": redirect("/services/advisory/", "Advisory"),
+        "services/speaking.html": redirect("/services/speaking/", "Speaking"),
+        "services/workshops.html": redirect("/services/workshops/", "Workshops"),
+        "about.html": redirect("/about/", "About"),
+    }
+    for rel, html in pages.items():
+        write_page(rel, html)
+    sitemap()
+    check()
+
+
+if __name__ == "__main__":
+    main()

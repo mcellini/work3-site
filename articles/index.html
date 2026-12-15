@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Essays on the future of work | Work3</title>
+  <meta name="description" content="Work3&#x27;s essays on AI, jobs, skills, ownership and careers, by Matteo Cellini and Andy Spence. Browse by topic or start with the most read.">
+  <link rel="canonical" href="https://work3.ai/articles/">
+  
+  <meta property="og:site_name" content="Work3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Essays on the future of work | Work3">
+  <meta property="og:description" content="Work3&#x27;s essays on AI, jobs, skills, ownership and careers, by Matteo Cellini and Andy Spence. Browse by topic or start with the most read.">
+  <meta property="og:url" content="https://work3.ai/articles/">
+  <meta property="og:image" content="https://work3.ai/assets/og/articles.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Essays on the future of work | Work3">
+  <meta name="twitter:description" content="Work3&#x27;s essays on AI, jobs, skills, ownership and careers, by Matteo Cellini and Andy Spence. Browse by topic or start with the most read.">
+  <meta name="twitter:image" content="https://work3.ai/assets/og/articles.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#121121">
+  <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <!-- Umami Cloud. Website ID is not in the brief. Replace REPLACE_WITH_UMAMI_WEBSITE_ID
+       after work3.ai is added in Umami. The ID is not a secret. Cookieless: no consent required. -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="REPLACE_WITH_UMAMI_WEBSITE_ID"></script>
+  
+</head>
+<body data-page="articles">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><img src="/assets/work3-symbol-transparent.png" width="40" height="40" alt="Work3"></a>
+    <nav class="primary-nav" id="site-nav" aria-label="Primary">
+      <a href="/articles/" aria-current="page">Essays</a>
+      <a href="/video/">Video</a>
+      <a href="/charts/">7 Charts</a>
+      <a href="/talks/">Talks</a>
+      <div class="dropdown">
+        <a href="/services/">Services</a>
+        <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="services-menu" aria-label="Open the services menu"><span class="chevron" aria-hidden="true"></span></button>
+        <div class="dropdown-panel" id="services-menu">
+          <a href="/services/speaking/">Speaking</a>
+          <a href="/services/workshops/">Workshops</a>
+          <a href="/services/advisory/">Advisory</a>
+          <a href="/services/research/">Research</a>
+        </div>
+      </div>
+      <a href="/partners/">Partners</a>
+      <a href="/about/">About</a>
+    </nav>
+    <a class="button header-subscribe" href="/newsletter/">Subscribe</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  </div>
+</header><div class="cookie-banner" id="cookie-banner" hidden>
+  <div class="cookie-inner" role="dialog" aria-labelledby="cookie-title">
+    <h2 id="cookie-title" class="sr-only">Cookies</h2>
+    <p>We use Umami, a cookieless analytics tool, to see which pages help readers. With your permission we also load the Meta pixel to measure our ads.</p>
+    <div class="cookie-actions">
+      <button type="button" class="button" id="cookie-accept">Accept</button>
+      <button type="button" class="button secondary" id="cookie-reject">Reject</button>
+      <a href="/privacy/">Privacy</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+<section class="section">
+  <div class="wrap">
+    <h1>Essays</h1>
+    <p class="narrow">Weekly essays, written to be argued with. Browse by topic, author or most read.</p>
+    <p class="confirm"><span class="flag">Confirm before launch</span> topic names come from the May 2026 relaunch post; Substack does not tag posts by topic, so Matteo or Builder must map posts to topics once, in a data file</p>
+    <aside class="tbd" role="note"><p class="flag">Still open</p><p>data/topics.json map is empty. Topic filters match nothing until slugs are assigned. Reading time is not shown: the archive gives a word count, not a reading time.</p></aside>
+    <aside class="tbd" role="note"><p class="flag">Still open</p><p>Posts before 2025, including the Workforce Futurist archive, are not imported.</p></aside>
+    <p class="source-note">Essay list is a snapshot from the Work3 Substack archive on 15 Dec 2026. One post, AI Land Reform, has an empty byline, so no author is shown.</p>
+    <div class="filters">
+      <label>Topic
+        <select id="filter-topic">
+          <option value="all">All topics</option>
+          <option value="Work as a system">Work as a system</option><option value="Work as a human experience">Work as a human experience</option><option value="Careers and skills">Careers and skills</option><option value="Work and society">Work and society</option><option value="Industries in transition">Industries in transition</option>
+        </select>
+      </label>
+      <label>Author
+        <select id="filter-author">
+          <option value="all">All authors</option>
+          <option value="matteo">Matteo</option>
+          <option value="andy">Andy</option>
+          <option value="guest">Guest</option>
+        </select>
+      </label>
+      <label>Access
+        <select id="filter-access">
+          <option value="all">All access</option>
+          <option value="free">Free</option>
+          <option value="subscribers">Subscribers</option>
+          <option value="paid">Paid</option>
+        </select>
+      </label>
+    </div>
+    <h2>Start here</h2>
+    <ol><li><a href="https://wrk3.substack.com/p/death-of-entry-level-jobs">Death of Entry Level Jobs</a>. Are we building a world of work with no way for beginners to begin?</li><li><a href="https://wrk3.substack.com/p/the-last-stand-of-the-corporate-peacock">The Last Stand of the Corporate Peacock</a>. Why return-to-office mandates may be less about productivity and more about power, status and old habits refusing to die.</li><li><a href="https://wrk3.substack.com/p/the-decentralised-workforce">The Decentralised Workforce</a>. How freelancers, creators and one-person empires are reshaping work, wealth and the future of the firm.</li><li><a href="https://wrk3.substack.com/p/the-global-mega-trends-shaping-the">The Global Mega Trends Shaping the Future of Work</a>. A big-picture guide to the forces unbundling jobs, organisations, careers and the social contract.</li><li><a href="https://wrk3.substack.com/p/future-of-jobs-report-2025">Future of Jobs Report 2025</a>. What the World Economic Forum&#x27;s jobs forecast gets right, and where leaders should read it with caution.</li><li><a href="https://wrk3.substack.com/p/ai-geism">AI-geism</a>. Will AI help older workers stay relevant, or become another excuse to write them off?</li></ol>
+    <div class="essay-list" id="essay-list"><article class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-12-10">10 Dec 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/brazils-new-weekend">Brazil’s New Weekend</a></h3>
+      <p>A shorter week by law sounds good for everyone. Brazil shows why one size fits some.</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/brazils-new-weekend">Read on Substack</a></p>
+    </article><article class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-12-03">3 Dec 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/excited-unprepared-distrustful-how">Excited, Reformed, Distrustful: How Italy, Spain and the UK Are Betting on AI</a></h3>
+      <p>Why Italy’s AI plans depend less on compute than on who is left to use it</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/excited-unprepared-distrustful-how">Read on Substack</a></p>
+    </article><article class="essay-card" data-topic="" data-authors="matteo" data-access="subscribers">
+      <p class="essay-meta"><span class="badge badge-subscribers">Subscribers</span> <span class="essay-meta">For subscribers</span> <time datetime="2026-11-25">25 Nov 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-nonlinear-advantage-and-system">The Nonlinear Advantage and Systems Thinking</a></h3>
+      <p>Why the careers that don’t fit in a box are the ones AI has the hardest time replacing, and how to make your career readable</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/the-nonlinear-advantage-and-system">Subscribe to read</a></p>
+    </article><article class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-11-19">19 Nov 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/future-of-work-myths">Five Myths About the Future of Work</a></h3>
+      <p>What AI headlines miss about how most people work</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/future-of-work-myths">Read on Substack</a></p>
+    </article><article class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-11-11">11 Nov 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-future-of-leisure">The Future of Leisure</a></h3>
+      <p>Everyone’s asking what AI will do to our jobs. The real question is what happens to our time.</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/the-future-of-leisure">Read on Substack</a></p>
+    </article><article class="essay-card" data-topic="" data-authors="matteo" data-access="subscribers">
+      <p class="essay-meta"><span class="badge badge-subscribers">Subscribers</span> <span class="essay-meta">For subscribers</span> <time datetime="2026-10-28">28 Oct 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/a-share-of-the-rent">A Share of the Rent</a></h3>
+      <p>The AI economy has started handing out dividends, but none of them will end the tenancy.</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/a-share-of-the-rent">Subscribe to read</a></p>
+    </article><article class="essay-card" data-topic="" data-authors="matteo" data-access="subscribers">
+      <p class="essay-meta"><span class="badge badge-subscribers">Subscribers</span> <span class="essay-meta">For subscribers</span> <time datetime="2026-10-19">19 Oct 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/my-year-with-agents-and-why-i-refuse">My year with agents - and why I refuse to rent my Second Brain</a></h3>
+      <p>How I run a second brain from Telegram, and how you can set up your own</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/my-year-with-agents-and-why-i-refuse">Subscribe to read</a></p>
+    </article><article class="essay-card" data-topic="" data-authors="andy" data-access="paid">
+      <p class="essay-meta"><span class="badge badge-paid">Paid</span> <span class="essay-meta">For paid subscribers</span> <time datetime="2026-10-13">13 Oct 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/invitation-to-join-the-work3-brains">Invitation to Join the Work3 Brains Trust #7: If AI Does the Work, Who Owns the Value?</a></h3>
+      <p>A live conversation for paid Work3 subscribers on the future of work, learning and security</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/invitation-to-join-the-work3-brains">Subscribe to read</a></p>
+    </article><article class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-10-09">9 Oct 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-punk-playbook">The Punk Playbook: What 1976 Taught Us About Making a Living</a></h3>
+      <p>50 years after a famous gig in Manchester, what can independent workers learn from the music business?</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/the-punk-playbook">Read on Substack</a></p>
+    </article><article class="essay-card" data-topic="" data-authors="andy" data-access="paid">
+      <p class="essay-meta"><span class="badge badge-paid">Paid</span> <span class="essay-meta">For paid subscribers</span> <time datetime="2026-10-01">1 Oct 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-world-of-work-in-7-charts">The World of Work in 7 Charts</a></h3>
+      <p>A boom and a possible bust. But who pays the bill?</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/the-world-of-work-in-7-charts">Subscribe to read</a></p>
+    </article><article class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-09-23">23 Sep 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/managing-ai-employees">Managing AI Employees</a></h3>
+      <p>Six stages every &quot;AI employee&quot; needs, and the one question no analytics platform can answer</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/managing-ai-employees">Read on Substack</a></p>
+    </article><article class="essay-card" data-topic="" data-authors="" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-09-09">9 Sep 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/ai-land-reform-who-owns-the-new-means-b18">AI Land Reform: Who owns the new means of Work?</a></h3>
+      <p>Exploring ownership and redistribution of knowledge work as it once happened with land</p>
+      
+      <p><a href="https://wrk3.substack.com/p/ai-land-reform-who-owns-the-new-means-b18">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="paid">
+      <p class="essay-meta"><span class="badge badge-paid">Paid</span> <span class="essay-meta">For paid subscribers</span> <time datetime="2026-07-23">23 Jul 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/what-if-ai-costs-more-than-the-employee">What If AI Costs More Than the Employee?</a></h3>
+      <p>The hidden economics of digital labour, and why the cost of intelligence is only a fraction of the cost of useful work.</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/what-if-ai-costs-more-than-the-employee">Subscribe to read</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="paid">
+      <p class="essay-meta"><span class="badge badge-paid">Paid</span> <span class="essay-meta">For paid subscribers</span> <time datetime="2026-07-16">16 Jul 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/join-the-work3-brains-trust-what">Join the Work3 Brains Trust: What Comes After the Job?</a></h3>
+      <p>A live conversation for paid Work3 subscribers on the future of work, learning and security</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/join-the-work3-brains-trust-what">Subscribe to read</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-07-13">13 Jul 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/lower-value-human-capital">Lower-Value Human Capital</a></h3>
+      <p>Why language is more important than ever at work</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/lower-value-human-capital">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-07-01">1 Jul 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/what-comes-after-the-job">What Comes After the Job?</a></h3>
+      <p>AI will not end work. But it may force us to rebuild the institutions we once attached to the job.</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/what-comes-after-the-job">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-06-17">17 Jun 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/will-the-best-team-win-the-world">Will the Best Team Win the World Cup?</a></h3>
+      <p>What modern football analytics reveals about talent and teamwork</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/will-the-best-team-win-the-world">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="paid">
+      <p class="essay-meta"><span class="badge badge-paid">Paid</span> <span class="essay-meta">For paid subscribers</span> <time datetime="2026-06-10">10 Jun 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/tokenmaxxing-and-the-industry-transition">Tokenmaxxing and the Industry Transition Radar</a></h3>
+      <p>Why the adoption curve is the wrong map, and what to use instead</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/tokenmaxxing-and-the-industry-transition">Subscribe to read</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-05-27">27 May 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/work3-in-2026">Work3 in 2026</a></h3>
+      <p>What’s coming, what’s changing, and what we’re building for you</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/work3-in-2026">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="paid">
+      <p class="essay-meta"><span class="badge badge-paid">Paid</span> <span class="essay-meta">For paid subscribers</span> <time datetime="2026-05-26">26 May 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/work3-community-library-reports-and">Work3 Community Library: Reports &amp; Briefings</a></h3>
+      <p>A growing collection of Work3 reports, frameworks and practical briefings for paid members. Start with our 2026 Mega Trends report.</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/work3-community-library-reports-and">Subscribe to read</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-05-12">12 May 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/beyond-the-agent-graveyard-ai-production">Beyond the Agent Graveyard: AI Production Lifecycles</a></h3>
+      <p>What separates an AI experiment from an AI System</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/beyond-the-agent-graveyard-ai-production">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-04-27">27 Apr 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/beyond-the-generational-divide">Beyond the Generational Divide</a></h3>
+      <p>Part 2 - How we rebuild financial security beyond work</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/beyond-the-generational-divide">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-04-17">17 Apr 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/from-class-war-to-generational-divide">From Class War to Generational Divide</a></h3>
+      <p>Why age now shapes wealth, power and the future of work</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/from-class-war-to-generational-divide">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-03-27">27 Mar 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-ai-adoption-illusion">The AI Adoption Illusion</a></h3>
+      <p>Doing daft things faster</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/the-ai-adoption-illusion">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="guest" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-02-18">18 Feb 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/jobs-and-ai-chains-of-work">Jobs and AI: Chains of work</a></h3>
+      <p>Solving the puzzle of jobs and tasks</p>
+      <p class="essay-meta">James Ransom</p>
+      <p><a href="https://wrk3.substack.com/p/jobs-and-ai-chains-of-work">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-02-11">11 Feb 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/where-is-my-mind">Where Is My Mind?</a></h3>
+      <p>Delegation, dependency, and the split self in the age of AI</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/where-is-my-mind">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-02-04">4 Feb 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/red-lobster">Red Lobster</a></h3>
+      <p>Delegation is coming: are we ready for it?</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/red-lobster">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-01-28">28 Jan 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-future-of-work-research-prize">The Future of Work Research Prize</a></h3>
+      <p>Five research ideas shaping how we will work, lead, and collaborate next - Cast your vote!</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/the-future-of-work-research-prize">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-01-14">14 Jan 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/death-of-salary">You Are Training AI: Who Gets Paid for It?</a></h3>
+      <p>Why the next fight about work isn’t employment, but ownership</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/death-of-salary">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-01-07">7 Jan 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/rebuilding-the-people-function">Rebuilding the People Function</a></h3>
+      <p>Work Design 2025 - designing systems that empower people</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/rebuilding-the-people-function">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-01-01">1 Jan 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/how-to-stay-standing-when-work-shifts">How to Stay Standing When Work Shifts</a></h3>
+      <p>Stronger foundations for navigating jobs, tools, and markets in 2026</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/how-to-stay-standing-when-work-shifts">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-12-03">3 Dec 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/skilling-me-softly-how-to-manage">Skilling Me Softly – How to Manage Your Career When Job Titles Become Meaningless</a></h3>
+      <p>Skills, experimentation and tiny-gains</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/skilling-me-softly-how-to-manage">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-11-28">28 Nov 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/six-big-themes-that-shaped-work">Six Big Themes That Shaped Work in 2025 - And What They Tell Us About 2026</a></h3>
+      <p>A year of programmable work, organisations unbunding, emotional economies, networked learning and industries reshaping faster than jobs</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/six-big-themes-that-shaped-work">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-11-19">19 Nov 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/learning-in-the-age-of-ai-networks">Learning In the age of AI: Networks, Not Notebooks</a></h3>
+      <p>In the age of AI, relationships still matter: how to tap your network for career growth</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/learning-in-the-age-of-ai-networks">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-11-12">12 Nov 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/learning-ai-feels-like-a-second-job">Learning AI Feels Like a Second Job</a></h3>
+      <p>Deep dive into why, and how to learn it without getting overwhelmed</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/learning-ai-feels-like-a-second-job">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-10-22">22 Oct 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/agent-skills-new-currency-of-work">When Work Becomes Programmable</a></h3>
+      <p>How employees and organizations can start programming their own intelligence - through Agent Skills</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/agent-skills-new-currency-of-work">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-10-13">13 Oct 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-impact-of-ai-on-work-isnt-about">The Impact of AI on Work (Isn&#x27;t About Jobs)</a></h3>
+      <p>Why industries reshape first - and what that means for you. Join our free Work 3 Webinar on Thursday 16 October to explore this shift.</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/the-impact-of-ai-on-work-isnt-about">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-10-01">1 Oct 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/dystopia-or-design-imagining-work">Dystopia or Design? Imagining Work Futures Through Science Fiction</a></h3>
+      <p>Technology might set the stage, but it’s our collective hopes, fears, and choices that decide the ending</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/dystopia-or-design-imagining-work">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-09-26">26 Sep 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-enterprise-graph-the-missing">The Enterprise Graph: The Missing Layer in Your AI Stack</a></h3>
+      <p>Most AI projects fail before they start — here’s why</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/the-enterprise-graph-the-missing">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-09-17">17 Sep 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/from-tools-to-systems-how-agentic">From Tools to Systems: How Agentic AI Rewires the HR Work Stack</a></h3>
+      <p>Agentic AI isn’t a faster tool—it’s a coordination engine that lowers the cost of organizing work across teams, tools, and talent.</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/from-tools-to-systems-how-agentic">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-09-10">10 Sep 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/how-to-use-ai-agents-lessons-from">How to Use AI Agents: Lessons from the Frontline</a></h3>
+      <p>Plus an Invitation to Join our Work 3 Webinar - TODAY</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/how-to-use-ai-agents-lessons-from">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-09-03">3 Sep 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/theres-no-ai-in-team">There&#x27;s no (A)I in Team</a></h3>
+      <p>Forget Superheroes. The Future Belongs to Teams with a High Team Quotient</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/theres-no-ai-in-team">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-08-27">27 Aug 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/a-new-social-contract-for-work-the">A New Social Contract for Work - The Work 3 Manifesto</a></h3>
+      <p>From flexicurity to lifelong learning – global policies and a blueprint for the future of work (Part 2)</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/a-new-social-contract-for-work-the">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-08-20">20 Aug 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/work-3-policies-for-a-post-job-world">Work 3 - Policies for a Post-Job World</a></h3>
+      <p>From universal basic services to time banking - rethinking work and life for the 21st century (Part 1)</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/work-3-policies-for-a-post-job-world">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-07-30">30 Jul 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-ai-mirror-what-using-ai-reveals">The AI Mirror: What Using AI Reveals About Your Leadership</a></h3>
+      <p>Forget coding. The most valuable skill in the age of AI is management - and if you can&#x27;t lead people, you won&#x27;t be able to lead technology.</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/the-ai-mirror-what-using-ai-reveals">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-07-24">24 Jul 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/your-most-important-hire-for-2026">New Roles: AI Operations Lead</a></h3>
+      <p>Companies are spending millions on AI tools but seeing little ROI. The problem isn&#x27;t the tech; it&#x27;s the lack of a human to operationalize it.</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/your-most-important-hire-for-2026">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-07-16">16 Jul 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-global-mega-trends-shaping-the">The Global Mega Trends Shaping the Future of Work</a></h3>
+      <p>From the Global Talent Reset, to the Unbundling of Work and the Rise of Self-Organised Teams (Work 3 Community Members can access the full PDF report)</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/the-global-mega-trends-shaping-the">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-07-02">2 Jul 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/eight-big-shifts-redefining-work">Eight Big Shifts Redefining Work Today</a></h3>
+      <p>From corporate silos, org charts and job descriptions TO talent ecosystems, integrated tech stacks and more human connection</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/eight-big-shifts-redefining-work">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-06-11">11 Jun 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/inside-the-prove-ai-cant-first-company">Inside the &#x27;Prove AI Can&#x27;t First&#x27; Company</a></h3>
+      <p>The Human Justification Report: Your Job is Now on Trial</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/inside-the-prove-ai-cant-first-company">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-06-04">4 Jun 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/death-of-entry-level-jobs">Death of Entry Level Jobs</a></h3>
+      <p>Are we building a world without beginners?</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/death-of-entry-level-jobs">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-05-28">28 May 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/end-of-the-corporate-silo">The End of the Corporate Silo</a></h3>
+      <p>Will self-managed teams and tech stacks reshape the traditional company?</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/end-of-the-corporate-silo">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-05-21">21 May 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-emotional-economy">The Emotional Economy: When AI Becomes a Friend</a></h3>
+      <p>From friendship apps to therapy bots - how tech is answering our need for connection</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/the-emotional-economy">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-05-14">14 May 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-proof-of-work-paradox">The Proof of Work Paradox</a></h3>
+      <p>A new infrastructure for work-matching to boost the economy</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/the-proof-of-work-paradox">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-04-30">30 Apr 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/ai-geism">AI-geism</a></h3>
+      <p>Can AI help or make ageism in tech worse?</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/ai-geism">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-04-23">23 Apr 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/future-of-work-newsletters-part-2">The Best Future of Work Newsletters on Substack - Part 2</a></h3>
+      <p>the smartest newsletters reshaping how we think about work</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/future-of-work-newsletters-part-2">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-04-16">16 Apr 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-best-future-of-work-newsletters">The Best Future of Work Newsletters on Substack</a></h3>
+      <p>the smartest newsletters reshaping how we think about work</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/the-best-future-of-work-newsletters">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-04-09">9 Apr 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/buried-by-bots-how-ai-is-maxing-out">Buried by Bots: How AI is Maxing Out Your Cognitive Bandwidth</a></h3>
+      <p>Why Your AI Assistant Might Be Making You More Overwhelmed</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/buried-by-bots-how-ai-is-maxing-out">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-04-02">2 Apr 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/ai-in-interviews-assistance-or-cheating">AI in Interviews: Assistance or Cheating?</a></h3>
+      <p>How AI is turning job interviews into a game of cheat-or-be-cheated</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/ai-in-interviews-assistance-or-cheating">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-03-26">26 Mar 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-last-stand-of-the-corporate-peacock">The Last Stand of the Corporate Peacock</a></h3>
+      <p>After ‘Peak Office’ why Return-to-Office mandates are more about strutting than strategy</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/the-last-stand-of-the-corporate-peacock">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-03-19">19 Mar 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/seven-ways-technology-is-making-us">Seven Ways Technology is Making Us More Human, Not Less</a></h3>
+      <p>From AI SuperWorkers to Digital Soulmates—How Technology is Reshaping What It Means to Be Human</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/seven-ways-technology-is-making-us">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-03-12">12 Mar 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/ai-and-the-corporate-pyramid-who">AI and the Corporate Pyramid: Who Stays, Who Goes?</a></h3>
+      <p>The End of Middle Management or the Birth of a New Corporate Model?</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/ai-and-the-corporate-pyramid-who">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-03-05">5 Mar 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/vibe-coding">Vibe Coding</a></h3>
+      <p>How AI is changing how and who builds software...forever</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/vibe-coding">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-02-26">26 Feb 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/africas-hustle-generation-ambition">Africa&#x27;s Hustle Generation: Ambition, Innovation, Opportunity</a></h3>
+      <p>With rising investment, some digital leapfrogging, digital platforms, and a young population, Africa is poised to lead a new era of global growth</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/africas-hustle-generation-ambition">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-02-19">19 Feb 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-loneliness-epidemic-five-ways">The Loneliness Epidemic - Five Ways Employers Can Improve Belonging</a></h3>
+      <p>Building a more social future of work</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/the-loneliness-epidemic-five-ways">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-02-12">12 Feb 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/ai-productivity-vs-performance">AI: Productivity vs Performance</a></h3>
+      <p>Exploring a world when more work will be done by freelancers, solopreneurs and outcome-based hiring</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/ai-productivity-vs-performance">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-02-05">5 Feb 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/what-new-ai-operating-systems-mean">What New AI Operating Systems Mean for Work</a></h3>
+      <p>Will AI Operators take over the firm, or turn some of us into Super Operators?</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/what-new-ai-operating-systems-mean">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-01-29">29 Jan 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-decentralised-workforce">The Decentralised Workforce</a></h3>
+      <p>The rise of freelancers, creators, and one-person empires - how digital platforms are reshaping work and wealth creation</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/the-decentralised-workforce">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-01-22">22 Jan 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-japanification-of-work-lessons">The Japanification of Work: Lessons from an Ageing Nation</a></h3>
+      <p>Cuddly Seals and Exoskeletons: How Japan Tackles an Ageing Workforce</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/the-japanification-of-work-lessons">Read on Substack</a></p>
+    </article><article hidden class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2025-01-15">15 Jan 2025</time></p>
+      <h3><a href="https://wrk3.substack.com/p/future-of-jobs-report-2025">Future of Jobs Report 2025</a></h3>
+      <p>Summary of survey from 1000 global companies predicts 170 million jobs will be created by 2030</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/future-of-jobs-report-2025">Read on Substack</a></p>
+    </article></div>
+    <p id="essay-empty" hidden>Nothing here yet. Try another filter.</p>
+    <p><button type="button" class="button secondary" id="essay-more">Load more</button></p>
+  </div>
+</section>
+<section class="section band-dark">
+  <div class="wrap">
+    <h2>Get the next one in your inbox</h2>
+    <form class="subscribe-form" action="https://wrk3.substack.com/subscribe" method="get" novalidate>
+      <label class="sr-only" for="articles-end-email">Email</label>
+      <input id="articles-end-email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+      <button class="button" type="submit">Subscribe free</button>
+      <input type="hidden" name="utm_source" value="work3-site">
+      <p class="form-error" role="alert" hidden>That address does not look right.</p>
+      <p class="micro">Check your inbox and confirm. That second click is Substack's.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="site-footer band-dark">
+  <div class="wrap">
+    <img class="footer-logo" src="/assets/work3-symbol-transparent.png" width="64" height="64" alt="Work3">
+    <p>Work3. Research and writing on work after jobs.</p>
+    <div class="footer-grid">
+      <div>
+        <h2>Read</h2>
+        <ul>
+          <li><a href="/articles/">Essays</a></li>
+          <li><a href="/video/">Video</a></li>
+          <li><a href="/charts/">7 Charts</a></li>
+          <li><a href="/talks/">Talks</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Work with us</h2>
+        <ul>
+          <li><a href="/services/speaking/">Speaking</a></li>
+          <li><a href="/services/workshops/">Workshops</a></li>
+          <li><a href="/services/advisory/">Advisory</a></li>
+          <li><a href="/services/research/">Research</a></li>
+          <li><a href="/partners/">Partnerships</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Work3</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/newsletter/">Newsletter</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="mailto:hello@work3.ai">hello@work3.ai</a></li>
+        </ul>
+      </div>
+    </div>
+    <h2>Social</h2>
+    <aside class="tbd" role="note"><p class="flag">Still open</p><p>Social profile URLs are not confirmed: LinkedIn, Substack, X, Bluesky, Instagram. Links that are already published are on the About page. No other profiles are shown.</p></aside>
+    <div class="footer-base">
+      <p>Sponsored content is always labelled.</p>
+      <p><button type="button" class="link-button" id="cookie-settings">Cookie settings</button></p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

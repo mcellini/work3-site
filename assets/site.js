@@ -1,0 +1,274 @@
+(function () {
+  var META_PIXEL_ID = "1473589161254534";
+  var CONSENT_KEY = "work3-meta-consent";
+
+  function consent() {
+    try {
+      return localStorage.getItem(CONSENT_KEY);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function setConsent(value) {
+    try {
+      localStorage.setItem(CONSENT_KEY, value);
+    } catch (err) {
+      /* storage unavailable: keep the pixel off */
+    }
+  }
+
+  function loadMeta() {
+    if (window.__work3Meta) return;
+    window.__work3Meta = true;
+    !(function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = true;
+      n.version = "2.0";
+      n.queue = [];
+      t = b.createElement(e);
+      t.async = true;
+      t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", META_PIXEL_ID);
+    window.fbq("track", "PageView");
+  }
+
+  function track(name, meta) {
+    if (window.umami && typeof window.umami.track === "function") {
+      window.umami.track(name);
+    }
+    if (consent() === "accept" && meta) {
+      loadMeta();
+      if (meta === "Lead") window.fbq("track", "Lead");
+      else window.fbq("trackCustom", meta);
+    }
+  }
+
+  var banner = document.getElementById("cookie-banner");
+  function showBanner() {
+    if (!banner) return;
+    banner.hidden = false;
+  }
+  function hideBanner() {
+    if (!banner) return;
+    banner.hidden = true;
+  }
+  if (banner) {
+    if (consent() === "accept") loadMeta();
+    else if (consent() !== "reject") showBanner();
+    document.getElementById("cookie-accept").addEventListener("click", function () {
+      setConsent("accept");
+      hideBanner();
+      loadMeta();
+    });
+    document.getElementById("cookie-reject").addEventListener("click", function () {
+      setConsent("reject");
+      hideBanner();
+    });
+  }
+  var settings = document.getElementById("cookie-settings");
+  if (settings) {
+    settings.addEventListener("click", function () {
+      showBanner();
+      var accept = document.getElementById("cookie-accept");
+      if (accept) accept.focus();
+    });
+  }
+
+  if (document.body.dataset.page === "thanks") {
+    try {
+      if (!sessionStorage.getItem("work3-enquiry-tracked")) {
+        sessionStorage.setItem("work3-enquiry-tracked", "1");
+        track("enquiry_submit", "enquiry_submit");
+      }
+    } catch (err) {
+      track("enquiry_submit", "enquiry_submit");
+    }
+  }
+
+  var nav = document.getElementById("site-nav");
+  var toggle = document.querySelector(".nav-toggle");
+  if (nav && toggle) {
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.textContent = open ? "Close" : "Menu";
+    });
+  }
+
+  var dropdown = document.querySelector(".dropdown");
+  var dropBtn = document.querySelector(".dropdown-toggle");
+  if (dropdown && dropBtn) {
+    dropBtn.addEventListener("click", function () {
+      var open = dropdown.classList.toggle("is-open");
+      dropBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    if (dropdown) dropdown.classList.remove("is-open");
+    if (dropBtn) dropBtn.setAttribute("aria-expanded", "false");
+    if (nav && nav.classList.contains("is-open")) {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "Menu";
+    }
+  });
+
+  function emailOk(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  document.querySelectorAll(".subscribe-form").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var input = form.querySelector('input[type="email"]');
+      var error = form.querySelector(".form-error");
+      var button = form.querySelector("button[type='submit']");
+      if (!input || !emailOk(input.value.trim())) {
+        if (error) error.hidden = false;
+        if (input) {
+          input.setAttribute("aria-invalid", "true");
+          input.focus();
+        }
+        return;
+      }
+      if (error) error.hidden = true;
+      input.removeAttribute("aria-invalid");
+      if (button) {
+        button.disabled = true;
+        button.textContent = "Sending...";
+      }
+      var params = new URLSearchParams(window.location.search);
+      params.set("email", input.value.trim());
+      if (!params.get("utm_source")) params.set("utm_source", "work3-site");
+      track("subscribe_click", "Lead");
+      window.setTimeout(function () {
+        window.location.assign("https://wrk3.substack.com/subscribe?" + params.toString());
+      }, 180);
+    });
+  });
+
+  var enquiry = document.querySelector(".enquiry-form");
+  if (enquiry) {
+    var topicMap = {
+      partnership: "Sponsorship",
+      sponsorship: "Sponsorship",
+      speaking: "Talks/workshops",
+      workshop: "Talks/workshops",
+      research: "Custom research",
+      advisory: "Other",
+      press: "Other",
+      other: "Other"
+    };
+    var topic = (new URLSearchParams(window.location.search).get("topic") || "").toLowerCase();
+    enquiry.enquiry.value = topicMap[topic] || "Other";
+    function setSubject() {
+      enquiry._subject.value = "Work3 website enquiry: " + (enquiry.enquiry.value || "Other");
+    }
+    setSubject();
+    enquiry.enquiry.addEventListener("change", setSubject);
+    enquiry.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!enquiry.checkValidity()) {
+        enquiry.reportValidity();
+        return;
+      }
+      enquiry._replyto.value = enquiry.email.value;
+      setSubject();
+      var button = enquiry.querySelector("button[type='submit']");
+      var error = enquiry.querySelector(".form-error");
+      if (button) button.disabled = true;
+      if (error) error.hidden = true;
+      fetch("https://formsubmit.co/ajax/hello@work3.ai", {
+        method: "POST",
+        body: new FormData(enquiry),
+        headers: { Accept: "application/json" }
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("status");
+          return res.json().catch(function () {
+            return {};
+          });
+        })
+        .then(function (data) {
+          if (data && data.success === false) throw new Error("rejected");
+          window.location.assign("/thanks/");
+        })
+        .catch(function () {
+          if (button) button.disabled = false;
+          if (error) error.hidden = false;
+        });
+    });
+  }
+
+  document.querySelectorAll(".lite-video").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var id = button.getAttribute("data-youtube-id") || "";
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var frame = document.createElement("iframe");
+      frame.className = "video-frame";
+      frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
+      frame.title = button.getAttribute("data-title") || "Video";
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      frame.allowFullscreen = true;
+      button.replaceWith(frame);
+    });
+  });
+
+  var essayRoot = document.getElementById("essay-list");
+  if (essayRoot) {
+    var cards = Array.prototype.slice.call(essayRoot.querySelectorAll(".essay-card"));
+    var empty = document.getElementById("essay-empty");
+    var more = document.getElementById("essay-more");
+    var shown = 12;
+    function selected(id) {
+      var el = document.getElementById(id);
+      return el ? el.value : "all";
+    }
+    function matches(card) {
+      var topic = selected("filter-topic");
+      var author = selected("filter-author");
+      var access = selected("filter-access");
+      if (topic !== "all" && card.getAttribute("data-topic") !== topic) return false;
+      if (author !== "all" && (card.getAttribute("data-authors") || "").split(" ").indexOf(author) === -1) return false;
+      if (access !== "all" && card.getAttribute("data-access") !== access) return false;
+      return true;
+    }
+    function apply() {
+      var hits = cards.filter(matches);
+      cards.forEach(function (card) {
+        card.hidden = true;
+      });
+      hits.forEach(function (card, index) {
+        card.hidden = index >= shown;
+      });
+      if (empty) empty.hidden = hits.length !== 0;
+      if (more) more.hidden = hits.length <= shown;
+    }
+    ["filter-topic", "filter-author", "filter-access"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("change", function () {
+          shown = 12;
+          apply();
+        });
+      }
+    });
+    if (more) {
+      more.addEventListener("click", function () {
+        shown += 12;
+        apply();
+      });
+    }
+    apply();
+  }
+})();
