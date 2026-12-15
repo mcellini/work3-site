@@ -281,4 +281,110 @@
     }
     apply();
   }
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("section.band-dark").forEach(function (band) {
+    if (band.querySelector(".hero-field, .chapter-field")) return;
+    var field = document.createElement("div");
+    var isHero = band.classList.contains("hero");
+    field.className = isHero ? "hero-field" : "chapter-field";
+    field.setAttribute("aria-hidden", "true");
+    var canvas = document.createElement("canvas");
+    canvas.className = "hero-canvas";
+    field.appendChild(canvas);
+    if (isHero) {
+      var mark = document.createElement("img");
+      mark.className = "hero-mark";
+      mark.alt = "";
+      mark.src = "/assets/work3-symbol-transparent.png";
+      field.appendChild(mark);
+    }
+    band.insertBefore(field, band.firstChild);
+    var compact = window.matchMedia("(max-width: 860px)").matches;
+    if (!reduceMotion) mountFilaments(canvas, isHero ? (compact ? 8 : 14) : (compact ? 4 : 7), false);
+    else if (isHero) mountFilaments(canvas, compact ? 6 : 8, true);
+  });
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll("main > section").forEach(function (section) {
+      if (section.classList.contains("hero")) return;
+      section.classList.add("reveal");
+      revealObserver.observe(section);
+    });
+  }
+
+  function mountFilaments(canvas, count, still) {
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, still ? 1.25 : 1.5);
+    var lines = [];
+    var i;
+    for (i = 0; i < (count || 14); i++) {
+      lines.push({
+        y: 0.15 + Math.random() * 0.7,
+        amp: 10 + Math.random() * 28,
+        freq: 0.003 + Math.random() * 0.006,
+        speed: 0.12 + Math.random() * 0.28,
+        phase: Math.random() * Math.PI * 2,
+        coral: i % 4 === 0
+      });
+    }
+    function resize() {
+      var box = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.max(1, box.width) * dpr;
+      canvas.height = Math.max(1, box.height) * dpr;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    var alive = true;
+    var raf = 0;
+    function frame(t) {
+      if (!alive) return;
+      var w = canvas.width;
+      var h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      lines.forEach(function (line) {
+        ctx.beginPath();
+        ctx.strokeStyle = line.coral ? "rgba(255,31,79,0.45)" : "rgba(243,16,157,0.38)";
+        ctx.lineWidth = 1.25 * dpr;
+        var x;
+        for (x = 0; x <= w; x += 6 * dpr) {
+          var y = line.y * h + Math.sin(x * line.freq + t * 0.001 * line.speed + line.phase) * line.amp * dpr;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+      if (!still) raf = requestAnimationFrame(frame);
+    }
+    if (still) {
+      frame(0);
+      window.addEventListener("resize", function () {
+        resize();
+        frame(0);
+      });
+      return;
+    }
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        var on = entries[0].isIntersecting;
+        if (on && !alive) {
+          alive = true;
+          raf = requestAnimationFrame(frame);
+        }
+        if (!on) {
+          alive = false;
+          cancelAnimationFrame(raf);
+        }
+      });
+      observer.observe(canvas);
+    }
+    raf = requestAnimationFrame(frame);
+  }
 })();

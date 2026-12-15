@@ -27,6 +27,7 @@
   <meta name="theme-color" content="#121121">
   <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-latin-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css">
   <!-- Umami Cloud, cookieless, no consent required.
        Matteo has no Umami account yet. REPLACE_WITH_UMAMI_WEBSITE_ID is a placeholder.
@@ -90,7 +91,9 @@
     <div class="rule" aria-hidden="true"></div>
     <h1>The future of work, minus the press release.</h1>
     <p class="lede">Work3 is a weekly newsletter and research project by Matteo Cellini and Andy Spence. We follow what AI agents, platforms and new ownership models do to jobs, companies and careers, and we skip the part where everything is "transformative."</p>
-    <form class="subscribe-form" action="https://wrk3.substack.com/subscribe" method="get" novalidate>
+    <div class="signup-row">
+      <div>
+        <form class="subscribe-form" action="https://wrk3.substack.com/subscribe" method="get" novalidate>
       <label class="sr-only" for="home-hero-email">Email</label>
       <input id="home-hero-email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required aria-describedby="home-hero-note">
       <button class="button" type="submit">Subscribe free</button>
@@ -98,90 +101,101 @@
       <p class="form-error" role="alert" hidden>That address does not look right.</p>
       <p class="micro" id="home-hero-note">Free. One email a week. Unsubscribe whenever you like.</p><p class="micro">Check your inbox and confirm. That second click is Substack's.</p>
     </form>
-    <p class="button-row"><a class="button secondary" href="/services/">Work with us</a></p>
+        <p class="button-row"><a class="button secondary" href="/services/">Work with us</a></p>
+      </div>
+      <a class="issue-card" href="https://wrk3.substack.com/p/brazils-new-weekend">
+      <img src="/assets/covers/brazils-new-weekend.jpg" alt="" width="160" height="90">
+      <span class="issue-copy">
+        <span class="issue-kicker">Latest issue</span>
+        <span class="issue-title">Brazil’s New Weekend</span>
+        <span class="issue-meta"><time datetime="2026-12-10">10 Dec 2026</time> · Andy Spence</span>
+        <span class="issue-excerpt">A shorter week by law sounds good for everyone. Brazil shows why one size fits some.</span>
+      </span>
+    </a>
+    </div>
   </div>
 </section>
-<section class="section-tight">
+<section class="stat-band">
   <div class="wrap">
     <ul class="proof">
       <li><p class="proof-value">29,873</p><p class="proof-label">subscribers</p></li>
       <li><p class="proof-value">43%</p><p class="proof-label">of readers are in the US, followed by Europe and Asia</p></li>
       <li><p class="proof-value">24%</p><p class="proof-label">open rate</p></li>
-      <li><p class="proof-value">2021</p><p class="proof-label">Writing since 2021</p><p class="confirm"><span class="flag">Confirm before launch</span> Founding year is shown as 2021. The CVs say Work3 started in 2022. The Substack archive&#x27;s first post is 30 June 2021.</p></li>
+      <li><p class="proof-value">2021</p><p class="proof-label">Writing since 2021</p></li>
     </ul>
     <p class="source-note">Workforce Futurist merged into Work3 in March 2025. Source: Work3 media deck, Nov 2026.</p>
   </div>
 </section>
-<section class="section surface">
+<section class="section band-dark chapter">
   <div class="wrap">
     <h2>Six questions we keep asking</h2>
     <p class="narrow">The future of work is a bundle of separate markets. Here is the part of it we follow.</p>
-    <aside class="tbd" role="note"><p class="flag">Still open</p><p>topic slugs. These cards open the essays hub without a topic filter, because posts are not mapped to topics yet.</p></aside>
-    <div class="grid three"><article class="card"><p class="index-no">01</p><h3><a href="/articles/">The post-job economy</a></h3><p>What happens when the job stops being the default container for income, status and learning?</p></article><article class="card"><p class="index-no">02</p><h3><a href="/articles/">AI operating systems</a></h3><p>Who owns the layer where work is planned, delegated, done, remembered and measured?</p></article><article class="card"><p class="index-no">03</p><h3><a href="/articles/">Agentic organizations</a></h3><p>How do companies change when teams of people and agents share the same processes?</p></article><article class="card"><p class="index-no">04</p><h3><a href="/articles/">Skills and memory</a></h3><p>When execution gets cheap, what stays scarce? Context, taste, judgment and trust, for a start.</p></article><article class="card"><p class="index-no">05</p><h3><a href="/articles/">Labor, power and ownership</a></h3><p>Who benefits when worker knowledge turns into data, automation and platform rent?</p></article><article class="card"><p class="index-no">06</p><h3><a href="/articles/">Careers after platforms</a></h3><p>How do you build leverage, reputation and resilience in AI-native markets?</p></article></div>
+    
+    <div class="bento"><article class="bento-tile bento-feature"><p class="index-no">01</p><h3><a href="/articles/">The post-job economy</a></h3><p>What happens when the job stops being the default container for income, status and learning?</p></article><article class="bento-tile"><p class="index-no">02</p><h3><a href="/articles/">AI operating systems</a></h3><p>Who owns the layer where work is planned, delegated, done, remembered and measured?</p></article><article class="bento-tile"><p class="index-no">03</p><h3><a href="/articles/">Agentic organizations</a></h3><p>How do companies change when teams of people and agents share the same processes?</p></article><article class="bento-tile"><p class="index-no">04</p><h3><a href="/articles/">Skills and memory</a></h3><p>When execution gets cheap, what stays scarce? Context, taste, judgment and trust, for a start.</p></article><article class="bento-tile"><p class="index-no">05</p><h3><a href="/articles/">Labor, power and ownership</a></h3><p>Who benefits when worker knowledge turns into data, automation and platform rent?</p></article><article class="bento-tile"><p class="index-no">06</p><h3><a href="/articles/">Careers after platforms</a></h3><p>How do you build leverage, reputation and resilience in AI-native markets?</p></article></div>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
     <h2>Latest essays</h2>
-    <div class="essay-list"><article class="essay-card" data-topic="" data-authors="andy" data-access="free">
-      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-12-10">10 Dec 2026</time></p>
-      <h3><a href="https://wrk3.substack.com/p/brazils-new-weekend">Brazil’s New Weekend</a></h3>
-      <p>A shorter week by law sounds good for everyone. Brazil shows why one size fits some.</p>
-      <p class="essay-meta">Andy Spence</p>
-      <p><a href="https://wrk3.substack.com/p/brazils-new-weekend">Read on Substack</a></p>
-    </article><article class="essay-card" data-topic="" data-authors="matteo" data-access="free">
-      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-12-03">3 Dec 2026</time></p>
-      <h3><a href="https://wrk3.substack.com/p/excited-unprepared-distrustful-how">Excited, Reformed, Distrustful: How Italy, Spain and the UK Are Betting on AI</a></h3>
-      <p>Why Italy’s AI plans depend less on compute than on who is left to use it</p>
-      <p class="essay-meta">Matteo Cellini</p>
-      <p><a href="https://wrk3.substack.com/p/excited-unprepared-distrustful-how">Read on Substack</a></p>
-    </article><article class="essay-card" data-topic="" data-authors="matteo" data-access="subscribers">
-      <p class="essay-meta"><span class="badge badge-subscribers">Subscribers</span> <span class="essay-meta">For subscribers</span> <time datetime="2026-11-25">25 Nov 2026</time></p>
-      <h3><a href="https://wrk3.substack.com/p/the-nonlinear-advantage-and-system">The Nonlinear Advantage and Systems Thinking</a></h3>
-      <p>Why the careers that don’t fit in a box are the ones AI has the hardest time replacing, and how to make your career readable</p>
-      <p class="essay-meta">Matteo Cellini</p>
-      <p><a href="https://wrk3.substack.com/p/the-nonlinear-advantage-and-system">Subscribe to read</a></p>
-    </article><article class="essay-card" data-topic="" data-authors="andy" data-access="free">
-      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-11-19">19 Nov 2026</time></p>
-      <h3><a href="https://wrk3.substack.com/p/future-of-work-myths">Five Myths About the Future of Work</a></h3>
-      <p>What AI headlines miss about how most people work</p>
-      <p class="essay-meta">Andy Spence</p>
-      <p><a href="https://wrk3.substack.com/p/future-of-work-myths">Read on Substack</a></p>
-    </article><article class="essay-card" data-topic="" data-authors="andy" data-access="free">
-      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-11-11">11 Nov 2026</time></p>
-      <h3><a href="https://wrk3.substack.com/p/the-future-of-leisure">The Future of Leisure</a></h3>
-      <p>Everyone’s asking what AI will do to our jobs. The real question is what happens to our time.</p>
-      <p class="essay-meta">Andy Spence</p>
-      <p><a href="https://wrk3.substack.com/p/the-future-of-leisure">Read on Substack</a></p>
-    </article><article class="essay-card" data-topic="" data-authors="matteo" data-access="subscribers">
-      <p class="essay-meta"><span class="badge badge-subscribers">Subscribers</span> <span class="essay-meta">For subscribers</span> <time datetime="2026-10-28">28 Oct 2026</time></p>
-      <h3><a href="https://wrk3.substack.com/p/a-share-of-the-rent">A Share of the Rent</a></h3>
-      <p>The AI economy has started handing out dividends, but none of them will end the tenancy.</p>
-      <p class="essay-meta">Matteo Cellini</p>
-      <p><a href="https://wrk3.substack.com/p/a-share-of-the-rent">Subscribe to read</a></p>
-    </article></div>
+    <div class="essay-editorial"><div class="essay-feature-wrap"><article class="essay-card essay-feature">
+      <img class="essay-cover" src="/assets/covers/brazils-new-weekend.jpg" alt="" width="1200" height="675">
+      <div class="essay-copy">
+        <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-12-10">10 Dec 2026</time></p>
+        <h3><a href="https://wrk3.substack.com/p/brazils-new-weekend">Brazil’s New Weekend</a></h3>
+        <p>A shorter week by law sounds good for everyone. Brazil shows why one size fits some.</p>
+        <p class="essay-meta">Andy Spence</p>
+        <p><a href="https://wrk3.substack.com/p/brazils-new-weekend">Read on Substack</a></p>
+      </div>
+    </article></div><div class="essay-rail"><article class="essay-card">
+      <img class="essay-cover" src="/assets/covers/excited-unprepared-distrustful-how.jpg" alt="" width="1200" height="675">
+      <div class="essay-copy">
+        <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-12-03">3 Dec 2026</time></p>
+        <h3><a href="https://wrk3.substack.com/p/excited-unprepared-distrustful-how">Excited, Reformed, Distrustful: How Italy, Spain and the UK Are Betting on AI</a></h3>
+        <p>Why Italy’s AI plans depend less on compute than on who is left to use it</p>
+        <p class="essay-meta">Matteo Cellini</p>
+        <p><a href="https://wrk3.substack.com/p/excited-unprepared-distrustful-how">Read on Substack</a></p>
+      </div>
+    </article><article class="essay-card">
+      <img class="essay-cover" src="/assets/covers/the-nonlinear-advantage-and-system.jpg" alt="" width="1200" height="675">
+      <div class="essay-copy">
+        <p class="essay-meta"><span class="badge badge-subscribers">Subscribers</span> <span class="essay-meta">For subscribers</span> <time datetime="2026-11-25">25 Nov 2026</time></p>
+        <h3><a href="https://wrk3.substack.com/p/the-nonlinear-advantage-and-system">The Nonlinear Advantage and Systems Thinking</a></h3>
+        <p>Why the careers that don’t fit in a box are the ones AI has the hardest time replacing, and how to make your career readable</p>
+        <p class="essay-meta">Matteo Cellini</p>
+        <p><a href="https://wrk3.substack.com/p/the-nonlinear-advantage-and-system">Subscribe to read</a></p>
+      </div>
+    </article><article class="essay-card">
+      <img class="essay-cover" src="/assets/covers/future-of-work-myths.jpg" alt="" width="1200" height="675">
+      <div class="essay-copy">
+        <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-11-19">19 Nov 2026</time></p>
+        <h3><a href="https://wrk3.substack.com/p/future-of-work-myths">Five Myths About the Future of Work</a></h3>
+        <p>What AI headlines miss about how most people work</p>
+        <p class="essay-meta">Andy Spence</p>
+        <p><a href="https://wrk3.substack.com/p/future-of-work-myths">Read on Substack</a></p>
+      </div>
+    </article></div></div>
     <p><a href="/articles/">All essays</a></p>
   </div>
 </section>
-<section class="section">
+<section class="section band-dark chapter">
   <div class="wrap">
     <h2>If you only read six</h2>
     <p>These are our most-read essays, picked by the numbers and not by our mood.</p>
     <ol><li><a href="https://wrk3.substack.com/p/death-of-entry-level-jobs">Death of Entry Level Jobs</a>. Are we building a world of work with no way for beginners to begin?</li><li><a href="https://wrk3.substack.com/p/the-last-stand-of-the-corporate-peacock">The Last Stand of the Corporate Peacock</a>. Why return-to-office mandates may be less about productivity and more about power, status and old habits refusing to die.</li><li><a href="https://wrk3.substack.com/p/the-decentralised-workforce">The Decentralised Workforce</a>. How freelancers, creators and one-person empires are reshaping work, wealth and the future of the firm.</li><li><a href="https://wrk3.substack.com/p/the-global-mega-trends-shaping-the">The Global Mega Trends Shaping the Future of Work</a>. A big-picture guide to the forces unbundling jobs, organisations, careers and the social contract.</li><li><a href="https://wrk3.substack.com/p/future-of-jobs-report-2025">Future of Jobs Report 2025</a>. What the World Economic Forum&#x27;s jobs forecast gets right, and where leaders should read it with caution.</li><li><a href="https://wrk3.substack.com/p/ai-geism">AI-geism</a>. Will AI help older workers stay relevant, or become another excuse to write them off?</li></ol>
   </div>
 </section>
-<section class="section surface">
+<section class="section">
   <div class="wrap">
     <h2>Four ways to use us</h2>
-    <div class="grid two"><article class="card"><h3>Speaking</h3><p>Keynotes and briefings on work after jobs, agentic organizations and the AI operating system.</p><p><a href="/services/speaking/">See speaking</a></p></article><article class="card"><h3>Workshops</h3><p>Sessions that give a team a shared language for what is changing and what to do next. 60 minutes to a full day.</p><p><a href="/services/workshops/">See workshops</a></p></article><article class="card"><h3>Advisory</h3><p>Strategy for AI-native work: operating model, skills, workflows, organizational memory.</p><p><a href="/services/advisory/">See advisory</a></p></article><article class="card"><h3>Custom research</h3><p>Original research and reports on a question your organization needs answered.</p><p><a href="/services/research/">See research</a></p></article></div>
+    <div class="service-panels"><article class="service-panel"><div class="panel-copy"><div class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3>Speaking</h3><p>Keynotes and briefings on work after jobs, agentic organizations and the AI operating system.</p><p><a class="text-link" href="/services/speaking/">See speaking</a></p></div><div class="panel-art"><svg viewBox="0 0 360 240" aria-hidden="true"><path d="M28 196c48-18 72-96 128-104 62-8 86 54 148 28" fill="none" stroke="#ff5cc0" stroke-width="1.2" opacity="0.75"/><path d="M36 168c62-8 78-78 132-70 44 6 62 42 124 16" fill="none" stroke="#f3109d" stroke-width="1.7"/><path d="M180 28v132" stroke="#ff1f4f" stroke-width="1.15" opacity="0.9"/><circle cx="180" cy="34" r="8" fill="#f3109d"/><path d="M64 206h232" stroke="#3a3850" stroke-width="1"/><circle cx="92" cy="186" r="4.5" fill="#ff5cc0"/><circle cx="138" cy="194" r="3" fill="#ff5cc0" opacity="0.65"/><circle cx="222" cy="190" r="4.5" fill="#ff5cc0"/><circle cx="268" cy="178" r="3.5" fill="#ff1f4f"/><path d="M118 86c28 18 46 18 74 0" fill="none" stroke="#ff5cc0" stroke-width="1.2" opacity="0.8"/></svg></div></article><article class="service-panel"><div class="panel-copy"><div class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="9" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="18" y="7" width="9" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="5" y="18" width="9" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="18" y="18" width="9" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><h3>Workshops</h3><p>Sessions that give a team a shared language for what is changing and what to do next. 60 minutes to a full day.</p><p><a class="text-link" href="/services/workshops/">See workshops</a></p></div><div class="panel-art"><svg viewBox="0 0 360 240" aria-hidden="true"><rect x="36" y="58" width="118" height="146" rx="18" fill="none" stroke="#ff5cc0" stroke-width="1.4"/><circle cx="72" cy="96" r="8" fill="none" stroke="#ff5cc0" stroke-width="1.3"/><path d="M58 150h74M58 166h52" stroke="#ff5cc0" stroke-width="1.2" opacity="0.8"/><rect x="118" y="28" width="132" height="168" rx="20" fill="#1c1b2e" stroke="#f3109d" stroke-width="1.6"/><path d="M146 72h76M146 96h58" stroke="#ff5cc0" stroke-width="1.3"/><circle cx="184" cy="132" r="16" fill="none" stroke="#f3109d" stroke-width="1.5"/><circle cx="184" cy="132" r="4" fill="#f3109d"/><rect x="206" y="70" width="118" height="132" rx="18" fill="none" stroke="#ff1f4f" stroke-width="1.4"/><path d="M230 108h70M230 126h48M230 144h62" stroke="#ff1f4f" stroke-width="1.2" opacity="0.85"/></svg></div></article><article class="service-panel"><div class="panel-copy"><div class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24c4-8 6-12 10-12s6 4 10 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="10" r="2.2" fill="currentColor"/></svg></div><h3>Advisory</h3><p>Strategy for AI-native work: operating model, skills, workflows, organizational memory.</p><p><a class="text-link" href="/services/advisory/">See advisory</a></p></div><div class="panel-art"><svg viewBox="0 0 360 240" aria-hidden="true"><circle cx="178" cy="118" r="16" fill="#f3109d"/><circle cx="178" cy="118" r="34" fill="none" stroke="#ff5cc0" stroke-width="1.2" opacity="0.7"/><path d="M178 118L64 58M178 118L292 46M178 118L86 196M178 118L286 188M178 118L176 36" stroke="#f3109d" stroke-width="1.2"/><circle cx="64" cy="58" r="6" fill="none" stroke="#ff5cc0" stroke-width="1.5"/><circle cx="292" cy="46" r="7" fill="#ff1f4f"/><circle cx="86" cy="196" r="5" fill="#ff5cc0"/><circle cx="286" cy="188" r="6" fill="none" stroke="#ff5cc0" stroke-width="1.5"/><circle cx="176" cy="36" r="4" fill="#ff5cc0"/><path d="M64 58c30 40 20 70 0 96" fill="none" stroke="#ff1f4f" stroke-width="1" opacity="0.7"/><path d="M292 46c-18 48-8 78 6 110" fill="none" stroke="#ff5cc0" stroke-width="1" opacity="0.65"/></svg></div></article><article class="service-panel"><div class="panel-copy"><div class="service-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24V8M6 24h20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 20l5-6 4 3 6-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Custom research</h3><p>Original research and reports on a question your organization needs answered.</p><p><a class="text-link" href="/services/research/">See research</a></p></div><div class="panel-art"><svg viewBox="0 0 360 240" aria-hidden="true"><path d="M48 196h268" stroke="#3a3850" stroke-width="1.2"/><rect x="72" y="128" width="28" height="68" rx="6" fill="#ff5cc0" opacity="0.45"/><rect x="116" y="96" width="28" height="100" rx="6" fill="#ff5cc0" opacity="0.7"/><rect x="160" y="72" width="28" height="124" rx="6" fill="#f3109d"/><rect x="204" y="108" width="28" height="88" rx="6" fill="#ff1f4f" opacity="0.85"/><rect x="248" y="54" width="28" height="142" rx="6" fill="#f3109d" opacity="0.55"/><path d="M70 150c46-62 78-18 112-48 28-24 52 8 96-46" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.8"/><circle cx="278" cy="56" r="5" fill="#f3109d"/><path d="M48 48h36M48 48v18" stroke="#ff5cc0" stroke-width="1.2"/></svg></div></article></div>
     <p><a href="/contact/">Not sure which fits? Tell us what you're trying to achieve.</a></p>
     <p>Brands that want to be part of the conversation: see <a href="/partners/">Partnerships</a>.</p>
   </div>
 </section>
-<section class="section">
+<section class="section band-dark chapter">
   <div class="wrap">
     <h2>What readers say</h2>
-    <div class="quote-grid"><figure class="card quote"><blockquote><p>Outstanding speculation on the future of work.</p></blockquote><figcaption>Hung Lee, Recruiting Brainfood</figcaption></figure><figure class="card quote"><blockquote><p>Their thinking is consistently a few years ahead of the vast majority of analysts and consultants in our space.</p></blockquote><figcaption>David Green, People Analytics leader</figcaption></figure><figure class="card quote"><blockquote><p>A provocational and thoughtful piece of future-projecting.</p></blockquote><figcaption>Perry Timms</figcaption><p class="confirm"><span class="flag">Confirm before launch</span> the published quote is longer; use the exact excerpt Matteo prefers</p></figure></div><p class="confirm"><span class="flag">Confirm before launch</span> permission to reuse each name on the site</p>
+    <figure class="pullquote"><blockquote><p>Outstanding speculation on the future of work.</p></blockquote><figcaption>Hung Lee, Recruiting Brainfood</figcaption></figure><div class="quote-support"><figure class="quote quote-support-item"><blockquote><p>Their thinking is consistently a few years ahead of the vast majority of analysts and consultants in our space.</p></blockquote><figcaption>David Green, People Analytics leader</figcaption></figure><figure class="quote quote-support-item"><blockquote><p>A provocational and thoughtful piece of future-projecting.</p></blockquote><figcaption>Perry Timms</figcaption></figure></div>
   </div>
 </section>
 <section class="section surface">
@@ -189,24 +203,27 @@
     <h2>Who is behind this</h2>
     <div class="grid two">
     <article class="card person">
+      <img class="person-photo" src="/assets/portraits/matteo.jpg" alt="Matteo Cellini" width="720" height="900">
       <h3>Matteo Cellini</h3>
       <p>Writer and operator based in Rome. Writes about AI-native work, agents, careers and skills.</p>
       <p><a href="/about/">About Matteo</a></p>
     </article>
     <article class="card person">
+      <img class="person-photo" src="/assets/portraits/andy.jpg" alt="Andy Spence" width="840" height="840">
       <h3>Andy Spence</h3>
       <p>Workforce futurist, keynote speaker, 20+ years helping organisations change how they work.</p>
       <p><a href="/about/">About Andy</a></p>
     </article>
   </div>
-  <aside class="tbd" role="note"><p class="flag">Still open</p><p>portraits of Matteo and Andy</p></aside>
   <p>Both Matteo and Andy give talks and run workshops. <a href="/services/speaking/">Speaking and workshops</a></p>
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>One email a week. Mostly arguments.</h2>
-    <form class="subscribe-form" action="https://wrk3.substack.com/subscribe" method="get" novalidate>
+    <div class="signup-row">
+      <div>
+        <form class="subscribe-form" action="https://wrk3.substack.com/subscribe" method="get" novalidate>
       <label class="sr-only" for="home-end-email">Email</label>
       <input id="home-end-email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
       <button class="button" type="submit">Subscribe free</button>
@@ -214,7 +231,18 @@
       <p class="form-error" role="alert" hidden>That address does not look right.</p>
       <p class="micro">Check your inbox and confirm. That second click is Substack's.</p>
     </form>
-    <p><a href="/newsletter/#plans">See paid plans</a></p>
+        <p><a href="/newsletter/#plans">See paid plans</a></p>
+      </div>
+      <a class="issue-card" href="https://wrk3.substack.com/p/brazils-new-weekend">
+      <img src="/assets/covers/brazils-new-weekend.jpg" alt="" width="160" height="90">
+      <span class="issue-copy">
+        <span class="issue-kicker">Latest issue</span>
+        <span class="issue-title">Brazil’s New Weekend</span>
+        <span class="issue-meta"><time datetime="2026-12-10">10 Dec 2026</time> · Andy Spence</span>
+        <span class="issue-excerpt">A shorter week by law sounds good for everyone. Brazil shows why one size fits some.</span>
+      </span>
+    </a>
+    </div>
   </div>
 </section>
 </main>
@@ -254,7 +282,7 @@
       </div>
     </div>
     <h2>Social</h2>
-    <aside class="tbd" role="note"><p class="flag">Still open</p><p>X, Bluesky, Instagram and a YouTube channel URL are not confirmed. LinkedIn and Substack profiles for Matteo and Andy are on the About page.</p></aside>
+    
     <div class="footer-base">
       <p>Sponsored content is always labelled.</p>
       <p><button type="button" class="link-button" id="cookie-settings">Cookie settings</button></p>

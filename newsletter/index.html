@@ -27,6 +27,7 @@
   <meta name="theme-color" content="#121121">
   <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-latin-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css">
   <!-- Umami Cloud, cookieless, no consent required.
        Matteo has no Umami account yet. REPLACE_WITH_UMAMI_WEBSITE_ID is a placeholder.
@@ -90,7 +91,9 @@
     <div class="rule" aria-hidden="true"></div>
     <h1>One email a week about work, and why it keeps changing</h1>
     <p class="lede">Essays, charts and a few strong opinions on AI-native work. Free to read. Unsubscribe in one click.</p>
-    <form class="subscribe-form" action="https://wrk3.substack.com/subscribe" method="get" novalidate>
+    <div class="signup-row">
+      <div>
+        <form class="subscribe-form" action="https://wrk3.substack.com/subscribe" method="get" novalidate>
       <label class="sr-only" for="news-hero-email">Email</label>
       <input id="news-hero-email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
       <button class="button" type="submit">Subscribe free</button>
@@ -98,15 +101,26 @@
       <p class="form-error" role="alert" hidden>That address does not look right.</p>
       <p class="micro">Check your inbox and confirm. That second click is Substack's.</p>
     </form>
-    <p class="micro">Powered by Substack. We will not sell your address.</p>
-    <p class="confirm"><span class="flag">Confirm before launch</span> sentence matches Substack&#x27;s terms and Matteo&#x27;s intent</p>
+        <p class="micro">Powered by Substack. We will not sell your address.</p>
+      </div>
+      <a class="issue-card" href="https://wrk3.substack.com/p/brazils-new-weekend">
+      <img src="/assets/covers/brazils-new-weekend.jpg" alt="" width="160" height="90">
+      <span class="issue-copy">
+        <span class="issue-kicker">Latest issue</span>
+        <span class="issue-title">Brazil’s New Weekend</span>
+        <span class="issue-meta"><time datetime="2026-12-10">10 Dec 2026</time> · Andy Spence</span>
+        <span class="issue-excerpt">A shorter week by law sounds good for everyone. Brazil shows why one size fits some.</span>
+      </span>
+    </a>
+    </div>
+    
   </div>
 </section>
 <section class="section">
   <div class="wrap">
     <h2>What you get</h2>
     <ul><li>Essays on AI, agents, jobs, ownership and careers</li><li>Charts and data stories (&quot;7 Charts&quot;)</li><li>A monthly round-up with our actual opinions</li><li>Invitations to live Brains Trust sessions for paid members</li></ul>
-    <p class="confirm"><span class="flag">Confirm before launch</span> cadence and free-tier rules. The May 2026 post says three essays a month, a monthly round-up, and one free essay a month on the free plan, but the archive shows more free posts than that. That count is not published as a promise.</p>
+    
   </div>
 </section>
 <section class="section surface" id="plans">
@@ -121,15 +135,15 @@
       <article class="card">
         <h3>Futurist</h3>
         <p>$8 per month or $80 per year. All essays, the round-up, Brains Trust invitations, the mega trends PDF report and future quarterly reports, early access to the tools we are building.</p>
-        <p class="confirm"><span class="flag">Confirm before launch</span> prices and benefits from the May 2026 post; check the live Substack plan page before launch</p>
+        
       </article>
       <article class="card">
         <h3>Founding Member</h3>
         <p>$250 per year, limited to 100 people. Everything in Futurist, plus 1:1 time with Andy and Matteo and input on the roadmap.</p>
-        <p class="confirm"><span class="flag">Confirm before launch</span> still on sale and how many seats are left</p>
+        
       </article>
     </div>
-    <aside class="tbd" role="note"><p class="flag">Still open</p><p>Builder to test the URL pattern that preselects a Substack plan. Paid plans are not linked to a guessed plan URL.</p></aside>
+    
     <p><a href="https://wrk3.substack.com/subscribe">Open the Substack subscribe page</a>. This link does not preselect a plan.</p>
   </div>
 </section>
@@ -140,9 +154,8 @@
     <h2>FAQ</h2>
     <h3>Is it really free?</h3>
     <p>Yes, the free plan stays free. Paid plans add the full archive and the live sessions.</p>
-    <p class="confirm"><span class="flag">Confirm before launch</span> free plan wording</p>
-    <h3>How often does it arrive?</h3>
-    <aside class="tbd" role="note"><p class="flag">Still open</p><p>cadence</p></aside>
+    
+    
     <h3>Can I read the archive first?</h3>
     <p>Yes. See <a href="/articles/">Essays</a>.</p>
     <h3>Can I sponsor it?</h3>
@@ -187,7 +200,7 @@
       </div>
     </div>
     <h2>Social</h2>
-    <aside class="tbd" role="note"><p class="flag">Still open</p><p>X, Bluesky, Instagram and a YouTube channel URL are not confirmed. LinkedIn and Substack profiles for Matteo and Andy are on the About page.</p></aside>
+    
     <div class="footer-base">
       <p>Sponsored content is always labelled.</p>
       <p><button type="button" class="link-button" id="cookie-settings">Cookie settings</button></p>

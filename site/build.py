@@ -14,12 +14,15 @@ from lib import (
     PLACEHOLDERS,
     ROOT,
     SITE,
+    access_bits,
     confirm,
     essay_card,
     esc,
+    fmt_date,
     load_json,
     page,
     redirect,
+    strip_emoji,
     subscribe_form,
     tbd,
     video_button,
@@ -30,10 +33,62 @@ ESSAYS = load_json("essays.json")
 TOPICS = load_json("topics.json")
 TOPIC_OF = TOPICS.get("map") or {}
 POSTS = ESSAYS["posts"]
+COVERS = {
+    "brazils-new-weekend": "/assets/covers/brazils-new-weekend.jpg",
+    "excited-unprepared-distrustful-how": "/assets/covers/excited-unprepared-distrustful-how.jpg",
+    "the-nonlinear-advantage-and-system": "/assets/covers/the-nonlinear-advantage-and-system.jpg",
+    "future-of-work-myths": "/assets/covers/future-of-work-myths.jpg",
+}
 
 
 def bullets(items):
     return "<ul>" + "".join(f"<li>{esc(item)}</li>" for item in items) + "</ul>"
+
+
+def portrait(src, alt):
+    return (
+        f'<figure class="portrait"><img src="{esc(src)}" alt="{esc(alt)}" width="720" height="900"></figure>'
+    )
+
+
+def issue_mock():
+    post = POSTS[0]
+    title = strip_emoji(post["title"])
+    subtitle = strip_emoji(post["subtitle"])
+    names = " and ".join(n for n in post.get("authors") or [] if n)
+    return f"""<a class="issue-card" href="{esc(post['url'])}">
+      <img src="{esc(COVERS[post['slug']])}" alt="" width="160" height="90">
+      <span class="issue-copy">
+        <span class="issue-kicker">Latest issue</span>
+        <span class="issue-title">{esc(title)}</span>
+        <span class="issue-meta"><time datetime="{esc(post['date'][:10])}">{esc(fmt_date(post['date']))}</time> · {esc(names)}</span>
+        <span class="issue-excerpt">{esc(subtitle)}</span>
+      </span>
+    </a>"""
+
+
+def essay_visual(post, feature=False):
+    title = strip_emoji(post["title"])
+    subtitle = strip_emoji(post["subtitle"])
+    names = [n for n in post.get("authors") or [] if n]
+    short, access, long_label, link_text = access_bits(post.get("audience"))
+    author = esc(" and ".join(names)) if names else ""
+    cover = COVERS.get(post["slug"], "")
+    image = f'<img class="essay-cover" src="{esc(cover)}" alt="" width="1200" height="675">' if cover else ""
+    kind = "essay-card essay-feature" if feature else "essay-card"
+    longer = "" if short == long_label else f' <span class="essay-meta">{esc(long_label)}</span>'
+    author_html = f'<p class="essay-meta">{author}</p>' if author else ""
+    sub = f"<p>{esc(subtitle)}</p>" if subtitle else ""
+    return f"""<article class="{kind}">
+      {image}
+      <div class="essay-copy">
+        <p class="essay-meta"><span class="badge badge-{esc(access)}">{esc(short)}</span>{longer} <time datetime="{esc(post['date'][:10])}">{esc(fmt_date(post['date']))}</time></p>
+        <h3><a href="{esc(post['url'])}">{esc(title)}</a></h3>
+        {sub}
+        {author_html}
+        <p><a href="{esc(post['url'])}">{esc(link_text)}</a></p>
+      </div>
+    </article>"""
 
 
 def start_here():
@@ -78,7 +133,7 @@ def start_here():
 
 
 def proof_strip():
-    return f"""<section class="section-tight">
+    return f"""<section class="stat-band">
   <div class="wrap">
     <ul class="proof">
       <li><p class="proof-value">29,873</p><p class="proof-label">subscribers</p></li>
@@ -102,32 +157,45 @@ def questions():
     ]
     html = []
     for i, (title, text) in enumerate(cards, start=1):
+        feature = " bento-feature" if i == 1 else ""
         html.append(
-            f'<article class="card"><p class="index-no">{i:02d}</p><h3><a href="/articles/">{esc(title)}</a></h3><p>{esc(text)}</p></article>'
+            f'<article class="bento-tile{feature}"><p class="index-no">{i:02d}</p><h3><a href="/articles/">{esc(title)}</a></h3><p>{esc(text)}</p></article>'
         )
-    return f"""<section class="section surface">
+    return f"""<section class="section band-dark chapter">
   <div class="wrap">
     <h2>Six questions we keep asking</h2>
     <p class="narrow">The future of work is a bundle of separate markets. Here is the part of it we follow.</p>
     {tbd("topic slugs. These cards open the essays hub without a topic filter, because posts are not mapped to topics yet.")}
-    <div class="grid three">{''.join(html)}</div>
+    <div class="bento">{''.join(html)}</div>
   </div>
 </section>"""
 
 
 def service_cards():
+    icons = [
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="9" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="18" y="7" width="9" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="5" y="18" width="9" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="18" y="18" width="9" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24c4-8 6-12 10-12s6 4 10 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="10" r="2.2" fill="currentColor"/></svg>',
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24V8M6 24h20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 20l5-6 4 3 6-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    ]
     cards = [
         ("Speaking", "Keynotes and briefings on work after jobs, agentic organizations and the AI operating system.", "/services/speaking/", "See speaking"),
         ("Workshops", "Sessions that give a team a shared language for what is changing and what to do next. 60 minutes to a full day.", "/services/workshops/", "See workshops"),
         ("Advisory", "Strategy for AI-native work: operating model, skills, workflows, organizational memory.", "/services/advisory/", "See advisory"),
         ("Custom research", "Original research and reports on a question your organization needs answered.", "/services/research/", "See research"),
     ]
+    arts = [
+        '<svg viewBox="0 0 360 240" aria-hidden="true"><path d="M28 196c48-18 72-96 128-104 62-8 86 54 148 28" fill="none" stroke="#ff5cc0" stroke-width="1.2" opacity="0.75"/><path d="M36 168c62-8 78-78 132-70 44 6 62 42 124 16" fill="none" stroke="#f3109d" stroke-width="1.7"/><path d="M180 28v132" stroke="#ff1f4f" stroke-width="1.15" opacity="0.9"/><circle cx="180" cy="34" r="8" fill="#f3109d"/><path d="M64 206h232" stroke="#3a3850" stroke-width="1"/><circle cx="92" cy="186" r="4.5" fill="#ff5cc0"/><circle cx="138" cy="194" r="3" fill="#ff5cc0" opacity="0.65"/><circle cx="222" cy="190" r="4.5" fill="#ff5cc0"/><circle cx="268" cy="178" r="3.5" fill="#ff1f4f"/><path d="M118 86c28 18 46 18 74 0" fill="none" stroke="#ff5cc0" stroke-width="1.2" opacity="0.8"/></svg>',
+        '<svg viewBox="0 0 360 240" aria-hidden="true"><rect x="36" y="58" width="118" height="146" rx="18" fill="none" stroke="#ff5cc0" stroke-width="1.4"/><circle cx="72" cy="96" r="8" fill="none" stroke="#ff5cc0" stroke-width="1.3"/><path d="M58 150h74M58 166h52" stroke="#ff5cc0" stroke-width="1.2" opacity="0.8"/><rect x="118" y="28" width="132" height="168" rx="20" fill="#1c1b2e" stroke="#f3109d" stroke-width="1.6"/><path d="M146 72h76M146 96h58" stroke="#ff5cc0" stroke-width="1.3"/><circle cx="184" cy="132" r="16" fill="none" stroke="#f3109d" stroke-width="1.5"/><circle cx="184" cy="132" r="4" fill="#f3109d"/><rect x="206" y="70" width="118" height="132" rx="18" fill="none" stroke="#ff1f4f" stroke-width="1.4"/><path d="M230 108h70M230 126h48M230 144h62" stroke="#ff1f4f" stroke-width="1.2" opacity="0.85"/></svg>',
+        '<svg viewBox="0 0 360 240" aria-hidden="true"><circle cx="178" cy="118" r="16" fill="#f3109d"/><circle cx="178" cy="118" r="34" fill="none" stroke="#ff5cc0" stroke-width="1.2" opacity="0.7"/><path d="M178 118L64 58M178 118L292 46M178 118L86 196M178 118L286 188M178 118L176 36" stroke="#f3109d" stroke-width="1.2"/><circle cx="64" cy="58" r="6" fill="none" stroke="#ff5cc0" stroke-width="1.5"/><circle cx="292" cy="46" r="7" fill="#ff1f4f"/><circle cx="86" cy="196" r="5" fill="#ff5cc0"/><circle cx="286" cy="188" r="6" fill="none" stroke="#ff5cc0" stroke-width="1.5"/><circle cx="176" cy="36" r="4" fill="#ff5cc0"/><path d="M64 58c30 40 20 70 0 96" fill="none" stroke="#ff1f4f" stroke-width="1" opacity="0.7"/><path d="M292 46c-18 48-8 78 6 110" fill="none" stroke="#ff5cc0" stroke-width="1" opacity="0.65"/></svg>',
+        '<svg viewBox="0 0 360 240" aria-hidden="true"><path d="M48 196h268" stroke="#3a3850" stroke-width="1.2"/><rect x="72" y="128" width="28" height="68" rx="6" fill="#ff5cc0" opacity="0.45"/><rect x="116" y="96" width="28" height="100" rx="6" fill="#ff5cc0" opacity="0.7"/><rect x="160" y="72" width="28" height="124" rx="6" fill="#f3109d"/><rect x="204" y="108" width="28" height="88" rx="6" fill="#ff1f4f" opacity="0.85"/><rect x="248" y="54" width="28" height="142" rx="6" fill="#f3109d" opacity="0.55"/><path d="M70 150c46-62 78-18 112-48 28-24 52 8 96-46" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.8"/><circle cx="278" cy="56" r="5" fill="#f3109d"/><path d="M48 48h36M48 48v18" stroke="#ff5cc0" stroke-width="1.2"/></svg>',
+    ]
     html = []
-    for title, text, href, label in cards:
+    for icon, art, (title, text, href, label) in zip(icons, arts, cards):
         html.append(
-            f'<article class="card"><h3>{esc(title)}</h3><p>{esc(text)}</p><p><a href="{href}">{esc(label)}</a></p></article>'
+            f'<article class="service-panel"><div class="panel-copy"><div class="service-icon">{icon}</div><h3>{esc(title)}</h3><p>{esc(text)}</p><p><a class="text-link" href="{href}">{esc(label)}</a></p></div><div class="panel-art">{art}</div></article>'
         )
-    return '<div class="grid two">' + "".join(html) + "</div>"
+    return '<div class="service-panels">' + "".join(html) + "</div>"
 
 
 def quotes_block():
@@ -137,49 +205,57 @@ def quotes_block():
         ("A provocational and thoughtful piece of future-projecting.", "Perry Timms"),
     ]
     html = []
-    for text, name in quotes:
+    for index, (text, name) in enumerate(quotes):
         extra = ""
         if name.startswith("Perry"):
             extra = confirm("the published quote is longer; use the exact excerpt Matteo prefers")
+        kind = "pullquote" if index == 0 else "quote quote-support-item"
         html.append(
-            f'<figure class="card quote"><blockquote><p>{esc(text)}</p></blockquote><figcaption>{esc(name)}</figcaption>{extra}</figure>'
+            f'<figure class="{kind}"><blockquote><p>{esc(text)}</p></blockquote><figcaption>{esc(name)}</figcaption>{extra}</figure>'
         )
     return (
-        '<div class="quote-grid">'
-        + "".join(html)
+        html[0]
+        + '<div class="quote-support">'
+        + "".join(html[1:])
         + "</div>"
         + confirm("permission to reuse each name on the site")
     )
 
 
 def people_cards():
-    return f"""<div class="grid two">
+    return """<div class="grid two">
     <article class="card person">
+      <img class="person-photo" src="/assets/portraits/matteo.jpg" alt="Matteo Cellini" width="720" height="900">
       <h3>Matteo Cellini</h3>
       <p>Writer and operator based in Rome. Writes about AI-native work, agents, careers and skills.</p>
       <p><a href="/about/">About Matteo</a></p>
     </article>
     <article class="card person">
+      <img class="person-photo" src="/assets/portraits/andy.jpg" alt="Andy Spence" width="840" height="840">
       <h3>Andy Spence</h3>
       <p>Workforce futurist, keynote speaker, 20+ years helping organisations change how they work.</p>
       <p><a href="/about/">About Andy</a></p>
     </article>
   </div>
-  {tbd("portraits of Matteo and Andy")}
   <p>Both Matteo and Andy give talks and run workshops. <a href="/services/speaking/">Speaking and workshops</a></p>"""
 
 
 def home():
-    latest = []
-    for post in POSTS[:6]:
-        latest.append(essay_card(post, TOPIC_OF.get(post["slug"], "")))
+    shown = POSTS[:4]
+    feature = essay_visual(shown[0], feature=True)
+    rail = "".join(essay_visual(post) for post in shown[1:])
     body = f"""<section class="hero band-dark">
   <div class="wrap">
     <div class="rule" aria-hidden="true"></div>
     <h1>The future of work, minus the press release.</h1>
     <p class="lede">Work3 is a weekly newsletter and research project by Matteo Cellini and Andy Spence. We follow what AI agents, platforms and new ownership models do to jobs, companies and careers, and we skip the part where everything is "transformative."</p>
-    {subscribe_form("Free. One email a week. Unsubscribe whenever you like.", "home-hero")}
-    <p class="button-row"><a class="button secondary" href="/services/">Work with us</a></p>
+    <div class="signup-row">
+      <div>
+        {subscribe_form("Free. One email a week. Unsubscribe whenever you like.", "home-hero")}
+        <p class="button-row"><a class="button secondary" href="/services/">Work with us</a></p>
+      </div>
+      {issue_mock()}
+    </div>
   </div>
 </section>
 {proof_strip()}
@@ -187,18 +263,18 @@ def home():
 <section class="section">
   <div class="wrap">
     <h2>Latest essays</h2>
-    <div class="essay-list">{''.join(latest)}</div>
+    <div class="essay-editorial"><div class="essay-feature-wrap">{feature}</div><div class="essay-rail">{rail}</div></div>
     <p><a href="/articles/">All essays</a></p>
   </div>
 </section>
-<section class="section">
+<section class="section band-dark chapter">
   <div class="wrap">
     <h2>If you only read six</h2>
     <p>These are our most-read essays, picked by the numbers and not by our mood.</p>
     {start_here()}
   </div>
 </section>
-<section class="section surface">
+<section class="section">
   <div class="wrap">
     <h2>Four ways to use us</h2>
     {service_cards()}
@@ -206,7 +282,7 @@ def home():
     <p>Brands that want to be part of the conversation: see <a href="/partners/">Partnerships</a>.</p>
   </div>
 </section>
-<section class="section">
+<section class="section band-dark chapter">
   <div class="wrap">
     <h2>What readers say</h2>
     {quotes_block()}
@@ -218,11 +294,16 @@ def home():
     {people_cards()}
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>One email a week. Mostly arguments.</h2>
-    {subscribe_form(form_id="home-end")}
-    <p><a href="/newsletter/#plans">See paid plans</a></p>
+    <div class="signup-row">
+      <div>
+        {subscribe_form(form_id="home-end")}
+        <p><a href="/newsletter/#plans">See paid plans</a></p>
+      </div>
+      {issue_mock()}
+    </div>
   </div>
 </section>"""
     org = {
@@ -260,7 +341,7 @@ def services():
     {service_cards()}
   </div>
 </section>
-<section class="section surface">
+<section class="section band-dark chapter">
   <div class="wrap narrow">
     <h2>Not sure which fits?</h2>
     <p>A keynote and a workshop use the same material. The difference is how much your people have to do. Tell us what you want to achieve and we will suggest a route.</p>
@@ -310,14 +391,15 @@ def speaking():
     <div class="grid two">
       <article class="card">
         <h3>Andy Spence</h3>
+        {portrait("/assets/portraits/andy.jpg", "Andy Spence")}
         <p>Andy combines a master's in Cognitive Science and Artificial Intelligence with more than 20 years of helping organisations change how they work. He has 13 years of speaking experience across more than 20 countries. Expect a clear point of view, global data, real transformation stories and a dash of humour.</p>
         {video_button("oMHWoD5OOYU", "60 seconds at Next Learning 2025")}
         {confirm("this is the right clip")}
       </article>
       <article class="card">
         <h3>Matteo Cellini</h3>
-        {tbd("Portrait of Matteo Cellini. No professional photo is available. A casual 2017 photo and AI-generated portraits are not used.", "portrait-slot")}
-        <p>Matteo Cellini is the founder of Work3, the weekly newsletter on the future of work he writes with Andy Spence. Based in Rome, he has spent his career in digital marketing, at Yahoo!, Expedia Group, the startup DayBreakHotels and the consultancy Alkemy. He teaches at Luiss Business School and is writing the book Knowledge Capital.</p>
+        {portrait("/assets/portraits/matteo.jpg", "Matteo Cellini")}
+        <p>Matteo Cellini is the founder of Work3, the weekly newsletter on the future of work he writes with Andy Spence. Based in Rome, he has spent his career in digital marketing, at Yahoo!, Expedia Group, the startup DayBreakHotels and the consultancy Alkemy. He has taught at Luiss Business School and is writing the book Knowledge Capital.</p>
         {confirm("Alkemy title, and whether to name Alkemy. The CVs list the role as 2020 to present, with different titles: Director, AI and Growth Marketing; Director, Digital Marketing; Director, Growth Marketing. A May 2026 podcast description says Chief Marketing Officer.")}
         {confirm("Whether Luiss Business School teaching is current. Two CVs say 2023 to present, one says 2023 to 2025, and one does not list it. A Luiss email of 22 December 2025 still addressed him as Prof. Cellini for the Executive Programme in Managing Artificial Intelligence.")}
         <p>Languages: Italian, native or bilingual; English, full professional proficiency; French, limited working proficiency.</p>
@@ -325,10 +407,9 @@ def speaking():
         <p><a href="/about/">More about Matteo</a></p>
       </article>
     </div>
-    {tbd("Portrait of Andy. Matteo's slot is on his card: no professional photo is available, and the 2017 photo and AI-generated portraits are not used.")}
   </div>
 </section>
-<section class="section surface">
+<section class="section band-dark chapter">
   <div class="wrap narrow">
     <h2>The question behind the talks</h2>
     <p>Many leaders ask "How do we implement AI?" There is a bigger question: "What kind of organisation do we want to become?" The talks start there.</p>
@@ -343,10 +424,7 @@ def speaking():
     <h3>Talks by Matteo Cellini</h3>
     <h3>Human + AI: Come farli funzionare insieme per sbloccare nuovi scenari ed opportunità nel futuro del lavoro</h3>
     <p>From hype to practice: trends, non-linear careers, and exponential and decentralised organisations. We Make Future 2024, BolognaFiere, 15 June 2024. <a href="https://www.wemakefuture.it/2024/relatori/">Speaker list</a>.</p>
-    <h3>How on-chain credentialing will change the way in which we work together</h3>
-    <p>Also titled "DAOs and the future of work". UrbeTalks #4, Rome, 13 December 2022. The slides are signed Matteo C., Marketing Director at Alkemy, Writer at Work3.</p>
-    {confirm("UrbeTalks 2022 speaking slot. It is inferred from his slides and from a mention in the event post. Confirm with Matteo before treating the slot as settled.")}
-    {tbd("Talk titles and descriptions beyond We Make Future 2024 and UrbeTalks 2022. His current talk topics are not in the dossier.")}
+    {tbd("Talk titles and descriptions beyond We Make Future 2024. His current talk topics are not in the dossier. UrbeTalks 2022 is left off: the slot was inferred, not confirmed.")}
     <h2>Podcasts with Matteo</h2>
     <ul>
       <li><a href="https://open.spotify.com/episode/2vx2vTMhXadsj0sGYbYrMu">Human Cloud, Ep. 82: Matteo Cellini, CMO and Founder of Work 3</a>, 6 February 2023.</li>
@@ -393,7 +471,7 @@ def speaking():
     {confirm("all claims copied from the published speaker page")}
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>Planning an event?</h2>
     <p>Send the date, city, audience size and theme, and tell us if you have Andy, Matteo or both in mind. We reply with ideas and availability.</p>
@@ -447,7 +525,7 @@ def workshops():
     </ul>
   </div>
 </section>
-<section class="section surface">
+<section class="section band-dark chapter">
   <div class="wrap">
     <h2>How the session runs</h2>
     <ol class="steps">{''.join(f'<li>{esc(step)}</li>' for step in steps)}</ol>
@@ -513,7 +591,7 @@ def workshops():
     {tbd("Matteo's workshop bio, the sessions he runs, and languages")}
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>Tell us what you are working on</h2>
     <p>Every session is tailored to your people and priorities. Send a short brief and we will return a proposal within two working days.</p>
@@ -576,11 +654,10 @@ def advisory():
     <h2>Who you work with</h2>
     <p>Matteo Cellini and Andy Spence. <a href="/about/">About Matteo and Andy</a>.</p>
     {tbd("Which of the two leads which kind of engagement")}
-    <h2>Selected work</h2>
-    {tbd("Matteo and Andy to name any advisory engagements that can be shown publicly. No placeholder logos are used. Leave this section out of a launch build if there are none.")}
+    {tbd("Matteo and Andy to name any advisory engagements that can be shown publicly. No placeholder logos are used. The selected-work heading stays off the page until there is something to show.")}
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>Bring a concrete question</h2>
     <p>A market, a product or a transformation problem is enough. We will help turn the shift into a sharper map and a practical next move.</p>
@@ -640,7 +717,7 @@ def research():
     {confirm("rule must match the partnership editorial principles")}
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>What do you need to know?</h2>
     <p>Tell us the question, and anything that sets the scope: audience, deadline, format. We reply with an approach and a quote.</p>
@@ -734,7 +811,7 @@ def partners():
     </ol>
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>Tell us about your goals</h2>
     <p><a class="button" href="/contact/?topic=partnership">Send enquiry</a></p>
@@ -800,7 +877,7 @@ def articles():
     <p><button type="button" class="button secondary" id="essay-more">Load more</button></p>
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>Get the next one in your inbox</h2>
     {subscribe_form(form_id="articles-end")}
@@ -862,11 +939,10 @@ def charts():
       <p>On Substack, paid subscribers only. Public summary published on Substack: AI creates and destroys jobs at once, labour's share of output is at a record low, and the real question is who owns the value and who pays if the bet fails.</p>
       {confirm("wording from the post's public preview")}
     </article>
-    <h2>Chart gallery</h2>
-    {tbd("which charts are public. Four charts from the Nonlinear Advantage essay exist as images: jobs by age (NLSY), skills change, 100k independents (MBO), four capitals framework. They are not shown. Matteo to decide whether they belong in this hub and if the series is being restyled in magenta. Share-this-chart needs a public image, so there is no share button yet.")}
+    {tbd("which charts are public. Four charts from the Nonlinear Advantage essay exist as images: jobs by age (NLSY), skills change, 100k independents (MBO), four capitals framework. They are not shown. Share-this-chart needs a public image, so there is no share button yet.")}
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>Get the next chart</h2>
     {subscribe_form(form_id="charts-end")}
@@ -894,14 +970,12 @@ def talks():
   <div class="wrap">
     <h1>Talks, podcasts and live sessions</h1>
     <p>Where we speak, where we are interviewed, and the live conversation we run for members.</p>
-    <h2>Upcoming</h2>
-    {tbd("list of dated events. Nothing is confirmed, so no event is published. A candidate in internal notes must not be listed until it is confirmed.")}
+    {tbd("list of dated events. Nothing is confirmed, so no upcoming event is published.")}
     <h2>Past stages</h2>
     {bullets(stages)}
     {confirm("dates from published pages")}
     {tbd("Public links for these stages were not in the brief, so the names are text only.")}
     <h2>Podcasts</h2>
-    <p>Workforce Futurist podcasts are linked from Andy's published speaker page.</p>
     {tbd("Matteo to confirm whether the Workforce Futurist podcast is still active and whether Work3 has its own. The speaker-page URL was not copied into the brief, so it is not linked.")}
     <p>Matteo has been a guest on two public episodes:</p>
     <ul>
@@ -913,7 +987,7 @@ def talks():
     <p><a href="/newsletter/#plans">Join as a paid subscriber</a></p>
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>Want one of us at your event?</h2>
     <p><a class="button" href="/services/speaking/">Speaking</a></p>
@@ -956,10 +1030,10 @@ def about():
   <div class="wrap grid two">
     <article>
       <h2>Matteo Cellini</h2>
-      {tbd("Portrait of Matteo Cellini. No professional photo is available. A casual 2017 photo and AI-generated portraits are not used.", "portrait-slot")}
+      {portrait("/assets/portraits/matteo.jpg", "Matteo Cellini")}
       <p>Matteo Cellini is the founder of Work3, a weekly newsletter and research project on the future of work that he writes with Andy Spence. He started Work3 from Rome, where he is based.</p>
       <p>He has worked in digital marketing since 2007, starting as a social media analyst at Yahoo! in London. He then spent seven years at Expedia Group in Rome, first in SEO and social media and later as Director, Performance Marketing, with global responsibility for campaigns in 29+ markets and 12 languages. From 2017 to 2020 he was Chief Marketing and Operations Officer at the startup DayBreakHotels. Since 2020 he has been a marketing director at the consultancy Alkemy, where he led a team of 50+ marketers across 5 markets and designed AI tools for internal use.</p>
-      <p>At Luiss Business School he teaches in the Executive Programme in Managing Artificial Intelligence. He is writing the book Knowledge Capital.</p>
+      <p>He has taught in Luiss Business School's Executive Programme in Managing Artificial Intelligence. He is writing the book Knowledge Capital.</p>
       {confirm("Alkemy title, and whether to name Alkemy. The CVs list the role as 2020 to present, with different titles: Director, AI and Growth Marketing; Director, Digital Marketing; Director, Growth Marketing. A May 2026 podcast description says Chief Marketing Officer.")}
       {confirm("Whether Luiss Business School teaching is current. Two CVs say 2023 to present, one says 2023 to 2025, and one does not list it. A Luiss email of 22 December 2025 still addressed him as Prof. Cellini for the Executive Programme in Managing Artificial Intelligence.")}
       {confirm("Talent Management, Harvard University, 2022, appears only in the April 2026 CV. It is not in the May 2026 CV, so it is not stated here as a credential.")}
@@ -970,10 +1044,10 @@ def about():
         <li>2013 to 2016. Director, Performance Marketing, Expedia Group, Rome. Global responsibility for performance channels in 29+ markets and 12 languages.</li>
         <li>2017 to 2020. Chief Marketing and Operations Officer, DayBreakHotels, Rome.</li>
         <li>2020 to present. Marketing director, Alkemy, Rome, leading a team of 50+ marketers across 5 markets.</li>
-        <li>Founder, Work3, Rome. The CVs date this from 2022. This page shows the founding year as 2021, marked above for confirmation.</li>
+        <li>Founder, Work3, Rome.</li>
       </ul>
       <h3>Teaching</h3>
-      <p>Luiss Business School, Executive Programme in Managing Artificial Intelligence. The Leadership Lab module is taught in Italian: developing AI products for marketing and putting them into practice. Whether the teaching is current is marked above.</p>
+      <p>Luiss Business School, Executive Programme in Managing Artificial Intelligence. The Leadership Lab module is taught in Italian: developing AI products for marketing and putting them into practice.</p>
       <p>Languages: Italian, native or bilingual; English, full professional proficiency; French, limited working proficiency.</p>
       <p>Lens: AI-native work and the post-job economy</p>
       <p>Recurring questions: What replaces jobs, what becomes a skill, and who owns the work graph?</p>
@@ -987,7 +1061,7 @@ def about():
     </article>
     <article>
       <h2>Andy Spence</h2>
-      {tbd("Photo of Andy")}
+      {portrait("/assets/portraits/andy.jpg", "Andy Spence")}
       <p>Andy is a workforce futurist and keynote speaker with a master's in Cognitive Science and Artificial Intelligence and more than 20 years of helping organisations change how they work. He has spoken in more than 20 countries and is an Adjunct Senior Industry Fellow at RMIT University.</p>
       {confirm("all facts from the published speaker page")}
       <p>Lens: organisations, strategy and adoption</p>
@@ -1000,7 +1074,7 @@ def about():
     </article>
   </div>
 </section>
-<section class="section">
+<section class="section band-dark chapter">
   <div class="wrap">
     <h2>Editorial independence</h2>
     <p>Sponsored content is always labelled. Partners never influence our editorial. We write what we think, including about the technologies and companies that pay to sit near us.</p>
@@ -1011,7 +1085,7 @@ def about():
     {confirm("reuse permission for any further names")}
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>Read us for a few weeks. It is free, and you can leave in one click.</h2>
     {subscribe_form(form_id="about-end")}
@@ -1131,8 +1205,13 @@ def newsletter():
     <div class="rule" aria-hidden="true"></div>
     <h1>One email a week about work, and why it keeps changing</h1>
     <p class="lede">Essays, charts and a few strong opinions on AI-native work. Free to read. Unsubscribe in one click.</p>
-    {subscribe_form(form_id="news-hero")}
-    <p class="micro">Powered by Substack. We will not sell your address.</p>
+    <div class="signup-row">
+      <div>
+        {subscribe_form(form_id="news-hero")}
+        <p class="micro">Powered by Substack. We will not sell your address.</p>
+      </div>
+      {issue_mock()}
+    </div>
     {confirm("sentence matches Substack's terms and Matteo's intent")}
   </div>
 </section>
@@ -1180,8 +1259,7 @@ def newsletter():
     <h3>Is it really free?</h3>
     <p>Yes, the free plan stays free. Paid plans add the full archive and the live sessions.</p>
     {confirm("free plan wording")}
-    <h3>How often does it arrive?</h3>
-    {tbd("cadence")}
+    {tbd("cadence. The how-often question stays off the page until the free-tier rhythm is settled.")}
     <h3>Can I read the archive first?</h3>
     <p>Yes. See <a href="/articles/">Essays</a>.</p>
     <h3>Can I sponsor it?</h3>
@@ -1413,6 +1491,9 @@ def check():
         problems.append("retired Meta pixel id is still present")
     if "https://formsubmit.co/hello@work3.ai" not in text:
         problems.append("FormSubmit action missing")
+    for marker in ("Still open", "Confirm before launch", "[TBD]", "[CONFIRM]"):
+        if marker in text:
+            problems.append("visible internal note: " + marker)
     if b"work3.ai" != (ROOT / "CNAME").read_bytes():
         problems.append("CNAME changed")
     required = [

@@ -17,19 +17,11 @@
   },
   {
     "kind": "tbd",
-    "text": "portraits of Matteo and Andy"
-  },
-  {
-    "kind": "tbd",
     "text": "X, Bluesky, Instagram and a YouTube channel URL are not confirmed. LinkedIn and Substack profiles for Matteo and Andy are on the About page."
   },
   {
     "kind": "confirm",
     "text": "this is the right clip"
-  },
-  {
-    "kind": "tbd",
-    "text": "Portrait of Matteo Cellini. No professional photo is available. A casual 2017 photo and AI-generated portraits are not used."
   },
   {
     "kind": "confirm",
@@ -41,15 +33,7 @@
   },
   {
     "kind": "tbd",
-    "text": "Portrait of Andy. Matteo's slot is on his card: no professional photo is available, and the 2017 photo and AI-generated portraits are not used."
-  },
-  {
-    "kind": "confirm",
-    "text": "UrbeTalks 2022 speaking slot. It is inferred from his slides and from a mention in the event post. Confirm with Matteo before treating the slot as settled."
-  },
-  {
-    "kind": "tbd",
-    "text": "Talk titles and descriptions beyond We Make Future 2024 and UrbeTalks 2022. His current talk topics are not in the dossier."
+    "text": "Talk titles and descriptions beyond We Make Future 2024. His current talk topics are not in the dossier. UrbeTalks 2022 is left off: the slot was inferred, not confirmed."
   },
   {
     "kind": "confirm",
@@ -105,7 +89,7 @@
   },
   {
     "kind": "tbd",
-    "text": "Matteo and Andy to name any advisory engagements that can be shown publicly. No placeholder logos are used. Leave this section out of a launch build if there are none."
+    "text": "Matteo and Andy to name any advisory engagements that can be shown publicly. No placeholder logos are used. The selected-work heading stays off the page until there is something to show."
   },
   {
     "kind": "tbd",
@@ -197,11 +181,11 @@
   },
   {
     "kind": "tbd",
-    "text": "which charts are public. Four charts from the Nonlinear Advantage essay exist as images: jobs by age (NLSY), skills change, 100k independents (MBO), four capitals framework. They are not shown. Matteo to decide whether they belong in this hub and if the series is being restyled in magenta. Share-this-chart needs a public image, so there is no share button yet."
+    "text": "which charts are public. Four charts from the Nonlinear Advantage essay exist as images: jobs by age (NLSY), skills change, 100k independents (MBO), four capitals framework. They are not shown. Share-this-chart needs a public image, so there is no share button yet."
   },
   {
     "kind": "tbd",
-    "text": "list of dated events. Nothing is confirmed, so no event is published. A candidate in internal notes must not be listed until it is confirmed."
+    "text": "list of dated events. Nothing is confirmed, so no upcoming event is published."
   },
   {
     "kind": "confirm",
@@ -220,10 +204,6 @@
     "text": "Founding year is shown as 2021. The CVs say Work3 started in 2022. The Substack archive's first post is 30 June 2021, and a July 2023 LinkedIn article says it had been more than a year since launch."
   },
   {
-    "kind": "tbd",
-    "text": "Portrait of Matteo Cellini. No professional photo is available. A casual 2017 photo and AI-generated portraits are not used."
-  },
-  {
     "kind": "confirm",
     "text": "Alkemy title, and whether to name Alkemy. The CVs list the role as 2020 to present, with different titles: Director, AI and Growth Marketing; Director, Digital Marketing; Director, Growth Marketing. A May 2026 podcast description says Chief Marketing Officer."
   },
@@ -238,10 +218,6 @@
   {
     "kind": "confirm",
     "text": "Social handles other than LinkedIn and the Work3 Substack profile. X @matteocellini is not confirmed. The personal site matteocellini.is is on one CV and did not respond on 15 December 2026. Bluesky, Instagram and YouTube are not listed."
-  },
-  {
-    "kind": "tbd",
-    "text": "Photo of Andy"
   },
   {
     "kind": "confirm",
@@ -297,7 +273,7 @@
   },
   {
     "kind": "tbd",
-    "text": "cadence"
+    "text": "cadence. The how-often question stays off the page until the free-tier rhythm is settled."
   },
   {
     "kind": "tbd",
