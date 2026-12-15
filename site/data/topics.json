@@ -1,0 +1,11 @@
+{
+  "note": "Substack does not tag posts by topic. Map each essay slug to one of the five topic names. The map is empty on purpose: do not invent assignments.",
+  "topics": [
+    "Work as a system",
+    "Work as a human experience",
+    "Careers and skills",
+    "Work and society",
+    "Industries in transition"
+  ],
+  "map": {}
+}

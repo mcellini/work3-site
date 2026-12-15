@@ -1,0 +1,306 @@
+[
+  {
+    "kind": "confirm",
+    "text": "Founding year is shown as 2021. The CVs say Work3 started in 2022. The Substack archive's first post is 30 June 2021."
+  },
+  {
+    "kind": "tbd",
+    "text": "topic slugs. These cards open the essays hub without a topic filter, because posts are not mapped to topics yet."
+  },
+  {
+    "kind": "confirm",
+    "text": "the published quote is longer; use the exact excerpt Matteo prefers"
+  },
+  {
+    "kind": "confirm",
+    "text": "permission to reuse each name on the site"
+  },
+  {
+    "kind": "tbd",
+    "text": "portraits of Matteo and Andy"
+  },
+  {
+    "kind": "tbd",
+    "text": "X, Bluesky, Instagram and a YouTube channel URL are not confirmed. LinkedIn and Substack profiles for Matteo and Andy are on the About page."
+  },
+  {
+    "kind": "confirm",
+    "text": "this is the right clip"
+  },
+  {
+    "kind": "tbd",
+    "text": "Portrait of Matteo Cellini. No professional photo is available. A casual 2017 photo and AI-generated portraits are not used."
+  },
+  {
+    "kind": "confirm",
+    "text": "Alkemy title, and whether to name Alkemy. The CVs list the role as 2020 to present, with different titles: Director, AI and Growth Marketing; Director, Digital Marketing; Director, Growth Marketing. A May 2026 podcast description says Chief Marketing Officer."
+  },
+  {
+    "kind": "confirm",
+    "text": "Whether Luiss Business School teaching is current. Two CVs say 2023 to present, one says 2023 to 2025, and one does not list it. A Luiss email of 22 December 2025 still addressed him as Prof. Cellini for the Executive Programme in Managing Artificial Intelligence."
+  },
+  {
+    "kind": "tbd",
+    "text": "Portrait of Andy. Matteo's slot is on his card: no professional photo is available, and the 2017 photo and AI-generated portraits are not used."
+  },
+  {
+    "kind": "confirm",
+    "text": "UrbeTalks 2022 speaking slot. It is inferred from his slides and from a mention in the event post. Confirm with Matteo before treating the slot as settled."
+  },
+  {
+    "kind": "tbd",
+    "text": "Talk titles and descriptions beyond We Make Future 2024 and UrbeTalks 2022. His current talk topics are not in the dossier."
+  },
+  {
+    "kind": "confirm",
+    "text": "The Human Cloud episode title says CMO, and the Cosmico description says Chief Marketing Officer di Alkemy. Those titles are not confirmed. See the Alkemy title note above."
+  },
+  {
+    "kind": "confirm",
+    "text": "list is copied from the published speaker page"
+  },
+  {
+    "kind": "tbd",
+    "text": "image files and permission. Photo strip named in the brief: Next Learning Den Bosch April 2025, RST Forum Shanghai, Global HR Summit Istanbul June 2024. No image files are included."
+  },
+  {
+    "kind": "confirm",
+    "text": "all three are copied from the published speaker page"
+  },
+  {
+    "kind": "confirm",
+    "text": "all claims copied from the published speaker page"
+  },
+  {
+    "kind": "tbd",
+    "text": "PDF does not exist yet. Download the one-sheet (PDF) stays hidden as a file and is shown here as a placeholder."
+  },
+  {
+    "kind": "confirm",
+    "text": "copied from the published Work with Work3 page; no client names beyond those"
+  },
+  {
+    "kind": "confirm",
+    "text": "from the published speaker page"
+  },
+  {
+    "kind": "tbd",
+    "text": "Matteo's workshop bio, the sessions he runs, and languages"
+  },
+  {
+    "kind": "tbd",
+    "text": "confirm length"
+  },
+  {
+    "kind": "tbd",
+    "text": "typical timing"
+  },
+  {
+    "kind": "tbd",
+    "text": "Matteo and Andy to confirm the process and the engagement sizes. Pricing: on request until they decide."
+  },
+  {
+    "kind": "tbd",
+    "text": "Which of the two leads which kind of engagement"
+  },
+  {
+    "kind": "tbd",
+    "text": "Matteo and Andy to name any advisory engagements that can be shown publicly. No placeholder logos are used. Leave this section out of a launch build if there are none."
+  },
+  {
+    "kind": "tbd",
+    "text": "typical formats: survey, desk research, interviews, benchmarks"
+  },
+  {
+    "kind": "tbd",
+    "text": "confirm which of these are available outside a partnership"
+  },
+  {
+    "kind": "confirm",
+    "text": "figures are from the published Community page"
+  },
+  {
+    "kind": "tbd",
+    "text": "Matteo to choose a public sample, for example an extract of the mega trends report. Download a sample report is not linked."
+  },
+  {
+    "kind": "tbd",
+    "text": "confirm the steps"
+  },
+  {
+    "kind": "tbd",
+    "text": "Timeline is not set. Price: on request."
+  },
+  {
+    "kind": "confirm",
+    "text": "rule must match the partnership editorial principles"
+  },
+  {
+    "kind": "tbd",
+    "text": "Published URL was not in the Work3 archive snapshot of 15 Dec 2026. The title is not linked, so a slug is not guessed."
+  },
+  {
+    "kind": "tbd",
+    "text": "Published URL was not in the Work3 archive snapshot of 15 Dec 2026. The title is not linked, so a slug is not guessed."
+  },
+  {
+    "kind": "tbd",
+    "text": "no media kit PDF exists. Download the media kit stays off the page as a file. It is not linked."
+  },
+  {
+    "kind": "confirm",
+    "text": "each partner is happy to be named on the new site; logos need permission, so names are text until confirmed"
+  },
+  {
+    "kind": "tbd",
+    "text": "confirm these steps"
+  },
+  {
+    "kind": "confirm",
+    "text": "topic names come from the May 2026 relaunch post; Substack does not tag posts by topic, so Matteo or Builder must map posts to topics once, in a data file"
+  },
+  {
+    "kind": "tbd",
+    "text": "data/topics.json map is empty. Topic filters match nothing until slugs are assigned. Reading time is not shown: the archive gives a word count, not a reading time."
+  },
+  {
+    "kind": "tbd",
+    "text": "Posts before 2025, including the Workforce Futurist archive, are not imported."
+  },
+  {
+    "kind": "tbd",
+    "text": "confirm format and length"
+  },
+  {
+    "kind": "tbd",
+    "text": "Walt reported a video of that name planned for Wed 16 Dec. Matteo to confirm title, URL and publish time. No player is embedded."
+  },
+  {
+    "kind": "confirm",
+    "text": "this is the right clip"
+  },
+  {
+    "kind": "tbd",
+    "text": "Work3 YouTube channel URL. Subscribe on YouTube is not linked."
+  },
+  {
+    "kind": "tbd",
+    "text": "Matteo to approve the line: More soon. The newsletter is the fastest way to get them."
+  },
+  {
+    "kind": "tbd",
+    "text": "tone check by Matteo"
+  },
+  {
+    "kind": "confirm",
+    "text": "wording from the post's public preview"
+  },
+  {
+    "kind": "tbd",
+    "text": "which charts are public. Four charts from the Nonlinear Advantage essay exist as images: jobs by age (NLSY), skills change, 100k independents (MBO), four capitals framework. They are not shown. Matteo to decide whether they belong in this hub and if the series is being restyled in magenta. Share-this-chart needs a public image, so there is no share button yet."
+  },
+  {
+    "kind": "tbd",
+    "text": "list of dated events. Nothing is confirmed, so no event is published. A candidate in internal notes must not be listed until it is confirmed."
+  },
+  {
+    "kind": "confirm",
+    "text": "dates from published pages"
+  },
+  {
+    "kind": "tbd",
+    "text": "Public links for these stages were not in the brief, so the names are text only."
+  },
+  {
+    "kind": "tbd",
+    "text": "Matteo to confirm whether the Workforce Futurist podcast is still active and whether Work3 has its own. The speaker-page URL was not copied into the brief, so it is not linked."
+  },
+  {
+    "kind": "confirm",
+    "text": "Founding year is shown as 2021. The CVs say Work3 started in 2022. The Substack archive's first post is 30 June 2021, and a July 2023 LinkedIn article says it had been more than a year since launch."
+  },
+  {
+    "kind": "tbd",
+    "text": "Portrait of Matteo Cellini. No professional photo is available. A casual 2017 photo and AI-generated portraits are not used."
+  },
+  {
+    "kind": "confirm",
+    "text": "Alkemy title, and whether to name Alkemy. The CVs list the role as 2020 to present, with different titles: Director, AI and Growth Marketing; Director, Digital Marketing; Director, Growth Marketing. A May 2026 podcast description says Chief Marketing Officer."
+  },
+  {
+    "kind": "confirm",
+    "text": "Whether Luiss Business School teaching is current. Two CVs say 2023 to present, one says 2023 to 2025, and one does not list it. A Luiss email of 22 December 2025 still addressed him as Prof. Cellini for the Executive Programme in Managing Artificial Intelligence."
+  },
+  {
+    "kind": "confirm",
+    "text": "Talent Management, Harvard University, 2022, appears only in the April 2026 CV. It is not in the May 2026 CV, so it is not stated here as a credential."
+  },
+  {
+    "kind": "confirm",
+    "text": "Social handles other than LinkedIn and the Work3 Substack profile. X @matteocellini is not confirmed. The personal site matteocellini.is is on one CV and did not respond on 15 December 2026. Bluesky, Instagram and YouTube are not listed."
+  },
+  {
+    "kind": "tbd",
+    "text": "Photo of Andy"
+  },
+  {
+    "kind": "confirm",
+    "text": "all facts from the published speaker page"
+  },
+  {
+    "kind": "confirm",
+    "text": "second sentence, voice suggestion"
+  },
+  {
+    "kind": "confirm",
+    "text": "the published quote is longer; use the exact excerpt Matteo prefers"
+  },
+  {
+    "kind": "confirm",
+    "text": "permission to reuse each name on the site"
+  },
+  {
+    "kind": "tbd",
+    "text": "Hélène Stanway, Global Head of Technology Innovation, AXA, and Stowe Boyd, Work Futures, are named only if cleared. Their quotes are not in the copy, so they are not shown."
+  },
+  {
+    "kind": "confirm",
+    "text": "reuse permission for any further names"
+  },
+  {
+    "kind": "tbd",
+    "text": "X, Bluesky, Instagram and a YouTube channel URL are not confirmed. LinkedIn and Substack profiles are on the About page."
+  },
+  {
+    "kind": "confirm",
+    "text": "sentence matches Substack's terms and Matteo's intent"
+  },
+  {
+    "kind": "confirm",
+    "text": "cadence and free-tier rules. The May 2026 post says three essays a month, a monthly round-up, and one free essay a month on the free plan, but the archive shows more free posts than that. That count is not published as a promise."
+  },
+  {
+    "kind": "confirm",
+    "text": "prices and benefits from the May 2026 post; check the live Substack plan page before launch"
+  },
+  {
+    "kind": "confirm",
+    "text": "still on sale and how many seats are left"
+  },
+  {
+    "kind": "tbd",
+    "text": "Builder to test the URL pattern that preselects a Substack plan. Paid plans are not linked to a guessed plan URL."
+  },
+  {
+    "kind": "confirm",
+    "text": "free plan wording"
+  },
+  {
+    "kind": "tbd",
+    "text": "cadence"
+  },
+  {
+    "kind": "tbd",
+    "text": "legal text. This is not the privacy policy. It needs: controller identity, what the enquiry form collects and that FormSubmit.co delivers it by email to hello@work3.ai, Substack as newsletter processor, Umami analytics (no cookies, no personal data), Meta pixel loaded only with consent, retention, contact hello@work3.ai. Matteo to provide the controller details or approve a standard template."
+  }
+]

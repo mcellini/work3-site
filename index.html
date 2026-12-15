@@ -3,110 +3,264 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Work3 — Work after jobs</title>
-  <meta name="description" content="Work3 is a research and writing project about AI-native work: agents, skills, organizations, labor, and power after the job.">
-  <link rel="stylesheet" href="styles.css">
+  <title>Work3: the future of work, without the hype</title>
+  <meta name="description" content="Weekly essays by Matteo Cellini and Andy Spence on how AI, agents and platforms change jobs, companies and careers. 29,873 readers.">
+  <link rel="canonical" href="https://work3.ai/">
+  
+  <meta property="og:site_name" content="Work3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Work3: the future of work, without the hype">
+  <meta property="og:description" content="Weekly essays by Matteo Cellini and Andy Spence on how AI, agents and platforms change jobs, companies and careers. 29,873 readers.">
+  <meta property="og:url" content="https://work3.ai/">
+  <meta property="og:image" content="https://work3.ai/assets/og/home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Work3: the future of work, without the hype">
+  <meta name="twitter:description" content="Weekly essays by Matteo Cellini and Andy Spence on how AI, agents and platforms change jobs, companies and careers. 29,873 readers.">
+  <meta name="twitter:image" content="https://work3.ai/assets/og/home.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#121121">
+  <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <!-- Umami Cloud, cookieless, no consent required.
+       Matteo has no Umami account yet. REPLACE_WITH_UMAMI_WEBSITE_ID is a placeholder.
+       The script below returns immediately while the ID still starts with REPLACE_WITH_,
+       so cloud.umami.is is not requested and no pageview is sent.
+       When the real website ID exists, replace only that string. The ID is not a secret. -->
+  <script>
+    (function () {
+      var websiteId = "REPLACE_WITH_UMAMI_WEBSITE_ID";
+      if (!websiteId || websiteId.indexOf("REPLACE_WITH_") === 0) return;
+      var script = document.createElement("script");
+      script.defer = true;
+      script.src = "https://cloud.umami.is/script.js";
+      script.setAttribute("data-website-id", websiteId);
+      document.head.appendChild(script);
+    })();
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Work3", "url": "https://work3.ai/", "email": "hello@work3.ai", "logo": "https://work3.ai/assets/work3-logo.png", "description": "Weekly essays by Matteo Cellini and Andy Spence on how AI, agents and platforms change jobs, companies and careers. 29,873 readers.", "sameAs": ["https://wrk3.substack.com"]}</script>
 </head>
-<body>
-  <nav class="nav">
-    <div class="nav-inner">
-      <a class="logo" href="index.html">Work3</a>
-      <div class="nav-links">
-        <a href="#thesis">Thesis</a>
-        <a href="#services">Services</a>
-        <a href="about.html">Matteo & Andy</a>
-        <a href="https://wrk3.substack.com" class="button">Subscribe</a>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><img src="/assets/work3-symbol-transparent.png" width="40" height="40" alt="Work3"></a>
+    <nav class="primary-nav" id="site-nav" aria-label="Primary">
+      <a href="/articles/">Essays</a>
+      <a href="/video/">Video</a>
+      <a href="/charts/">7 Charts</a>
+      <a href="/talks/">Talks</a>
+      <div class="dropdown">
+        <a href="/services/">Services</a>
+        <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="services-menu" aria-label="Open the services menu"><span class="chevron" aria-hidden="true"></span></button>
+        <div class="dropdown-panel" id="services-menu">
+          <a href="/services/speaking/">Speaking</a>
+          <a href="/services/workshops/">Workshops</a>
+          <a href="/services/advisory/">Advisory</a>
+          <a href="/services/research/">Research</a>
+        </div>
+      </div>
+      <a href="/partners/">Partners</a>
+      <a href="/about/">About</a>
+    </nav>
+    <a class="button header-subscribe" href="/newsletter/">Subscribe</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  </div>
+</header><div class="cookie-banner" id="cookie-banner" hidden>
+  <div class="cookie-inner" role="dialog" aria-labelledby="cookie-title">
+    <h2 id="cookie-title" class="sr-only">Cookies</h2>
+    <p>We use Umami, a cookieless analytics tool, to see which pages help readers. With your permission we also load the Meta pixel to measure our ads.</p>
+    <div class="cookie-actions">
+      <button type="button" class="button" id="cookie-accept">Accept</button>
+      <button type="button" class="button secondary" id="cookie-reject">Reject</button>
+      <a href="/privacy/">Privacy</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+<section class="hero band-dark">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <h1>The future of work, minus the press release.</h1>
+    <p class="lede">Work3 is a weekly newsletter and research project by Matteo Cellini and Andy Spence. We follow what AI agents, platforms and new ownership models do to jobs, companies and careers, and we skip the part where everything is "transformative."</p>
+    <form class="subscribe-form" action="https://wrk3.substack.com/subscribe" method="get" novalidate>
+      <label class="sr-only" for="home-hero-email">Email</label>
+      <input id="home-hero-email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required aria-describedby="home-hero-note">
+      <button class="button" type="submit">Subscribe free</button>
+      <input type="hidden" name="utm_source" value="work3-site">
+      <p class="form-error" role="alert" hidden>That address does not look right.</p>
+      <p class="micro" id="home-hero-note">Free. One email a week. Unsubscribe whenever you like.</p><p class="micro">Check your inbox and confirm. That second click is Substack's.</p>
+    </form>
+    <p class="button-row"><a class="button secondary" href="/services/">Work with us</a></p>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="wrap">
+    <ul class="proof">
+      <li><p class="proof-value">29,873</p><p class="proof-label">subscribers</p></li>
+      <li><p class="proof-value">43%</p><p class="proof-label">of readers are in the US, followed by Europe and Asia</p></li>
+      <li><p class="proof-value">24%</p><p class="proof-label">open rate</p></li>
+      <li><p class="proof-value">2021</p><p class="proof-label">Writing since 2021</p><p class="confirm"><span class="flag">Confirm before launch</span> Founding year is shown as 2021. The CVs say Work3 started in 2022. The Substack archive&#x27;s first post is 30 June 2021.</p></li>
+    </ul>
+    <p class="source-note">Workforce Futurist merged into Work3 in March 2025. Source: Work3 media deck, Nov 2026.</p>
+  </div>
+</section>
+<section class="section surface">
+  <div class="wrap">
+    <h2>Six questions we keep asking</h2>
+    <p class="narrow">The future of work is a bundle of separate markets. Here is the part of it we follow.</p>
+    <aside class="tbd" role="note"><p class="flag">Still open</p><p>topic slugs. These cards open the essays hub without a topic filter, because posts are not mapped to topics yet.</p></aside>
+    <div class="grid three"><article class="card"><p class="index-no">01</p><h3><a href="/articles/">The post-job economy</a></h3><p>What happens when the job stops being the default container for income, status and learning?</p></article><article class="card"><p class="index-no">02</p><h3><a href="/articles/">AI operating systems</a></h3><p>Who owns the layer where work is planned, delegated, done, remembered and measured?</p></article><article class="card"><p class="index-no">03</p><h3><a href="/articles/">Agentic organizations</a></h3><p>How do companies change when teams of people and agents share the same processes?</p></article><article class="card"><p class="index-no">04</p><h3><a href="/articles/">Skills and memory</a></h3><p>When execution gets cheap, what stays scarce? Context, taste, judgment and trust, for a start.</p></article><article class="card"><p class="index-no">05</p><h3><a href="/articles/">Labor, power and ownership</a></h3><p>Who benefits when worker knowledge turns into data, automation and platform rent?</p></article><article class="card"><p class="index-no">06</p><h3><a href="/articles/">Careers after platforms</a></h3><p>How do you build leverage, reputation and resilience in AI-native markets?</p></article></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>Latest essays</h2>
+    <div class="essay-list"><article class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-12-10">10 Dec 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/brazils-new-weekend">Brazil’s New Weekend</a></h3>
+      <p>A shorter week by law sounds good for everyone. Brazil shows why one size fits some.</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/brazils-new-weekend">Read on Substack</a></p>
+    </article><article class="essay-card" data-topic="" data-authors="matteo" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-12-03">3 Dec 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/excited-unprepared-distrustful-how">Excited, Reformed, Distrustful: How Italy, Spain and the UK Are Betting on AI</a></h3>
+      <p>Why Italy’s AI plans depend less on compute than on who is left to use it</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/excited-unprepared-distrustful-how">Read on Substack</a></p>
+    </article><article class="essay-card" data-topic="" data-authors="matteo" data-access="subscribers">
+      <p class="essay-meta"><span class="badge badge-subscribers">Subscribers</span> <span class="essay-meta">For subscribers</span> <time datetime="2026-11-25">25 Nov 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-nonlinear-advantage-and-system">The Nonlinear Advantage and Systems Thinking</a></h3>
+      <p>Why the careers that don’t fit in a box are the ones AI has the hardest time replacing, and how to make your career readable</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/the-nonlinear-advantage-and-system">Subscribe to read</a></p>
+    </article><article class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-11-19">19 Nov 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/future-of-work-myths">Five Myths About the Future of Work</a></h3>
+      <p>What AI headlines miss about how most people work</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/future-of-work-myths">Read on Substack</a></p>
+    </article><article class="essay-card" data-topic="" data-authors="andy" data-access="free">
+      <p class="essay-meta"><span class="badge badge-free">Free</span> <time datetime="2026-11-11">11 Nov 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/the-future-of-leisure">The Future of Leisure</a></h3>
+      <p>Everyone’s asking what AI will do to our jobs. The real question is what happens to our time.</p>
+      <p class="essay-meta">Andy Spence</p>
+      <p><a href="https://wrk3.substack.com/p/the-future-of-leisure">Read on Substack</a></p>
+    </article><article class="essay-card" data-topic="" data-authors="matteo" data-access="subscribers">
+      <p class="essay-meta"><span class="badge badge-subscribers">Subscribers</span> <span class="essay-meta">For subscribers</span> <time datetime="2026-10-28">28 Oct 2026</time></p>
+      <h3><a href="https://wrk3.substack.com/p/a-share-of-the-rent">A Share of the Rent</a></h3>
+      <p>The AI economy has started handing out dividends, but none of them will end the tenancy.</p>
+      <p class="essay-meta">Matteo Cellini</p>
+      <p><a href="https://wrk3.substack.com/p/a-share-of-the-rent">Subscribe to read</a></p>
+    </article></div>
+    <p><a href="/articles/">All essays</a></p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>If you only read six</h2>
+    <p>These are our most-read essays, picked by the numbers and not by our mood.</p>
+    <ol><li><a href="https://wrk3.substack.com/p/death-of-entry-level-jobs">Death of Entry Level Jobs</a>. Are we building a world of work with no way for beginners to begin?</li><li><a href="https://wrk3.substack.com/p/the-last-stand-of-the-corporate-peacock">The Last Stand of the Corporate Peacock</a>. Why return-to-office mandates may be less about productivity and more about power, status and old habits refusing to die.</li><li><a href="https://wrk3.substack.com/p/the-decentralised-workforce">The Decentralised Workforce</a>. How freelancers, creators and one-person empires are reshaping work, wealth and the future of the firm.</li><li><a href="https://wrk3.substack.com/p/the-global-mega-trends-shaping-the">The Global Mega Trends Shaping the Future of Work</a>. A big-picture guide to the forces unbundling jobs, organisations, careers and the social contract.</li><li><a href="https://wrk3.substack.com/p/future-of-jobs-report-2025">Future of Jobs Report 2025</a>. What the World Economic Forum&#x27;s jobs forecast gets right, and where leaders should read it with caution.</li><li><a href="https://wrk3.substack.com/p/ai-geism">AI-geism</a>. Will AI help older workers stay relevant, or become another excuse to write them off?</li></ol>
+  </div>
+</section>
+<section class="section surface">
+  <div class="wrap">
+    <h2>Four ways to use us</h2>
+    <div class="grid two"><article class="card"><h3>Speaking</h3><p>Keynotes and briefings on work after jobs, agentic organizations and the AI operating system.</p><p><a href="/services/speaking/">See speaking</a></p></article><article class="card"><h3>Workshops</h3><p>Sessions that give a team a shared language for what is changing and what to do next. 60 minutes to a full day.</p><p><a href="/services/workshops/">See workshops</a></p></article><article class="card"><h3>Advisory</h3><p>Strategy for AI-native work: operating model, skills, workflows, organizational memory.</p><p><a href="/services/advisory/">See advisory</a></p></article><article class="card"><h3>Custom research</h3><p>Original research and reports on a question your organization needs answered.</p><p><a href="/services/research/">See research</a></p></article></div>
+    <p><a href="/contact/">Not sure which fits? Tell us what you're trying to achieve.</a></p>
+    <p>Brands that want to be part of the conversation: see <a href="/partners/">Partnerships</a>.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>What readers say</h2>
+    <div class="quote-grid"><figure class="card quote"><blockquote><p>Outstanding speculation on the future of work.</p></blockquote><figcaption>Hung Lee, Recruiting Brainfood</figcaption></figure><figure class="card quote"><blockquote><p>Their thinking is consistently a few years ahead of the vast majority of analysts and consultants in our space.</p></blockquote><figcaption>David Green, People Analytics leader</figcaption></figure><figure class="card quote"><blockquote><p>A provocational and thoughtful piece of future-projecting.</p></blockquote><figcaption>Perry Timms</figcaption><p class="confirm"><span class="flag">Confirm before launch</span> the published quote is longer; use the exact excerpt Matteo prefers</p></figure></div><p class="confirm"><span class="flag">Confirm before launch</span> permission to reuse each name on the site</p>
+  </div>
+</section>
+<section class="section surface">
+  <div class="wrap">
+    <h2>Who is behind this</h2>
+    <div class="grid two">
+    <article class="card person">
+      <h3>Matteo Cellini</h3>
+      <p>Writer and operator based in Rome. Writes about AI-native work, agents, careers and skills.</p>
+      <p><a href="/about/">About Matteo</a></p>
+    </article>
+    <article class="card person">
+      <h3>Andy Spence</h3>
+      <p>Workforce futurist, keynote speaker, 20+ years helping organisations change how they work.</p>
+      <p><a href="/about/">About Andy</a></p>
+    </article>
+  </div>
+  <aside class="tbd" role="note"><p class="flag">Still open</p><p>portraits of Matteo and Andy</p></aside>
+  <p>Both Matteo and Andy give talks and run workshops. <a href="/services/speaking/">Speaking and workshops</a></p>
+  </div>
+</section>
+<section class="section band-dark">
+  <div class="wrap">
+    <h2>One email a week. Mostly arguments.</h2>
+    <form class="subscribe-form" action="https://wrk3.substack.com/subscribe" method="get" novalidate>
+      <label class="sr-only" for="home-end-email">Email</label>
+      <input id="home-end-email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+      <button class="button" type="submit">Subscribe free</button>
+      <input type="hidden" name="utm_source" value="work3-site">
+      <p class="form-error" role="alert" hidden>That address does not look right.</p>
+      <p class="micro">Check your inbox and confirm. That second click is Substack's.</p>
+    </form>
+    <p><a href="/newsletter/#plans">See paid plans</a></p>
+  </div>
+</section>
+</main>
+<footer class="site-footer band-dark">
+  <div class="wrap">
+    <img class="footer-logo" src="/assets/work3-symbol-transparent.png" width="64" height="64" alt="Work3">
+    <p>Work3. Research and writing on work after jobs.</p>
+    <div class="footer-grid">
+      <div>
+        <h2>Read</h2>
+        <ul>
+          <li><a href="/articles/">Essays</a></li>
+          <li><a href="/video/">Video</a></li>
+          <li><a href="/charts/">7 Charts</a></li>
+          <li><a href="/talks/">Talks</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Work with us</h2>
+        <ul>
+          <li><a href="/services/speaking/">Speaking</a></li>
+          <li><a href="/services/workshops/">Workshops</a></li>
+          <li><a href="/services/advisory/">Advisory</a></li>
+          <li><a href="/services/research/">Research</a></li>
+          <li><a href="/partners/">Partnerships</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Work3</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/newsletter/">Newsletter</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="mailto:hello@work3.ai">hello@work3.ai</a></li>
+        </ul>
       </div>
     </div>
-  </nav>
-
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <div class="eyebrow">AI-native work · post-job economy · agentic organizations</div>
-        <h1>Work is becoming programmable. Work3 maps what comes next.</h1>
-        <p class="lede">Work3 is a research and writing project about the next operating model of work: how AI agents, skills, platforms, organizational memory, and power reshape jobs, companies, and careers.</p>
-        <div class="hero-actions">
-          <a class="button" href="https://wrk3.substack.com">Subscribe to Work3</a>
-          <a class="button secondary" href="#thesis">Read the thesis</a>
-          <a class="button secondary" href="#services">Explore services</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="thesis">
-      <div class="wrap grid two">
-        <div>
-          <div class="eyebrow">The positioning</div>
-          <h2>Not another AI newsletter.</h2>
-        </div>
-        <div class="card">
-          <p class="thesis">Work3 studies the shift from jobs and software tools to systems of agents, skills, workflows, and organizational memory — and asks who captures the value when work itself becomes infrastructure.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>The questions we track</h2>
-          <p>Work3 connects technology, labor, management, policy, and culture — because the future of work is not one market. It is a new stack.</p>
-        </div>
-        <div class="grid three">
-          <article class="card"><div class="number">01</div><h3>The post-job economy</h3><p>What happens when the job is no longer the default container for work, status, income, or learning?</p></article>
-          <article class="card"><div class="number">02</div><h3>AI operating systems</h3><p>Who owns the workflow layer where work is planned, delegated, executed, remembered, and measured?</p></article>
-          <article class="card"><div class="number">03</div><h3>Agentic organizations</h3><p>How do companies change when processes can be performed by teams of humans and agents?</p></article>
-          <article class="card"><div class="number">04</div><h3>Skills & memory</h3><p>What remains scarce when execution is cheap but context, taste, judgment, and trust are not?</p></article>
-          <article class="card"><div class="number">05</div><h3>Labor, power & ownership</h3><p>Who benefits when worker knowledge becomes data, automation, and recurring platform rent?</p></article>
-          <article class="card"><div class="number">06</div><h3>Careers after platforms</h3><p>How should people build leverage, reputation, learning loops, and resilience in AI-native markets?</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap subscribe" id="subscribe">
-        <div>
-          <div class="eyebrow">Newsletter</div>
-          <h2>Get the Work3 briefing.</h2>
-          <p>Essays, field notes, frameworks, and sharp signals on AI-native work — delivered through the Work3 Substack.</p>
-        </div>
-        <form action="https://wrk3.substack.com/subscribe" method="get">
-          <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
-          <button type="submit">Subscribe</button>
-          <small>Powered by Substack. No spam, just Work3 writing and research.</small>
-        </form>
-      </div>
-    </section>
-
-    <section class="section" id="services">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Services</h2>
-          <p>Work3 helps leaders, teams, and audiences understand the next phase of work — and turn it into strategy, experiments, and better operating systems.</p>
-        </div>
-        <div class="grid three">
-          <a class="card" href="services/consulting.html"><span class="kicker">Consulting</span><h3>AI-native work strategy</h3><p>Map how agents, workflows, skills, and organizational memory change your company, product, or market.</p></a>
-          <a class="card" href="services/workshops.html"><span class="kicker">Workshops</span><h3>Teach teams to see the shift</h3><p>Practical sessions for leadership teams, HR, product, and operators who need a shared language and action plan.</p></a>
-          <a class="card" href="services/speaking.html"><span class="kicker">Speaking</span><h3>Clear talks on work after jobs</h3><p>Keynotes and briefings on AI operating systems, the post-job economy, and agentic organizations.</p></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="writers">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>The main writers</h2>
-          <p>Work3 is written by Matteo and Andy — combining operator experience, research, product sense, and a close reading of how work is actually changing.</p>
-        </div>
-        <div class="people">
-          <article class="card"><div class="avatar">M</div><h3>Matteo Cellini</h3><p>Matteo writes about AI-native work, agentic operating systems, careers, skills, and the power shifts underneath the future-of-work story.</p></article>
-          <article class="card"><div class="avatar">A</div><h3>Andy</h3><p>Andy brings a complementary lens on organizations, technology, talent, and the practical consequences of AI moving from tool to infrastructure.</p></article>
-        </div>
-        <p style="margin-top:22px"><a class="button secondary" href="about.html">Read about Matteo & Andy</a></p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer"><div class="wrap"><strong>Work3</strong><span>Research and writing on work after jobs.</span><span><a href="https://wrk3.substack.com">Subscribe</a></span></div></footer>
+    <h2>Social</h2>
+    <aside class="tbd" role="note"><p class="flag">Still open</p><p>X, Bluesky, Instagram and a YouTube channel URL are not confirmed. LinkedIn and Substack profiles for Matteo and Andy are on the About page.</p></aside>
+    <div class="footer-base">
+      <p>Sponsored content is always labelled.</p>
+      <p><button type="button" class="link-button" id="cookie-settings">Cookie settings</button></p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

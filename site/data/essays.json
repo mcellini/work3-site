@@ -1,0 +1,833 @@
+{
+  "source": "https://wrk3.substack.com/api/v1/archive?sort=new",
+  "fetched_at": "2026-12-15",
+  "note": "Snapshot baked into the site. Posts before 2025 are excluded until Matteo decides whether to import the Workforce Futurist archive. The site does not fetch Substack at runtime.",
+  "posts": [
+    {
+      "title": "Brazil’s New Weekend",
+      "subtitle": "A shorter week by law sounds good for everyone. Brazil shows why one size fits some.",
+      "slug": "brazils-new-weekend",
+      "date": "2026-12-10T10:28:47.225Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/brazils-new-weekend",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 2127
+    },
+    {
+      "title": "Excited, Reformed, Distrustful: How Italy, Spain and the UK Are Betting on AI",
+      "subtitle": "Why Italy’s AI plans depend less on compute than on who is left to use it",
+      "slug": "excited-unprepared-distrustful-how",
+      "date": "2026-12-03T17:26:32.220Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/excited-unprepared-distrustful-how",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 2752
+    },
+    {
+      "title": "The Nonlinear Advantage and Systems Thinking",
+      "subtitle": "Why the careers that don’t fit in a box are the ones AI has the hardest time replacing, and how to make your career readable",
+      "slug": "the-nonlinear-advantage-and-system",
+      "date": "2026-11-25T10:37:57.538Z",
+      "audience": "only_subscribers",
+      "url": "https://wrk3.substack.com/p/the-nonlinear-advantage-and-system",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 3758
+    },
+    {
+      "title": "Five Myths About the Future of Work",
+      "subtitle": "What AI headlines miss about how most people work",
+      "slug": "future-of-work-myths",
+      "date": "2026-11-19T11:07:48.765Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/future-of-work-myths",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 691
+    },
+    {
+      "title": "The Future of Leisure",
+      "subtitle": "Everyone’s asking what AI will do to our jobs. The real question is what happens to our time.",
+      "slug": "the-future-of-leisure",
+      "date": "2026-11-11T14:48:01.056Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/the-future-of-leisure",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 2800
+    },
+    {
+      "title": "A Share of the Rent",
+      "subtitle": "The AI economy has started handing out dividends, but none of them will end the tenancy.",
+      "slug": "a-share-of-the-rent",
+      "date": "2026-10-28T13:38:20.408Z",
+      "audience": "only_subscribers",
+      "url": "https://wrk3.substack.com/p/a-share-of-the-rent",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 4751
+    },
+    {
+      "title": "My year with agents - and why I refuse to rent my Second Brain",
+      "subtitle": "How I run a second brain from Telegram, and how you can set up your own",
+      "slug": "my-year-with-agents-and-why-i-refuse",
+      "date": "2026-10-19T13:26:36.182Z",
+      "audience": "only_subscribers",
+      "url": "https://wrk3.substack.com/p/my-year-with-agents-and-why-i-refuse",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 2680
+    },
+    {
+      "title": "Invitation to Join the Work3 Brains Trust #7: If AI Does the Work, Who Owns the Value?",
+      "subtitle": "A live conversation for paid Work3 subscribers on the future of work, learning and security",
+      "slug": "invitation-to-join-the-work3-brains",
+      "date": "2026-10-13T08:01:10.713Z",
+      "audience": "only_paid",
+      "url": "https://wrk3.substack.com/p/invitation-to-join-the-work3-brains",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 216
+    },
+    {
+      "title": "The Punk Playbook: What 1976 Taught Us About Making a Living",
+      "subtitle": "50 years after a famous gig in Manchester, what can independent workers learn from the music business?",
+      "slug": "the-punk-playbook",
+      "date": "2026-10-09T10:49:26.061Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/the-punk-playbook",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1982
+    },
+    {
+      "title": "The World of Work in 7 Charts",
+      "subtitle": "A boom and a possible bust. But who pays the bill?",
+      "slug": "the-world-of-work-in-7-charts",
+      "date": "2026-10-01T09:07:14.928Z",
+      "audience": "only_paid",
+      "url": "https://wrk3.substack.com/p/the-world-of-work-in-7-charts",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1869
+    },
+    {
+      "title": "Managing AI Employees",
+      "subtitle": "Six stages every \"AI employee\" needs, and the one question no analytics platform can answer",
+      "slug": "managing-ai-employees",
+      "date": "2026-09-23T08:22:45.962Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/managing-ai-employees",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 2090
+    },
+    {
+      "title": "AI Land Reform: Who owns the new means of Work?",
+      "subtitle": "Exploring ownership and redistribution of knowledge work as it once happened with land",
+      "slug": "ai-land-reform-who-owns-the-new-means-b18",
+      "date": "2026-09-09T09:29:55.264Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/ai-land-reform-who-owns-the-new-means-b18",
+      "authors": [],
+      "wordcount": 2697
+    },
+    {
+      "title": "What If AI Costs More Than the Employee?",
+      "subtitle": "The hidden economics of digital labour, and why the cost of intelligence is only a fraction of the cost of useful work.",
+      "slug": "what-if-ai-costs-more-than-the-employee",
+      "date": "2026-07-23T09:01:54.293Z",
+      "audience": "only_paid",
+      "url": "https://wrk3.substack.com/p/what-if-ai-costs-more-than-the-employee",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 2656
+    },
+    {
+      "title": "Join the Work3 Brains Trust: What Comes After the Job?",
+      "subtitle": "A live conversation for paid Work3 subscribers on the future of work, learning and security",
+      "slug": "join-the-work3-brains-trust-what",
+      "date": "2026-07-16T16:34:40.267Z",
+      "audience": "only_paid",
+      "url": "https://wrk3.substack.com/p/join-the-work3-brains-trust-what",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 302
+    },
+    {
+      "title": "Lower-Value Human Capital",
+      "subtitle": "Why language is more important than ever at work",
+      "slug": "lower-value-human-capital",
+      "date": "2026-07-13T14:36:06.916Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/lower-value-human-capital",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 887
+    },
+    {
+      "title": "What Comes After the Job?",
+      "subtitle": "AI will not end work. But it may force us to rebuild the institutions we once attached to the job.",
+      "slug": "what-comes-after-the-job",
+      "date": "2026-07-01T09:01:41.184Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/what-comes-after-the-job",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 2286
+    },
+    {
+      "title": "Will the Best Team Win the World Cup?",
+      "subtitle": "What modern football analytics reveals about talent and teamwork ",
+      "slug": "will-the-best-team-win-the-world",
+      "date": "2026-06-17T09:00:57.116Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/will-the-best-team-win-the-world",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1352
+    },
+    {
+      "title": "Tokenmaxxing and the Industry Transition Radar",
+      "subtitle": "Why the adoption curve is the wrong map, and what to use instead",
+      "slug": "tokenmaxxing-and-the-industry-transition",
+      "date": "2026-06-10T08:01:22.602Z",
+      "audience": "only_paid",
+      "url": "https://wrk3.substack.com/p/tokenmaxxing-and-the-industry-transition",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 4093
+    },
+    {
+      "title": "Work3 in 2026",
+      "subtitle": "What’s coming, what’s changing, and what we’re building for you",
+      "slug": "work3-in-2026",
+      "date": "2026-05-27T11:02:55.985Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/work3-in-2026",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 1427
+    },
+    {
+      "title": "Work3 Community Library: Reports & Briefings",
+      "subtitle": "A growing collection of Work3 reports, frameworks and practical briefings for paid members. Start with our 2026 Mega Trends report.",
+      "slug": "work3-community-library-reports-and",
+      "date": "2026-05-26T17:53:04.562Z",
+      "audience": "only_paid",
+      "url": "https://wrk3.substack.com/p/work3-community-library-reports-and",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 542
+    },
+    {
+      "title": "Beyond the Agent Graveyard: AI Production Lifecycles",
+      "subtitle": "What separates an AI experiment from an AI System",
+      "slug": "beyond-the-agent-graveyard-ai-production",
+      "date": "2026-05-12T17:14:16.680Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/beyond-the-agent-graveyard-ai-production",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 3296
+    },
+    {
+      "title": "Beyond the Generational Divide",
+      "subtitle": "Part 2 - How we rebuild financial security beyond work",
+      "slug": "beyond-the-generational-divide",
+      "date": "2026-04-27T13:41:11.569Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/beyond-the-generational-divide",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1387
+    },
+    {
+      "title": "From Class War to Generational Divide",
+      "subtitle": "Why age now shapes wealth, power and the future of work",
+      "slug": "from-class-war-to-generational-divide",
+      "date": "2026-04-17T13:56:11.516Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/from-class-war-to-generational-divide",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1316
+    },
+    {
+      "title": "The AI Adoption Illusion",
+      "subtitle": "Doing daft things faster",
+      "slug": "the-ai-adoption-illusion",
+      "date": "2026-03-27T10:20:18.542Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/the-ai-adoption-illusion",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1045
+    },
+    {
+      "title": "Jobs and AI: Chains of work",
+      "subtitle": "Solving the puzzle of jobs and tasks ",
+      "slug": "jobs-and-ai-chains-of-work",
+      "date": "2026-02-18T18:01:42.910Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/jobs-and-ai-chains-of-work",
+      "authors": [
+        "James Ransom"
+      ],
+      "wordcount": 3122
+    },
+    {
+      "title": "Where Is My Mind?",
+      "subtitle": " Delegation, dependency, and the split self in the age of AI",
+      "slug": "where-is-my-mind",
+      "date": "2026-02-11T19:30:50.034Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/where-is-my-mind",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 3074
+    },
+    {
+      "title": "🦞 Red Lobster",
+      "subtitle": "Delegation is coming: are we ready for it?",
+      "slug": "red-lobster",
+      "date": "2026-02-04T19:01:51.034Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/red-lobster",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 2380
+    },
+    {
+      "title": "The Future of Work Research Prize",
+      "subtitle": "Five research ideas shaping how we will work, lead, and collaborate next - Cast your vote!",
+      "slug": "the-future-of-work-research-prize",
+      "date": "2026-01-28T17:24:48.217Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/the-future-of-work-research-prize",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 823
+    },
+    {
+      "title": "You Are Training AI: Who Gets Paid for It?",
+      "subtitle": "Why the next fight about work isn’t employment, but ownership ",
+      "slug": "death-of-salary",
+      "date": "2026-01-14T18:02:07.638Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/death-of-salary",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 2815
+    },
+    {
+      "title": "Rebuilding the People Function",
+      "subtitle": "Work Design 2025 - designing systems that empower people",
+      "slug": "rebuilding-the-people-function",
+      "date": "2026-01-07T09:02:04.854Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/rebuilding-the-people-function",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1524
+    },
+    {
+      "title": "How to Stay Standing When Work Shifts",
+      "subtitle": "Stronger foundations for navigating jobs, tools, and markets in 2026",
+      "slug": "how-to-stay-standing-when-work-shifts",
+      "date": "2026-01-01T13:12:54.828Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/how-to-stay-standing-when-work-shifts",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1635
+    },
+    {
+      "title": "Skilling Me Softly – How to Manage Your Career When Job Titles Become Meaningless",
+      "subtitle": "Skills, experimentation and tiny-gains",
+      "slug": "skilling-me-softly-how-to-manage",
+      "date": "2025-12-03T08:24:41.845Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/skilling-me-softly-how-to-manage",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 3309
+    },
+    {
+      "title": "Six Big Themes That Shaped Work in 2025 - And What They Tell Us About 2026",
+      "subtitle": "A year of programmable work, organisations unbunding, emotional economies, networked learning and industries reshaping faster than jobs",
+      "slug": "six-big-themes-that-shaped-work",
+      "date": "2025-11-28T18:41:36.872Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/six-big-themes-that-shaped-work",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 2073
+    },
+    {
+      "title": "Learning In the age of AI: Networks, Not Notebooks",
+      "subtitle": "In the age of AI, relationships still matter: how to tap your network for career growth",
+      "slug": "learning-in-the-age-of-ai-networks",
+      "date": "2025-11-19T18:09:20.258Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/learning-in-the-age-of-ai-networks",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 2866
+    },
+    {
+      "title": "Learning AI Feels Like a Second Job",
+      "subtitle": "Deep dive into why, and how to learn it without getting overwhelmed",
+      "slug": "learning-ai-feels-like-a-second-job",
+      "date": "2025-11-12T19:00:16.426Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/learning-ai-feels-like-a-second-job",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 3077
+    },
+    {
+      "title": "When Work Becomes Programmable",
+      "subtitle": "How employees and organizations can start programming their own intelligence - through Agent Skills",
+      "slug": "agent-skills-new-currency-of-work",
+      "date": "2025-10-22T08:03:35.251Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/agent-skills-new-currency-of-work",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 2679
+    },
+    {
+      "title": "The Impact of AI on Work (Isn't About Jobs)",
+      "subtitle": "Why industries reshape first - and what that means for you. Join our free Work 3 Webinar on Thursday 16 October to explore this shift.",
+      "slug": "the-impact-of-ai-on-work-isnt-about",
+      "date": "2025-10-13T10:08:32.577Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/the-impact-of-ai-on-work-isnt-about",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 919
+    },
+    {
+      "title": "Dystopia or Design? Imagining Work Futures Through Science Fiction",
+      "subtitle": "Technology might set the stage, but it’s our collective hopes, fears, and choices that decide the ending",
+      "slug": "dystopia-or-design-imagining-work",
+      "date": "2025-10-01T08:02:14.801Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/dystopia-or-design-imagining-work",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1102
+    },
+    {
+      "title": "The Enterprise Graph: The Missing Layer in Your AI Stack",
+      "subtitle": "Most AI projects fail before they start — here’s why",
+      "slug": "the-enterprise-graph-the-missing",
+      "date": "2025-09-26T15:49:57.733Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/the-enterprise-graph-the-missing",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 1516
+    },
+    {
+      "title": "From Tools to Systems: How Agentic AI Rewires the HR Work Stack",
+      "subtitle": "Agentic AI isn’t a faster tool—it’s a coordination engine that lowers the cost of organizing work across teams, tools, and talent.",
+      "slug": "from-tools-to-systems-how-agentic",
+      "date": "2025-09-17T08:04:16.334Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/from-tools-to-systems-how-agentic",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 1532
+    },
+    {
+      "title": "How to Use AI Agents: Lessons from the Frontline",
+      "subtitle": "Plus an Invitation to Join our Work 3 Webinar - TODAY ",
+      "slug": "how-to-use-ai-agents-lessons-from",
+      "date": "2025-09-10T08:01:15.669Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/how-to-use-ai-agents-lessons-from",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 644
+    },
+    {
+      "title": "There's no (A)I in Team",
+      "subtitle": "Forget Superheroes. The Future Belongs to Teams with a High Team Quotient",
+      "slug": "theres-no-ai-in-team",
+      "date": "2025-09-03T08:01:26.790Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/theres-no-ai-in-team",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 2580
+    },
+    {
+      "title": "A New Social Contract for Work - The Work 3 Manifesto ",
+      "subtitle": "From flexicurity to lifelong learning – global policies and a blueprint for the future of work (Part 2)",
+      "slug": "a-new-social-contract-for-work-the",
+      "date": "2025-08-27T08:01:17.366Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/a-new-social-contract-for-work-the",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1660
+    },
+    {
+      "title": "Work 3 - Policies for a Post-Job World ",
+      "subtitle": "From universal basic services to time banking - rethinking work and life for the 21st century (Part 1)",
+      "slug": "work-3-policies-for-a-post-job-world",
+      "date": "2025-08-20T08:00:45.345Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/work-3-policies-for-a-post-job-world",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1576
+    },
+    {
+      "title": "The AI Mirror: What Using AI Reveals About Your Leadership",
+      "subtitle": "Forget coding. The most valuable skill in the age of AI is management - and if you can't lead people, you won't be able to lead technology.",
+      "slug": "the-ai-mirror-what-using-ai-reveals",
+      "date": "2025-07-30T08:01:28.227Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/the-ai-mirror-what-using-ai-reveals",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 1946
+    },
+    {
+      "title": "New Roles: AI Operations Lead",
+      "subtitle": "Companies are spending millions on AI tools but seeing little ROI. The problem isn't the tech; it's the lack of a human to operationalize it.",
+      "slug": "your-most-important-hire-for-2026",
+      "date": "2025-07-24T08:01:01.262Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/your-most-important-hire-for-2026",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 1819
+    },
+    {
+      "title": "The Global Mega Trends Shaping the Future of Work",
+      "subtitle": "From the Global Talent Reset, to the Unbundling of Work and the Rise of Self-Organised Teams (Work 3 Community Members can access the full PDF report)",
+      "slug": "the-global-mega-trends-shaping-the",
+      "date": "2025-07-16T08:01:54.573Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/the-global-mega-trends-shaping-the",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 2051
+    },
+    {
+      "title": "Eight Big Shifts Redefining Work Today",
+      "subtitle": "From corporate silos, org charts and job descriptions TO talent ecosystems, integrated tech stacks and more human connection",
+      "slug": "eight-big-shifts-redefining-work",
+      "date": "2025-07-02T08:01:36.326Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/eight-big-shifts-redefining-work",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1013
+    },
+    {
+      "title": "Inside the 'Prove AI Can't First' Company ",
+      "subtitle": "The Human Justification Report: Your Job is Now on Trial",
+      "slug": "inside-the-prove-ai-cant-first-company",
+      "date": "2025-06-11T08:01:38.156Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/inside-the-prove-ai-cant-first-company",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 1970
+    },
+    {
+      "title": "Death of Entry Level Jobs ",
+      "subtitle": "Are we building a world without beginners?",
+      "slug": "death-of-entry-level-jobs",
+      "date": "2025-06-04T08:01:28.994Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/death-of-entry-level-jobs",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 2529
+    },
+    {
+      "title": "The End of the Corporate Silo",
+      "subtitle": "Will self-managed teams and tech stacks reshape the traditional company?",
+      "slug": "end-of-the-corporate-silo",
+      "date": "2025-05-28T08:01:36.096Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/end-of-the-corporate-silo",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1179
+    },
+    {
+      "title": "The Emotional Economy: When AI Becomes a Friend ",
+      "subtitle": "From friendship apps to therapy bots - how tech is answering our need for connection",
+      "slug": "the-emotional-economy",
+      "date": "2025-05-21T08:02:05.908Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/the-emotional-economy",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1262
+    },
+    {
+      "title": "The Proof of Work Paradox",
+      "subtitle": "A new infrastructure for work-matching to boost the economy ",
+      "slug": "the-proof-of-work-paradox",
+      "date": "2025-05-14T08:01:20.550Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/the-proof-of-work-paradox",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 2476
+    },
+    {
+      "title": "AI-geism",
+      "subtitle": "Can AI help or make ageism in tech worse?",
+      "slug": "ai-geism",
+      "date": "2025-04-30T08:01:47.320Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/ai-geism",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 1554
+    },
+    {
+      "title": "The Best Future of Work Newsletters on Substack - Part 2",
+      "subtitle": "the smartest newsletters reshaping how we think about work",
+      "slug": "future-of-work-newsletters-part-2",
+      "date": "2025-04-23T08:02:17.089Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/future-of-work-newsletters-part-2",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1673
+    },
+    {
+      "title": "The Best Future of Work Newsletters on Substack",
+      "subtitle": "the smartest newsletters reshaping how we think about work",
+      "slug": "the-best-future-of-work-newsletters",
+      "date": "2025-04-16T08:00:51.316Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/the-best-future-of-work-newsletters",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1269
+    },
+    {
+      "title": "Buried by Bots: How AI is Maxing Out Your Cognitive Bandwidth",
+      "subtitle": "Why Your AI Assistant Might Be Making You More Overwhelmed",
+      "slug": "buried-by-bots-how-ai-is-maxing-out",
+      "date": "2025-04-09T08:35:28.518Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/buried-by-bots-how-ai-is-maxing-out",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 1628
+    },
+    {
+      "title": "AI in Interviews: Assistance or Cheating?",
+      "subtitle": "How AI is turning job interviews into a game of cheat-or-be-cheated",
+      "slug": "ai-in-interviews-assistance-or-cheating",
+      "date": "2025-04-02T08:02:50.705Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/ai-in-interviews-assistance-or-cheating",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 2192
+    },
+    {
+      "title": "The Last Stand of the Corporate Peacock🦚",
+      "subtitle": "After ‘Peak Office’ why Return-to-Office mandates are more about strutting than strategy ",
+      "slug": "the-last-stand-of-the-corporate-peacock",
+      "date": "2025-03-26T09:01:38.186Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/the-last-stand-of-the-corporate-peacock",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1340
+    },
+    {
+      "title": "Seven Ways Technology is Making Us More Human, Not Less",
+      "subtitle": "From AI SuperWorkers to Digital Soulmates—How Technology is Reshaping What It Means to Be Human",
+      "slug": "seven-ways-technology-is-making-us",
+      "date": "2025-03-19T09:02:13.379Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/seven-ways-technology-is-making-us",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1438
+    },
+    {
+      "title": "AI and the Corporate Pyramid: Who Stays, Who Goes?",
+      "subtitle": "The End of Middle Management or the Birth of a New Corporate Model?",
+      "slug": "ai-and-the-corporate-pyramid-who",
+      "date": "2025-03-12T09:01:29.631Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/ai-and-the-corporate-pyramid-who",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 1739
+    },
+    {
+      "title": "Vibe Coding",
+      "subtitle": "How AI is changing how and who builds software...forever",
+      "slug": "vibe-coding",
+      "date": "2025-03-05T09:02:46.008Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/vibe-coding",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 1614
+    },
+    {
+      "title": "Africa's Hustle Generation: Ambition, Innovation, Opportunity",
+      "subtitle": "With rising investment, some digital leapfrogging, digital platforms, and a young population, Africa is poised to lead a new era of global growth ",
+      "slug": "africas-hustle-generation-ambition",
+      "date": "2025-02-26T09:01:38.383Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/africas-hustle-generation-ambition",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1629
+    },
+    {
+      "title": "The Loneliness Epidemic - Five Ways Employers Can Improve Belonging",
+      "subtitle": "Building a more social future of work ",
+      "slug": "the-loneliness-epidemic-five-ways",
+      "date": "2025-02-19T09:01:53.701Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/the-loneliness-epidemic-five-ways",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 1261
+    },
+    {
+      "title": "AI: Productivity vs Performance",
+      "subtitle": "Exploring a world when more work will be done by freelancers, solopreneurs and outcome-based hiring",
+      "slug": "ai-productivity-vs-performance",
+      "date": "2025-02-12T09:02:31.550Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/ai-productivity-vs-performance",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 1779
+    },
+    {
+      "title": "What New AI Operating Systems Mean for Work",
+      "subtitle": "Will AI Operators take over the firm, or turn some of us into Super Operators?",
+      "slug": "what-new-ai-operating-systems-mean",
+      "date": "2025-02-05T09:00:37.868Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/what-new-ai-operating-systems-mean",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 1884
+    },
+    {
+      "title": "The Decentralised Workforce",
+      "subtitle": "The rise of freelancers, creators, and one-person empires - how digital platforms are reshaping work and wealth creation",
+      "slug": "the-decentralised-workforce",
+      "date": "2025-01-29T09:01:57.966Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/the-decentralised-workforce",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1466
+    },
+    {
+      "title": "The Japanification of Work: Lessons from an Ageing Nation",
+      "subtitle": "Cuddly Seals and Exoskeletons: How Japan Tackles an Ageing Workforce ",
+      "slug": "the-japanification-of-work-lessons",
+      "date": "2025-01-22T09:01:43.289Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/the-japanification-of-work-lessons",
+      "authors": [
+        "Andy Spence"
+      ],
+      "wordcount": 1650
+    },
+    {
+      "title": "Future of Jobs Report 2025",
+      "subtitle": "Summary of survey from 1000 global companies predicts 170 million jobs will be created by 2030",
+      "slug": "future-of-jobs-report-2025",
+      "date": "2025-01-15T09:01:56.045Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/future-of-jobs-report-2025",
+      "authors": [
+        "Matteo Cellini"
+      ],
+      "wordcount": 1777
+    }
+  ]
+}
