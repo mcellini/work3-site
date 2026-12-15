@@ -17,22 +17,15 @@ def esc(value):
 
 
 def tbd(text, extra_class=""):
+    """Record an unresolved note. Do not render it: unconfirmed copy stays off the page."""
     PLACEHOLDERS.append({"kind": "tbd", "text": text})
-    classes = "tbd" + (f" {extra_class}" if extra_class else "")
-    return (
-        f'<aside class="{classes}" role="note"><p class="flag">Still open</p><p>'
-        + esc(text)
-        + "</p></aside>"
-    )
+    return ""
 
 
 def confirm(text):
+    """Record an unresolved note. Do not render it: unconfirmed copy stays off the page."""
     PLACEHOLDERS.append({"kind": "confirm", "text": text})
-    return (
-        '<p class="confirm"><span class="flag">Confirm before launch</span> '
-        + esc(text)
-        + "</p>"
-    )
+    return ""
 
 
 def strip_emoji(text):
