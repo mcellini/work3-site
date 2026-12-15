@@ -281,4 +281,83 @@
     }
     apply();
   }
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".hero.band-dark").forEach(function (hero) {
+    if (hero.querySelector(".hero-field")) return;
+    var field = document.createElement("div");
+    field.className = "hero-field";
+    field.setAttribute("aria-hidden", "true");
+    var canvas = document.createElement("canvas");
+    canvas.className = "hero-canvas";
+    var mark = document.createElement("img");
+    mark.className = "hero-mark";
+    mark.alt = "";
+    mark.src = "/assets/work3-symbol-transparent.png";
+    field.appendChild(canvas);
+    field.appendChild(mark);
+    hero.insertBefore(field, hero.firstChild);
+    if (!reduceMotion) mountFilaments(canvas);
+  });
+
+  function mountFilaments(canvas) {
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var lines = [];
+    var i;
+    for (i = 0; i < 14; i++) {
+      lines.push({
+        y: 0.15 + Math.random() * 0.7,
+        amp: 10 + Math.random() * 28,
+        freq: 0.003 + Math.random() * 0.006,
+        speed: 0.12 + Math.random() * 0.28,
+        phase: Math.random() * Math.PI * 2,
+        coral: i % 4 === 0
+      });
+    }
+    function resize() {
+      var box = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.max(1, box.width) * dpr;
+      canvas.height = Math.max(1, box.height) * dpr;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    var alive = true;
+    var raf = 0;
+    function frame(t) {
+      if (!alive) return;
+      var w = canvas.width;
+      var h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      lines.forEach(function (line) {
+        ctx.beginPath();
+        ctx.strokeStyle = line.coral ? "rgba(255,31,79,0.45)" : "rgba(243,16,157,0.38)";
+        ctx.lineWidth = 1.25 * dpr;
+        var x;
+        for (x = 0; x <= w; x += 6 * dpr) {
+          var y = line.y * h + Math.sin(x * line.freq + t * 0.001 * line.speed + line.phase) * line.amp * dpr;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+      raf = requestAnimationFrame(frame);
+    }
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        var on = entries[0].isIntersecting;
+        if (on && !alive) {
+          alive = true;
+          raf = requestAnimationFrame(frame);
+        }
+        if (!on) {
+          alive = false;
+          cancelAnimationFrame(raf);
+        }
+      });
+      observer.observe(canvas);
+    }
+    raf = requestAnimationFrame(frame);
+  }
 })();

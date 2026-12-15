@@ -151,6 +151,7 @@ def head(title, description, path, robots=None, og_name="home", json_ld=None):
   <meta name="theme-color" content="#121121">
   <link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-latin-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css">
   <!-- Umami Cloud, cookieless, no consent required.
        Matteo has no Umami account yet. REPLACE_WITH_UMAMI_WEBSITE_ID is a placeholder.

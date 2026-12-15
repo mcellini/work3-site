@@ -116,6 +116,12 @@ def questions():
 
 
 def service_cards():
+    icons = [
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="9" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="18" y="7" width="9" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="5" y="18" width="9" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="18" y="18" width="9" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24c4-8 6-12 10-12s6 4 10 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="10" r="2.2" fill="currentColor"/></svg>',
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24V8M6 24h20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 20l5-6 4 3 6-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    ]
     cards = [
         ("Speaking", "Keynotes and briefings on work after jobs, agentic organizations and the AI operating system.", "/services/speaking/", "See speaking"),
         ("Workshops", "Sessions that give a team a shared language for what is changing and what to do next. 60 minutes to a full day.", "/services/workshops/", "See workshops"),
@@ -123,9 +129,9 @@ def service_cards():
         ("Custom research", "Original research and reports on a question your organization needs answered.", "/services/research/", "See research"),
     ]
     html = []
-    for title, text, href, label in cards:
+    for icon, (title, text, href, label) in zip(icons, cards):
         html.append(
-            f'<article class="card"><h3>{esc(title)}</h3><p>{esc(text)}</p><p><a href="{href}">{esc(label)}</a></p></article>'
+            f'<article class="card service-card"><div class="service-icon">{icon}</div><h3>{esc(title)}</h3><p>{esc(text)}</p><p><a class="text-link" href="{href}">{esc(label)}</a></p></article>'
         )
     return '<div class="grid two">' + "".join(html) + "</div>"
 
@@ -165,7 +171,7 @@ def people_cards():
       <p><a href="/about/">About Andy</a></p>
     </article>
   </div>
-  {tbd("portraits of Matteo and Andy")}
+  {tbd("portraits of Matteo and Andy", "portrait-slot")}
   <p>Both Matteo and Andy give talks and run workshops. <a href="/services/speaking/">Speaking and workshops</a></p>"""
 
 
