@@ -78,7 +78,7 @@ def start_here():
 
 
 def proof_strip():
-    return f"""<section class="section-tight">
+    return f"""<section class="stat-band">
   <div class="wrap">
     <ul class="proof">
       <li><p class="proof-value">29,873</p><p class="proof-label">subscribers</p></li>
@@ -102,15 +102,16 @@ def questions():
     ]
     html = []
     for i, (title, text) in enumerate(cards, start=1):
+        feature = " bento-feature" if i == 1 else ""
         html.append(
-            f'<article class="card"><p class="index-no">{i:02d}</p><h3><a href="/articles/">{esc(title)}</a></h3><p>{esc(text)}</p></article>'
+            f'<article class="bento-tile{feature}"><p class="index-no">{i:02d}</p><h3><a href="/articles/">{esc(title)}</a></h3><p>{esc(text)}</p></article>'
         )
-    return f"""<section class="section surface">
+    return f"""<section class="section band-dark chapter">
   <div class="wrap">
     <h2>Six questions we keep asking</h2>
     <p class="narrow">The future of work is a bundle of separate markets. Here is the part of it we follow.</p>
     {tbd("topic slugs. These cards open the essays hub without a topic filter, because posts are not mapped to topics yet.")}
-    <div class="grid three">{''.join(html)}</div>
+    <div class="bento">{''.join(html)}</div>
   </div>
 </section>"""
 
@@ -128,12 +129,18 @@ def service_cards():
         ("Advisory", "Strategy for AI-native work: operating model, skills, workflows, organizational memory.", "/services/advisory/", "See advisory"),
         ("Custom research", "Original research and reports on a question your organization needs answered.", "/services/research/", "See research"),
     ]
+    arts = [
+        '<svg viewBox="0 0 360 240" aria-hidden="true"><circle cx="180" cy="120" r="70" fill="none" stroke="#f3109d" stroke-width="1.5"/><circle cx="180" cy="120" r="108" fill="none" stroke="#ff5cc0" stroke-width="1" opacity="0.7"/><path d="M40 170c60-80 90-90 140-40s70 20 140-50" fill="none" stroke="#ff1f4f" stroke-width="1.4"/><circle cx="214" cy="86" r="6" fill="#f3109d"/></svg>',
+        '<svg viewBox="0 0 360 240" aria-hidden="true"><rect x="48" y="36" width="110" height="72" rx="16" fill="none" stroke="#ff5cc0" stroke-width="1.5"/><rect x="190" y="36" width="110" height="72" rx="16" fill="none" stroke="#f3109d" stroke-width="1.5"/><rect x="48" y="128" width="110" height="72" rx="16" fill="none" stroke="#f3109d" stroke-width="1.5"/><rect x="190" y="128" width="110" height="72" rx="16" fill="#f3109d" opacity="0.85"/><circle cx="245" cy="164" r="8" fill="#121121"/></svg>',
+        '<svg viewBox="0 0 360 240" aria-hidden="true"><path d="M30 190c50-30 70-110 120-110s40 70 90 40 70-20 90-70" fill="none" stroke="#f3109d" stroke-width="1.6"/><path d="M30 200c80-10 100-40 150-40s60 30 150 10" fill="none" stroke="#ff1f4f" stroke-width="1.2" opacity="0.8"/><circle cx="150" cy="80" r="18" fill="none" stroke="#ff5cc0" stroke-width="1.5"/><circle cx="150" cy="80" r="4" fill="#f3109d"/></svg>',
+        '<svg viewBox="0 0 360 240" aria-hidden="true"><path d="M40 200h280M40 200V40" stroke="#ff5cc0" stroke-width="1.4"/><path d="M70 170l50-60 40 28 70-90 50 40" fill="none" stroke="#f3109d" stroke-width="2" stroke-linejoin="round"/><circle cx="160" cy="138" r="5" fill="#ff1f4f"/><circle cx="230" cy="48" r="5" fill="#f3109d"/></svg>',
+    ]
     html = []
-    for icon, (title, text, href, label) in zip(icons, cards):
+    for icon, art, (title, text, href, label) in zip(icons, arts, cards):
         html.append(
-            f'<article class="card service-card"><div class="service-icon">{icon}</div><h3>{esc(title)}</h3><p>{esc(text)}</p><p><a class="text-link" href="{href}">{esc(label)}</a></p></article>'
+            f'<article class="service-panel"><div class="panel-copy"><div class="service-icon">{icon}</div><h3>{esc(title)}</h3><p>{esc(text)}</p><p><a class="text-link" href="{href}">{esc(label)}</a></p></div><div class="panel-art">{art}</div></article>'
         )
-    return '<div class="grid two">' + "".join(html) + "</div>"
+    return '<div class="service-panels">' + "".join(html) + "</div>"
 
 
 def quotes_block():
@@ -143,16 +150,18 @@ def quotes_block():
         ("A provocational and thoughtful piece of future-projecting.", "Perry Timms"),
     ]
     html = []
-    for text, name in quotes:
+    for index, (text, name) in enumerate(quotes):
         extra = ""
         if name.startswith("Perry"):
             extra = confirm("the published quote is longer; use the exact excerpt Matteo prefers")
+        kind = "pullquote" if index == 0 else "quote quote-support-item"
         html.append(
-            f'<figure class="card quote"><blockquote><p>{esc(text)}</p></blockquote><figcaption>{esc(name)}</figcaption>{extra}</figure>'
+            f'<figure class="{kind}"><blockquote><p>{esc(text)}</p></blockquote><figcaption>{esc(name)}</figcaption>{extra}</figure>'
         )
     return (
-        '<div class="quote-grid">'
-        + "".join(html)
+        html[0]
+        + '<div class="quote-support">'
+        + "".join(html[1:])
         + "</div>"
         + confirm("permission to reuse each name on the site")
     )
@@ -176,9 +185,9 @@ def people_cards():
 
 
 def home():
-    latest = []
-    for post in POSTS[:6]:
-        latest.append(essay_card(post, TOPIC_OF.get(post["slug"], "")))
+    latest = [essay_card(post, TOPIC_OF.get(post["slug"], "")) for post in POSTS[:6]]
+    feature = latest[0].replace('class="essay-card"', 'class="essay-card essay-feature"', 1)
+    rail = "".join(latest[1:])
     body = f"""<section class="hero band-dark">
   <div class="wrap">
     <div class="rule" aria-hidden="true"></div>
@@ -193,18 +202,18 @@ def home():
 <section class="section">
   <div class="wrap">
     <h2>Latest essays</h2>
-    <div class="essay-list">{''.join(latest)}</div>
+    <div class="essay-editorial"><div class="essay-feature-wrap">{feature}</div><div class="essay-rail">{rail}</div></div>
     <p><a href="/articles/">All essays</a></p>
   </div>
 </section>
-<section class="section">
+<section class="section band-dark chapter">
   <div class="wrap">
     <h2>If you only read six</h2>
     <p>These are our most-read essays, picked by the numbers and not by our mood.</p>
     {start_here()}
   </div>
 </section>
-<section class="section surface">
+<section class="section">
   <div class="wrap">
     <h2>Four ways to use us</h2>
     {service_cards()}
@@ -212,7 +221,7 @@ def home():
     <p>Brands that want to be part of the conversation: see <a href="/partners/">Partnerships</a>.</p>
   </div>
 </section>
-<section class="section">
+<section class="section band-dark chapter">
   <div class="wrap">
     <h2>What readers say</h2>
     {quotes_block()}
@@ -224,7 +233,7 @@ def home():
     {people_cards()}
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>One email a week. Mostly arguments.</h2>
     {subscribe_form(form_id="home-end")}
@@ -266,7 +275,7 @@ def services():
     {service_cards()}
   </div>
 </section>
-<section class="section surface">
+<section class="section band-dark chapter">
   <div class="wrap narrow">
     <h2>Not sure which fits?</h2>
     <p>A keynote and a workshop use the same material. The difference is how much your people have to do. Tell us what you want to achieve and we will suggest a route.</p>
@@ -334,7 +343,7 @@ def speaking():
     {tbd("Portrait of Andy. Matteo's slot is on his card: no professional photo is available, and the 2017 photo and AI-generated portraits are not used.")}
   </div>
 </section>
-<section class="section surface">
+<section class="section band-dark chapter">
   <div class="wrap narrow">
     <h2>The question behind the talks</h2>
     <p>Many leaders ask "How do we implement AI?" There is a bigger question: "What kind of organisation do we want to become?" The talks start there.</p>
@@ -399,7 +408,7 @@ def speaking():
     {confirm("all claims copied from the published speaker page")}
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>Planning an event?</h2>
     <p>Send the date, city, audience size and theme, and tell us if you have Andy, Matteo or both in mind. We reply with ideas and availability.</p>
@@ -453,7 +462,7 @@ def workshops():
     </ul>
   </div>
 </section>
-<section class="section surface">
+<section class="section band-dark chapter">
   <div class="wrap">
     <h2>How the session runs</h2>
     <ol class="steps">{''.join(f'<li>{esc(step)}</li>' for step in steps)}</ol>
@@ -519,7 +528,7 @@ def workshops():
     {tbd("Matteo's workshop bio, the sessions he runs, and languages")}
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>Tell us what you are working on</h2>
     <p>Every session is tailored to your people and priorities. Send a short brief and we will return a proposal within two working days.</p>
@@ -586,7 +595,7 @@ def advisory():
     {tbd("Matteo and Andy to name any advisory engagements that can be shown publicly. No placeholder logos are used. Leave this section out of a launch build if there are none.")}
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>Bring a concrete question</h2>
     <p>A market, a product or a transformation problem is enough. We will help turn the shift into a sharper map and a practical next move.</p>
@@ -646,7 +655,7 @@ def research():
     {confirm("rule must match the partnership editorial principles")}
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>What do you need to know?</h2>
     <p>Tell us the question, and anything that sets the scope: audience, deadline, format. We reply with an approach and a quote.</p>
@@ -740,7 +749,7 @@ def partners():
     </ol>
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>Tell us about your goals</h2>
     <p><a class="button" href="/contact/?topic=partnership">Send enquiry</a></p>
@@ -806,7 +815,7 @@ def articles():
     <p><button type="button" class="button secondary" id="essay-more">Load more</button></p>
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>Get the next one in your inbox</h2>
     {subscribe_form(form_id="articles-end")}
@@ -872,7 +881,7 @@ def charts():
     {tbd("which charts are public. Four charts from the Nonlinear Advantage essay exist as images: jobs by age (NLSY), skills change, 100k independents (MBO), four capitals framework. They are not shown. Matteo to decide whether they belong in this hub and if the series is being restyled in magenta. Share-this-chart needs a public image, so there is no share button yet.")}
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>Get the next chart</h2>
     {subscribe_form(form_id="charts-end")}
@@ -919,7 +928,7 @@ def talks():
     <p><a href="/newsletter/#plans">Join as a paid subscriber</a></p>
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>Want one of us at your event?</h2>
     <p><a class="button" href="/services/speaking/">Speaking</a></p>
@@ -1006,7 +1015,7 @@ def about():
     </article>
   </div>
 </section>
-<section class="section">
+<section class="section band-dark chapter">
   <div class="wrap">
     <h2>Editorial independence</h2>
     <p>Sponsored content is always labelled. Partners never influence our editorial. We write what we think, including about the technologies and companies that pay to sit near us.</p>
@@ -1017,7 +1026,7 @@ def about():
     {confirm("reuse permission for any further names")}
   </div>
 </section>
-<section class="section band-dark">
+<section class="section band-dark chapter cta-band">
   <div class="wrap">
     <h2>Read us for a few weeks. It is free, and you can leave in one click.</h2>
     {subscribe_form(form_id="about-end")}

@@ -283,30 +283,47 @@
   }
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll(".hero.band-dark").forEach(function (hero) {
-    if (hero.querySelector(".hero-field")) return;
+  document.querySelectorAll("section.band-dark").forEach(function (band) {
+    if (band.querySelector(".hero-field, .chapter-field")) return;
     var field = document.createElement("div");
-    field.className = "hero-field";
+    var isHero = band.classList.contains("hero");
+    field.className = isHero ? "hero-field" : "chapter-field";
     field.setAttribute("aria-hidden", "true");
     var canvas = document.createElement("canvas");
     canvas.className = "hero-canvas";
-    var mark = document.createElement("img");
-    mark.className = "hero-mark";
-    mark.alt = "";
-    mark.src = "/assets/work3-symbol-transparent.png";
     field.appendChild(canvas);
-    field.appendChild(mark);
-    hero.insertBefore(field, hero.firstChild);
-    if (!reduceMotion) mountFilaments(canvas);
+    if (isHero) {
+      var mark = document.createElement("img");
+      mark.className = "hero-mark";
+      mark.alt = "";
+      mark.src = "/assets/work3-symbol-transparent.png";
+      field.appendChild(mark);
+    }
+    band.insertBefore(field, band.firstChild);
+    if (!reduceMotion) mountFilaments(canvas, isHero ? 14 : 7);
   });
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll("main > section").forEach(function (section) {
+      if (section.classList.contains("hero")) return;
+      section.classList.add("reveal");
+      revealObserver.observe(section);
+    });
+  }
 
-  function mountFilaments(canvas) {
+  function mountFilaments(canvas, count) {
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var lines = [];
     var i;
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < (count || 14); i++) {
       lines.push({
         y: 0.15 + Math.random() * 0.7,
         amp: 10 + Math.random() * 28,
