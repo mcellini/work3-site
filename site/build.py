@@ -364,6 +364,39 @@ def services():
     )
 
 
+COSMICO_ID = "x07Xb1z1BW8"
+COSMICO_URL = "https://www.youtube.com/watch?v=x07Xb1z1BW8"
+COSMICO_CHANNEL = "https://www.youtube.com/@cosmico.italia"
+COSMICO_POSTER = "/assets/video/cosmico-lavoro-in-corso.jpg"
+COSMICO_THUMB = "https://i.ytimg.com/vi/x07Xb1z1BW8/maxresdefault.jpg"
+COSMICO_DATE = "2026-05-29"
+
+
+def cosmico_button():
+    return video_button(
+        COSMICO_ID,
+        "Siamo OSSESSIONATI dal lavoro, Italian interview with Matteo Cellini on Cosmico",
+        poster=COSMICO_POSTER,
+    )
+
+
+def cosmico_video_ld():
+    return {
+        "@type": "VideoObject",
+        "name": "Siamo OSSESSIONATI dal lavoro",
+        "description": (
+            "Italian-language interview with Matteo Cellini on Cosmico's series Lavoro in corso, "
+            "hosted by Paolo Gervasi. They discuss how AI changes delegation, opening company "
+            "processes to freelancers, the Work3 newsletter, and Matteo's experience at Alkemy."
+        ),
+        "thumbnailUrl": COSMICO_THUMB,
+        "embedUrl": f"https://www.youtube-nocookie.com/embed/{COSMICO_ID}",
+        "contentUrl": COSMICO_URL,
+        "uploadDate": COSMICO_DATE,
+        "inLanguage": "it",
+    }
+
+
 def speaking():
     andy_talks = [
         ("Rewriting the Rules of Work (signature keynote)", "The assumptions behind how we hire, manage and organise work are coming undone. Drawing on the global mega trends, the talk connects technology, demographics and changing employment models and shows which assumptions to challenge and which decisions cannot wait."),
@@ -402,6 +435,8 @@ def speaking():
         <p>Matteo Cellini is the founder of Work3, the weekly newsletter on the future of work he writes with Andy Spence. Based in Rome, he has spent his career in digital marketing, at Yahoo!, Expedia Group, the startup DayBreakHotels and the consultancy Alkemy. He has taught at Luiss Business School and is writing the book Knowledge Capital.</p>
         {confirm("Alkemy title, and whether to name Alkemy. The CVs list the role as 2020 to present, with different titles: Director, AI and Growth Marketing; Director, Digital Marketing; Director, Growth Marketing. A May 2026 podcast description says Chief Marketing Officer.")}
         {confirm("Whether Luiss Business School teaching is current. Two CVs say 2023 to present, one says 2023 to 2025, and one does not list it. A Luiss email of 22 December 2025 still addressed him as Prof. Cellini for the Executive Programme in Managing Artificial Intelligence.")}
+        {cosmico_button()}
+        <p class="essay-meta">Cosmico, <a href="{esc(COSMICO_CHANNEL)}">Lavoro in corso</a>. In Italian. <time datetime="{COSMICO_DATE}">29 May 2026</time>. <a href="/video/#cosmico">About this interview</a>.</p>
         <p>Languages: Italian, native or bilingual; English, full professional proficiency; French, limited working proficiency.</p>
         <p><a href="https://www.linkedin.com/in/matteocellini">LinkedIn</a></p>
         <p><a href="/about/">More about Matteo</a></p>
@@ -425,10 +460,10 @@ def speaking():
     <h3>Human + AI: Come farli funzionare insieme per sbloccare nuovi scenari ed opportunità nel futuro del lavoro</h3>
     <p>From hype to practice: trends, non-linear careers, and exponential and decentralised organisations. We Make Future 2024, BolognaFiere, 15 June 2024. <a href="https://www.wemakefuture.it/2024/relatori/">Speaker list</a>.</p>
     {tbd("Talk titles and descriptions beyond We Make Future 2024. His current talk topics are not in the dossier. UrbeTalks 2022 is left off: the slot was inferred, not confirmed.")}
-    <h2>Podcasts with Matteo</h2>
+    <h2>Podcasts and interviews</h2>
     <ul>
       <li><a href="https://open.spotify.com/episode/2vx2vTMhXadsj0sGYbYrMu">Human Cloud, Ep. 82: Matteo Cellini, CMO and Founder of Work 3</a>, 6 February 2023.</li>
-      <li><a href="https://www.youtube.com/watch?v=x07Xb1z1BW8">Cosmico, Lavoro in Corso: Siamo OSSESSIONATI dal lavoro</a>, 29 May 2026.</li>
+      <li><a href="{esc(COSMICO_URL)}">Cosmico, Lavoro in corso: Siamo OSSESSIONATI dal lavoro</a>. Italian interview with Paolo Gervasi, 29 May 2026.</li>
     </ul>
     {confirm("The Human Cloud episode title says CMO, and the Cosmico description says Chief Marketing Officer di Alkemy. Those titles are not confirmed. See the Alkemy title note above.")}
   </div>
@@ -482,11 +517,16 @@ def speaking():
 </section>"""
     video = {
         "@context": "https://schema.org",
-        "@type": "VideoObject",
-        "name": "60 seconds at Next Learning 2025",
-        "description": "60 seconds at Next Learning 2025",
-        "embedUrl": "https://www.youtube-nocookie.com/embed/oMHWoD5OOYU",
-        "thumbnailUrl": "https://i.ytimg.com/vi/oMHWoD5OOYU/hqdefault.jpg",
+        "@graph": [
+            {
+                "@type": "VideoObject",
+                "name": "60 seconds at Next Learning 2025",
+                "description": "60 seconds at Next Learning 2025",
+                "embedUrl": "https://www.youtube-nocookie.com/embed/oMHWoD5OOYU",
+                "thumbnailUrl": "https://i.ytimg.com/vi/oMHWoD5OOYU/hqdefault.jpg",
+            },
+            cosmico_video_ld(),
+        ],
     }
     return page(
         "Future of work keynote speakers | Work3",
@@ -896,13 +936,21 @@ def video():
     body = f"""<section class="section">
   <div class="wrap">
     <h1>Video</h1>
-    <p>Short, opinionated, and usually under the length of a coffee.</p>
+    <p>Short, opinionated pieces, and the occasional longer conversation.</p>
     {tbd("confirm format and length")}
     <h2>Email is dead</h2>
     {tbd("Walt reported a video of that name planned for Wed 16 Dec. Matteo to confirm title, URL and publish time. No player is embedded.")}
     <h2>Talks on video</h2>
     {video_button("oMHWoD5OOYU", "60 seconds at Next Learning 2025")}
     {confirm("this is the right clip")}
+    <h2>Interviews</h2>
+    <article class="video-entry" id="cosmico">
+      <h3>Siamo OSSESSIONATI dal lavoro</h3>
+      <p class="essay-meta"><a href="{esc(COSMICO_CHANNEL)}">Cosmico</a> · Lavoro in corso · in Italian · <time datetime="{COSMICO_DATE}">29 May 2026</time></p>
+      <p>Paolo Gervasi, Head of Content at Cosmico, interviews Matteo Cellini. The conversation is in Italian. Every delegation has a cost, and AI makes the choice sharper: what to hand off, and what to keep doing. They also talk about mapping a company's processes and opening them to freelancers, the Work3 newsletter, and Matteo's years at Alkemy.</p>
+      {cosmico_button()}
+      <p><a href="{esc(COSMICO_URL)}">Watch on YouTube</a></p>
+    </article>
     {tbd("Work3 YouTube channel URL. Subscribe on YouTube is not linked.")}
     <p>More soon. The newsletter is the fastest way to get them.</p>
     {tbd("Matteo to approve the line: More soon. The newsletter is the fastest way to get them.")}
@@ -911,15 +959,20 @@ def video():
 </section>"""
     video_ld = {
         "@context": "https://schema.org",
-        "@type": "VideoObject",
-        "name": "60 seconds at Next Learning 2025",
-        "description": "60 seconds at Next Learning 2025",
-        "embedUrl": "https://www.youtube-nocookie.com/embed/oMHWoD5OOYU",
-        "thumbnailUrl": "https://i.ytimg.com/vi/oMHWoD5OOYU/hqdefault.jpg",
+        "@graph": [
+            {
+                "@type": "VideoObject",
+                "name": "60 seconds at Next Learning 2025",
+                "description": "60 seconds at Next Learning 2025",
+                "embedUrl": "https://www.youtube-nocookie.com/embed/oMHWoD5OOYU",
+                "thumbnailUrl": "https://i.ytimg.com/vi/oMHWoD5OOYU/hqdefault.jpg",
+            },
+            cosmico_video_ld(),
+        ],
     }
     return page(
         "Work3 video: future of work in short films",
-        "Short videos from Work3 on AI, jobs and the future of work, by Matteo Cellini and Andy Spence. Watch here or on YouTube.",
+        "Short videos and interviews from Work3 on AI, jobs and the future of work, by Matteo Cellini and Andy Spence. Watch here or on YouTube.",
         "video",
         "video",
         body,
@@ -977,11 +1030,18 @@ def talks():
     {tbd("Public links for these stages were not in the brief, so the names are text only.")}
     <h2>Podcasts</h2>
     {tbd("Matteo to confirm whether the Workforce Futurist podcast is still active and whether Work3 has its own. The speaker-page URL was not copied into the brief, so it is not linked.")}
-    <p>Matteo has been a guest on two public episodes:</p>
+    <p>Matteo has been a guest on:</p>
     <ul>
       <li><a href="https://open.spotify.com/episode/2vx2vTMhXadsj0sGYbYrMu">Human Cloud, Ep. 82</a>, 6 February 2023.</li>
-      <li><a href="https://www.youtube.com/watch?v=x07Xb1z1BW8">Cosmico, Lavoro in Corso: Siamo OSSESSIONATI dal lavoro</a>, 29 May 2026.</li>
     </ul>
+    <h2>Interviews</h2>
+    <article class="video-entry" id="cosmico">
+      <h3>Siamo OSSESSIONATI dal lavoro</h3>
+      <p class="essay-meta"><a href="{esc(COSMICO_CHANNEL)}">Cosmico</a> · Lavoro in corso · in Italian · <time datetime="{COSMICO_DATE}">29 May 2026</time></p>
+      <p>Paolo Gervasi, Head of Content at Cosmico, interviews Matteo Cellini. They talk about delegation in the age of AI, opening company processes to freelancers, the Work3 newsletter, and Alkemy. <a href="/video/#cosmico">On the video page</a>.</p>
+      {cosmico_button()}
+      <p><a href="{esc(COSMICO_URL)}">Watch on YouTube</a></p>
+    </article>
     <h2>Work3 Brains Trust</h2>
     <p>A live conversation for paid Work3 subscribers on the future of work. Recent topics: <a href="https://wrk3.substack.com/p/join-the-work3-brains-trust-what">What Comes After the Job?</a> and <a href="https://wrk3.substack.com/p/invitation-to-join-the-work3-brains">If AI Does the Work, Who Owns the Value?</a> (Brains Trust #7).</p>
     <p><a href="/newsletter/#plans">Join as a paid subscriber</a></p>
@@ -993,12 +1053,14 @@ def talks():
     <p><a class="button" href="/services/speaking/">Speaking</a></p>
   </div>
 </section>"""
+    talks_ld = {"@context": "https://schema.org", **cosmico_video_ld()}
     return page(
         "Talks, podcasts and live sessions | Work3",
-        "Where to hear Matteo Cellini and Andy Spence: conference keynotes, podcasts and the monthly Work3 Brains Trust live conversation.",
+        "Where to hear Matteo Cellini and Andy Spence: conference keynotes, podcasts, interviews and the monthly Work3 Brains Trust live conversation.",
         "talks",
         "talks",
         body,
+        json_ld=talks_ld,
     )
 
 
@@ -1054,6 +1116,7 @@ def about():
       <h3>Selected essays</h3>
       {essay_links(matteo_essays)}
       <p>Matteo gives talks and runs workshops. <a href="/services/speaking/">Speaking</a></p>
+      <p>In May 2026, Paolo Gervasi interviewed him in Italian for Cosmico's series Lavoro in corso. The episode is <a href="{esc(COSMICO_URL)}">Siamo OSSESSIONATI dal lavoro</a>. <a href="/video/#cosmico">Watch it here</a>.</p>
       <p><a href="https://www.linkedin.com/in/matteocellini">LinkedIn</a></p>
       <p><a href="https://substack.com/@wrk3">Substack profile</a></p>
       <p>Contact via <a href="mailto:hello@work3.ai">hello@work3.ai</a></p>
