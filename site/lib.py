@@ -99,8 +99,10 @@ def subscribe_form(micro=None, form_id="sub"):
     </form>"""
 
 
-def video_button(youtube_id, title):
-    return f"""<button type="button" class="lite-video" data-youtube-id="{esc(youtube_id)}" data-title="{esc(title)}">
+def video_button(youtube_id, title, poster=None):
+    klass = "lite-video has-poster" if poster else "lite-video"
+    style = f' style="background-image:url({esc(poster)})"' if poster else ""
+    return f"""<button type="button" class="{klass}" data-youtube-id="{esc(youtube_id)}" data-title="{esc(title)}"{style}>
       <span class="play-mark" aria-hidden="true">Play</span>
       <span class="sr-only">Play video: {esc(title)}. Loads YouTube only after this click.</span>
     </button>"""
