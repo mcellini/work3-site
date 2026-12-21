@@ -144,7 +144,10 @@
       var error = form.querySelector(".form-error");
       var button = form.querySelector("button[type='submit']");
       if (!input || !emailOk(input.value.trim())) {
-        if (error) error.hidden = false;
+        if (error) {
+          error.hidden = false;
+          error.scrollIntoView({ block: "center" });
+        }
         if (input) {
           input.setAttribute("aria-invalid", "true");
           input.focus();
@@ -155,10 +158,14 @@
       input.removeAttribute("aria-invalid");
       if (button) {
         button.disabled = true;
-        button.textContent = "Sending...";
+        button.textContent = "Continuing...";
       }
-      var params = new URLSearchParams(window.location.search);
+      var params = new URLSearchParams();
       params.set("email", input.value.trim());
+      var incoming = new URLSearchParams(window.location.search);
+      incoming.forEach(function (value, key) {
+        if (key.indexOf("utm_") === 0) params.set(key, value);
+      });
       if (!params.get("utm_source")) params.set("utm_source", "work3-site");
       track("subscribe_click", "Lead");
       window.setTimeout(function () {
@@ -311,12 +318,17 @@
         entry.target.classList.add("is-in");
         revealObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.14 });
+    }, { threshold: 0 });
     document.querySelectorAll("main > section").forEach(function (section) {
       if (section.classList.contains("hero")) return;
       section.classList.add("reveal");
       revealObserver.observe(section);
     });
+    window.setTimeout(function () {
+      document.querySelectorAll("main > section.reveal:not(.is-in)").forEach(function (section) {
+        section.classList.add("is-in");
+      });
+    }, 1200);
   }
 
   function mountFilaments(canvas, count, still) {

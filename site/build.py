@@ -38,6 +38,7 @@ COVERS = {
     "excited-unprepared-distrustful-how": "/assets/covers/excited-unprepared-distrustful-how.jpg",
     "the-nonlinear-advantage-and-system": "/assets/covers/the-nonlinear-advantage-and-system.jpg",
     "future-of-work-myths": "/assets/covers/future-of-work-myths.jpg",
+    "work3-work-trends-2026": "/assets/covers/work3-work-trends-2026.jpg",
 }
 
 
@@ -56,12 +57,15 @@ def issue_mock():
     title = strip_emoji(post["title"])
     subtitle = strip_emoji(post["subtitle"])
     names = " and ".join(n for n in post.get("authors") or [] if n)
+    meta = f'<time datetime="{esc(post["date"][:10])}">{esc(fmt_date(post["date"]))}</time>'
+    if names:
+        meta += f" · {esc(names)}"
     return f"""<a class="issue-card" href="{esc(post['url'])}">
       <img src="{esc(COVERS[post['slug']])}" alt="" width="160" height="90">
       <span class="issue-copy">
         <span class="issue-kicker">Latest issue</span>
         <span class="issue-title">{esc(title)}</span>
-        <span class="issue-meta"><time datetime="{esc(post['date'][:10])}">{esc(fmt_date(post['date']))}</time> · {esc(names)}</span>
+        <span class="issue-meta">{meta}</span>
         <span class="issue-excerpt">{esc(subtitle)}</span>
       </span>
     </a>"""
@@ -130,20 +134,6 @@ def start_here():
             f'<li><a href="{esc(url)}">{esc(title)}</a>. {esc(text)}</li>'
         )
     return "<ol>" + "".join(items) + "</ol>"
-
-
-def proof_strip():
-    return f"""<section class="stat-band">
-  <div class="wrap">
-    <ul class="proof">
-      <li><p class="proof-value">29,873</p><p class="proof-label">subscribers</p></li>
-      <li><p class="proof-value">43%</p><p class="proof-label">of readers are in the US, followed by Europe and Asia</p></li>
-      <li><p class="proof-value">24%</p><p class="proof-label">open rate</p></li>
-      <li><p class="proof-value">2021</p><p class="proof-label">Writing since 2021</p>{confirm("Founding year is shown as 2021. The CVs say Work3 started in 2022. The Substack archive's first post is 30 June 2021.")}</li>
-    </ul>
-    <p class="source-note">Workforce Futurist merged into Work3 in March 2025. Source: Work3 media deck, Nov 2026.</p>
-  </div>
-</section>"""
 
 
 def questions():
@@ -237,7 +227,7 @@ def people_cards():
       <p><a href="/about/">About Andy</a></p>
     </article>
   </div>
-  <p>Both Matteo and Andy give talks and run workshops. <a href="/services/speaking/">Speaking and workshops</a></p>"""
+  <p>Both Matteo and Andy give talks and run workshops. <a href="/services/speaking/">Speaking</a> and <a href="/services/workshops/">workshops</a></p>"""
 
 
 def home():
@@ -258,7 +248,6 @@ def home():
     </div>
   </div>
 </section>
-{proof_strip()}
 {questions()}
 <section class="section">
   <div class="wrap">
@@ -878,21 +867,40 @@ def articles():
     topic_options = "".join(
         f'<option value="{esc(name)}">{esc(name)}</option>' for name in TOPICS["topics"]
     )
-    body = f"""<section class="section">
-  <div class="wrap">
-    <h1>Essays</h1>
-    <p class="narrow">Weekly essays, written to be argued with. Browse by topic, author or most read.</p>
-    {confirm("topic names come from the May 2026 relaunch post; Substack does not tag posts by topic, so Matteo or Builder must map posts to topics once, in a data file")}
-    {tbd("data/topics.json map is empty. Topic filters match nothing until slugs are assigned. Reading time is not shown: the archive gives a word count, not a reading time.")}
-    {tbd("Posts before 2025, including the Workforce Futurist archive, are not imported.")}
-    <p class="source-note">Essay list is a snapshot from the Work3 Substack archive on 15 Dec 2026. One post, AI Land Reform, has an empty byline, so no author is shown.</p>
-    <div class="filters">
-      <label>Topic
+    topic_filter = ""
+    if TOPIC_OF:
+        topic_filter = f"""<label>Topic
         <select id="filter-topic">
           <option value="all">All topics</option>
           {topic_options}
         </select>
-      </label>
+      </label>"""
+    snapshot = ESSAYS.get("fetched_at") or "15 Dec 2026"
+    try:
+        snapshot_label = fmt_date(snapshot)
+    except Exception:
+        snapshot_label = snapshot
+    untitled = [strip_emoji(post["title"]) for post in POSTS if not post.get("authors")]
+    byline_note = ""
+    if len(untitled) == 1:
+        byline_note = f" {untitled[0]} has an empty byline, so no author is shown."
+    elif untitled:
+        byline_note = f" {', '.join(untitled[:-1])} and {untitled[-1]} have empty bylines, so no author is shown."
+    browse = (
+        "Browse by topic, author or access, or start with the most read."
+        if TOPIC_OF
+        else "Filter by author or access, or start with the most read."
+    )
+    body = f"""<section class="section">
+  <div class="wrap">
+    <h1>Essays</h1>
+    <p class="narrow">Weekly essays, written to be argued with. {browse}</p>
+    {confirm("topic names come from the May 2026 relaunch post; Substack does not tag posts by topic, so Matteo or Builder must map posts to topics once, in a data file")}
+    {tbd("data/topics.json map is empty. Topic filters match nothing until slugs are assigned. Reading time is not shown: the archive gives a word count, not a reading time.")}
+    {tbd("Posts before 2025, including the Workforce Futurist archive, are not imported.")}
+    <p class="source-note">Essay list is a snapshot from the Work3 Substack archive on {esc(snapshot_label)}.{esc(byline_note)}</p>
+    <div class="filters">
+      {topic_filter}
       <label>Author
         <select id="filter-author">
           <option value="all">All authors</option>
@@ -925,7 +933,7 @@ def articles():
 </section>"""
     return page(
         "Essays on the future of work | Work3",
-        "Work3's essays on AI, jobs, skills, ownership and careers, by Matteo Cellini and Andy Spence. Browse by topic or start with the most read.",
+        "Work3's essays on AI, jobs, skills, ownership and careers, by Matteo Cellini and Andy Spence. Filter by author or start with the most read.",
         "articles",
         "articles",
         body,
@@ -938,7 +946,6 @@ def video():
     <h1>Video</h1>
     <p>Short, opinionated pieces, and the occasional longer conversation.</p>
     {tbd("confirm format and length")}
-    <h2>Email is dead</h2>
     {tbd("Walt reported a video of that name planned for Wed 16 Dec. Matteo to confirm title, URL and publish time. No player is embedded.")}
     <h2>Talks on video</h2>
     {video_button("oMHWoD5OOYU", "60 seconds at Next Learning 2025")}
@@ -1510,7 +1517,7 @@ def sitemap():
     for path in paths:
         loc = SITE + "/" + path
         urls.append(
-            f"  <url><loc>{loc}</loc><lastmod>2026-12-15</lastmod></url>"
+            f"  <url><loc>{loc}</loc><lastmod>2026-12-21</lastmod></url>"
         )
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -1581,6 +1588,13 @@ def check():
         "services/speaking.html",
         "services/workshops.html",
         "about.html",
+        "speaking/index.html",
+        "essays/index.html",
+        "workshops/index.html",
+        "advisory/index.html",
+        "research/index.html",
+        "consulting/index.html",
+        "subscribe/index.html",
         "sitemap.xml",
         "robots.txt",
     ]
@@ -1637,6 +1651,13 @@ def main():
         "services/speaking.html": redirect("/services/speaking/", "Speaking"),
         "services/workshops.html": redirect("/services/workshops/", "Workshops"),
         "about.html": redirect("/about/", "About"),
+        "speaking/index.html": redirect("/services/speaking/", "Speaking"),
+        "essays/index.html": redirect("/articles/", "Essays"),
+        "workshops/index.html": redirect("/services/workshops/", "Workshops"),
+        "advisory/index.html": redirect("/services/advisory/", "Advisory"),
+        "research/index.html": redirect("/services/research/", "Research"),
+        "consulting/index.html": redirect("/services/advisory/", "Advisory"),
+        "subscribe/index.html": redirect("/newsletter/", "Newsletter"),
     }
     for rel, html in pages.items():
         write_page(rel, html)
