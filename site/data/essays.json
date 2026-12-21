@@ -1,8 +1,18 @@
 {
   "source": "https://wrk3.substack.com/api/v1/archive?sort=new",
-  "fetched_at": "2026-12-15",
+  "fetched_at": "2026-12-21",
   "note": "Snapshot baked into the site. Posts before 2025 are excluded until Matteo decides whether to import the Workforce Futurist archive. The site does not fetch Substack at runtime.",
   "posts": [
+    {
+      "title": "The Year of the Agent, the Digital Landlord and the Tired Old Job",
+      "subtitle": "Five themes that shaped Work3 in 2026, and what we’re watching in 2027",
+      "slug": "work3-work-trends-2026",
+      "date": "2026-12-17T12:53:46.727Z",
+      "audience": "everyone",
+      "url": "https://wrk3.substack.com/p/work3-work-trends-2026",
+      "authors": [],
+      "wordcount": 2766
+    },
     {
       "title": "Brazil’s New Weekend",
       "subtitle": "A shorter week by law sounds good for everyone. Brazil shows why one size fits some.",

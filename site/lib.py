@@ -87,7 +87,7 @@ def subscribe_form(micro=None, form_id="sub"):
     note = ""
     if micro:
         note += f'<p class="micro" id="{form_id}-note">{esc(micro)}</p>'
-    note += "<p class=\"micro\">Check your inbox and confirm. That second click is Substack's.</p>"
+    note += "<p class=\"micro\">You'll finish on Substack. Confirm from the email they send.</p>"
     described = f' aria-describedby="{form_id}-note"' if micro else ""
     return f"""<form class="subscribe-form" action="https://wrk3.substack.com/subscribe" method="get" novalidate>
       <label class="sr-only" for="{form_id}-email">Email</label>
@@ -268,8 +268,7 @@ def _footer_html():
         </ul>
       </div>
     </div>
-    <h2>Social</h2>
-    {social}
+    {('<h2>Social</h2>' + social) if social else ''}
     <div class="footer-base">
       <p>Sponsored content is always labelled.</p>
       <p><button type="button" class="link-button" id="cookie-settings">Cookie settings</button></p>

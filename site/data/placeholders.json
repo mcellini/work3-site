@@ -1,9 +1,5 @@
 [
   {
-    "kind": "confirm",
-    "text": "Founding year is shown as 2021. The CVs say Work3 started in 2022. The Substack archive's first post is 30 June 2021."
-  },
-  {
     "kind": "tbd",
     "text": "topic slugs. These cards open the essays hub without a topic filter, because posts are not mapped to topics yet."
   },
