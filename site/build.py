@@ -7,6 +7,7 @@ There is no scheduled workflow: a commit to main would go live without a review.
 
 import json
 from pathlib import Path
+from urllib.parse import quote
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -21,12 +22,15 @@ from lib import (
     fmt_date,
     load_json,
     page,
+    pixel_ready,
     redirect,
     strip_emoji,
     subscribe_form,
     tbd,
+    umami_ready,
     video_button,
     write_page,
+    PAID_SUBSCRIBE,
 )
 
 ESSAYS = load_json("essays.json")
@@ -127,6 +131,16 @@ def start_here():
             "Will AI help older workers stay relevant, or become another excuse to write them off?",
             "https://wrk3.substack.com/p/ai-geism",
         ),
+        (
+            "The AI Adoption Illusion",
+            "Doing daft things faster",
+            "https://wrk3.substack.com/p/the-ai-adoption-illusion",
+        ),
+        (
+            "What Comes After the Job?",
+            "AI will not end work. But it may force us to rebuild the institutions we once attached to the job.",
+            "https://wrk3.substack.com/p/what-comes-after-the-job",
+        ),
     ]
     items = []
     for title, text, url in rows:
@@ -155,7 +169,6 @@ def questions():
   <div class="wrap">
     <h2>Six questions we keep asking</h2>
     <p class="narrow">The future of work is a bundle of separate markets. Here is the part of it we follow.</p>
-    {tbd("topic slugs. These cards open the essays hub without a topic filter, because posts are not mapped to topics yet.")}
     <div class="bento">{''.join(html)}</div>
   </div>
 </section>"""
@@ -258,8 +271,8 @@ def home():
 </section>
 <section class="section band-dark chapter">
   <div class="wrap">
-    <h2>If you only read six</h2>
-    <p>These are our most-read essays, picked by the numbers and not by our mood.</p>
+    <h2>If you only read a few</h2>
+    <p>These are standout essays, including the pieces readers keep returning to.</p>
     {start_here()}
   </div>
 </section>
@@ -360,6 +373,52 @@ COSMICO_POSTER = "/assets/video/cosmico-lavoro-in-corso.jpg"
 COSMICO_THUMB = "https://i.ytimg.com/vi/x07Xb1z1BW8/maxresdefault.jpg"
 COSMICO_DATE = "2026-05-29"
 
+ANDY_CHANNEL = "https://www.youtube.com/@andyspencefutureofwork"
+SPEAKER_REEL_ID = "a5PoJ1Hbc2o"
+SPEAKER_REEL_TITLE = "Andy Spence | Future of Work Keynote Speaker | Next Learning 2025"
+SPEAKER_REEL_URL = "https://www.youtube.com/watch?v=a5PoJ1Hbc2o"
+EIGHTFOLD_ID = "5NMTIYCQ55M"
+EIGHTFOLD_TITLE = "Keynote: Rewriting the rules of work: Mega trends shaping the future of HR"
+EIGHTFOLD_URL = "https://www.youtube.com/watch?v=5NMTIYCQ55M"
+RESKILLING_ID = "oMHWoD5OOYU"
+RESKILLING_TITLE = "Reskilling for the Age of AI"
+RESKILLING_URL = "https://www.youtube.com/watch?v=oMHWoD5OOYU"
+WORK_MATTERS_ID = "pcKObZS0jAE"
+WORK_MATTERS_TITLE = "AI Adoption Is Not the Goal. Work Redesign Is. | Andy Spence"
+WORK_MATTERS_URL = "https://www.youtube.com/watch?v=pcKObZS0jAE"
+
+
+def youtube_ld(video_id, name, description, url, upload_date=None):
+    data = {
+        "@type": "VideoObject",
+        "name": name,
+        "description": description,
+        "thumbnailUrl": f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg",
+        "embedUrl": f"https://www.youtube-nocookie.com/embed/{video_id}",
+        "contentUrl": url,
+    }
+    if upload_date:
+        data["uploadDate"] = upload_date
+    return data
+
+
+def speaking_videos():
+    entries = [
+        (SPEAKER_REEL_ID, SPEAKER_REEL_TITLE, SPEAKER_REEL_URL, "Speaker reel, 1:07. Next Learning 2025."),
+        (EIGHTFOLD_ID, EIGHTFOLD_TITLE, EIGHTFOLD_URL, "Eightfold keynote, 28:05."),
+        (RESKILLING_ID, RESKILLING_TITLE, RESKILLING_URL, "The Rethinking Work Show, 48:21."),
+        (WORK_MATTERS_ID, WORK_MATTERS_TITLE, WORK_MATTERS_URL, "The Work Matters Podcast, 36:15."),
+    ]
+    html = []
+    for video_id, title, url, meta in entries:
+        html.append(
+            f'<article class="video-entry"><h3>{esc(title)}</h3>'
+            f'<p class="essay-meta">{esc(meta)}</p>'
+            f'{video_button(video_id, title)}'
+            f'<p><a href="{esc(url)}">Watch on YouTube</a></p></article>'
+        )
+    return '<div class="video-grid">' + "".join(html) + "</div>"
+
 
 def cosmico_button():
     return video_button(
@@ -415,8 +474,9 @@ def speaking():
         <h3>Andy Spence</h3>
         {portrait("/assets/portraits/andy.jpg", "Andy Spence")}
         <p>Andy combines a master's in Cognitive Science and Artificial Intelligence with more than 20 years of helping organisations change how they work. He has 13 years of speaking experience across more than 20 countries. Expect a clear point of view, global data, real transformation stories and a dash of humour.</p>
-        {video_button("oMHWoD5OOYU", "60 seconds at Next Learning 2025")}
-        {confirm("this is the right clip")}
+        {video_button(SPEAKER_REEL_ID, SPEAKER_REEL_TITLE)}
+        <p class="essay-meta">Speaker reel, 1:07. <a href="{esc(SPEAKER_REEL_URL)}">Watch on YouTube</a>. More talks are below.</p>
+        <p><a href="{esc(ANDY_CHANNEL)}">Andy Spence on YouTube</a></p>
       </article>
       <article class="card">
         <h3>Matteo Cellini</h3>
@@ -449,10 +509,14 @@ def speaking():
     <h3>Human + AI: Come farli funzionare insieme per sbloccare nuovi scenari ed opportunità nel futuro del lavoro</h3>
     <p>From hype to practice: trends, non-linear careers, and exponential and decentralised organisations. We Make Future 2024, BolognaFiere, 15 June 2024. <a href="https://www.wemakefuture.it/2024/relatori/">Speaker list</a>.</p>
     {tbd("Talk titles and descriptions beyond We Make Future 2024. His current talk topics are not in the dossier. UrbeTalks 2022 is left off: the slot was inferred, not confirmed.")}
+    <h2>Watch Andy on stage and in conversation</h2>
+    {speaking_videos()}
     <h2>Podcasts and interviews</h2>
     <ul>
       <li><a href="https://open.spotify.com/episode/2vx2vTMhXadsj0sGYbYrMu">Human Cloud, Ep. 82: Matteo Cellini, CMO and Founder of Work 3</a>, 6 February 2023.</li>
       <li><a href="{esc(COSMICO_URL)}">Cosmico, Lavoro in corso: Siamo OSSESSIONATI dal lavoro</a>. Italian interview with Paolo Gervasi, 29 May 2026.</li>
+      <li><a href="{esc(RESKILLING_URL)}">The Rethinking Work Show: Reskilling for the Age of AI</a>.</li>
+      <li><a href="{esc(WORK_MATTERS_URL)}">The Work Matters Podcast: AI Adoption Is Not the Goal. Work Redesign Is.</a>.</li>
     </ul>
     {confirm("The Human Cloud episode title says CMO, and the Cosmico description says Chief Marketing Officer di Alkemy. Those titles are not confirmed. See the Alkemy title note above.")}
   </div>
@@ -507,13 +571,10 @@ def speaking():
     video = {
         "@context": "https://schema.org",
         "@graph": [
-            {
-                "@type": "VideoObject",
-                "name": "60 seconds at Next Learning 2025",
-                "description": "60 seconds at Next Learning 2025",
-                "embedUrl": "https://www.youtube-nocookie.com/embed/oMHWoD5OOYU",
-                "thumbnailUrl": "https://i.ytimg.com/vi/oMHWoD5OOYU/hqdefault.jpg",
-            },
+            youtube_ld(SPEAKER_REEL_ID, SPEAKER_REEL_TITLE, "Speaker reel from Next Learning 2025.", SPEAKER_REEL_URL, "2026-11-18"),
+            youtube_ld(EIGHTFOLD_ID, EIGHTFOLD_TITLE, EIGHTFOLD_TITLE, EIGHTFOLD_URL, "2025-08-05"),
+            youtube_ld(RESKILLING_ID, RESKILLING_TITLE, RESKILLING_TITLE, RESKILLING_URL, "2025-07-09"),
+            youtube_ld(WORK_MATTERS_ID, WORK_MATTERS_TITLE, WORK_MATTERS_TITLE, WORK_MATTERS_URL, "2026-06-22"),
             cosmico_video_ld(),
         ],
     }
@@ -770,29 +831,26 @@ def partners():
         ("Glean", "The Enterprise Graph: The Missing Layer in Your AI Stack", "https://wrk3.substack.com/p/the-enterprise-graph-the-missing"),
         ("Eightfold", "Eight Big Shifts Redefining Work Today", "https://wrk3.substack.com/p/eight-big-shifts-redefining-work"),
         ("Eightfold", "Rebuilding the People Function", "https://wrk3.substack.com/p/rebuilding-the-people-function"),
+        ("ServiceNow", "Seven Tips for Using Technology to Make Work Better", "https://workforcefuturist.substack.com/p/tips-for-making-work-better"),
+        ("Visier", "Don't Be Just Another Person With Data", "https://workforcefuturist.substack.com/p/making-better-organisational-decisions"),
     ]
     items = "".join(
         f'<li>{esc(partner)}: <a href="{esc(url)}">{esc(title)}</a></li>'
         for partner, title, url in articles
-    )
-    missing = (
-        "<li>ServiceNow: Seven Tips for Using Technology to Make Work Better. "
-        + tbd("Published URL was not in the Work3 archive snapshot of 15 Dec 2026. The title is not linked, so a slug is not guessed.")
-        + "</li><li>Visier: Don't Be Just Another Person With Data. "
-        + tbd("Published URL was not in the Work3 archive snapshot of 15 Dec 2026. The title is not linked, so a slug is not guessed.")
-        + "</li>"
     )
     body = f"""<section class="hero band-dark">
   <div class="wrap">
     <div class="rule" aria-hidden="true"></div>
     <h1>Partner with Work3</h1>
     <p class="lede">We work with a small number of organisations each year. A partnership is a few months of shared work on ideas that matter to our readers. If you want a banner, we are the wrong place.</p>
-    <p class="button-row"><a class="button" href="/contact/?topic=partnership">Start a conversation</a></p>
+    <p class="button-row"><a class="button" href="/contact/?topic=partnership">Start a conversation</a> <a class="button secondary" href="#partner-kit">Partner kit</a></p>
     {tbd("no media kit PDF exists. Download the media kit stays off the page as a file. It is not linked.")}
   </div>
 </section>
-<section class="section">
+<section class="section" id="partner-kit">
   <div class="wrap">
+    <h2>Partner kit</h2>
+    <p>Use this page as the working kit: audience, formats, editorial rules, and past partnership articles. A PDF media kit is not published yet.</p>
     <h2>Who is on the other end</h2>
     <p>29,873 subscribers worldwide. 43% of readers are in the US, followed by Europe and Asia. HR leaders, organisational designers, strategists, founders and technology decision-makers. (Figures from the Work3 media deck, Nov 2026.)</p>
     <ul class="proof">
@@ -829,7 +887,8 @@ def partners():
 <section class="section surface">
   <div class="wrap">
     <h2>Articles from past partnerships</h2>
-    <ul>{items}{missing}</ul>
+    <p>Past work includes Glean, Eightfold, ServiceNow, Visier and LinkedIn.</p>
+    <ul>{items}</ul>
     {confirm("each partner is happy to be named on the new site; logos need permission, so names are text until confirmed")}
     <h2>How we start</h2>
     {tbd("confirm these steps")}
@@ -868,6 +927,7 @@ def articles():
         f'<option value="{esc(name)}">{esc(name)}</option>' for name in TOPICS["topics"]
     )
     topic_filter = ""
+    topic_hubs = ""
     if TOPIC_OF:
         topic_filter = f"""<label>Topic
         <select id="filter-topic">
@@ -875,6 +935,10 @@ def articles():
           {topic_options}
         </select>
       </label>"""
+        hub_links = "".join(
+            f'<a href="/articles/?topic={quote(name)}">{esc(name)}</a>' for name in TOPICS["topics"]
+        )
+        topic_hubs = f'<nav class="topic-hubs" aria-label="Essay topics">{hub_links}</nav>'
     snapshot = ESSAYS.get("fetched_at") or "15 Dec 2026"
     try:
         snapshot_label = fmt_date(snapshot)
@@ -895,9 +959,10 @@ def articles():
   <div class="wrap">
     <h1>Essays</h1>
     <p class="narrow">Weekly essays, written to be argued with. {browse}</p>
-    {confirm("topic names come from the May 2026 relaunch post; Substack does not tag posts by topic, so Matteo or Builder must map posts to topics once, in a data file")}
-    {tbd("data/topics.json map is empty. Topic filters match nothing until slugs are assigned. Reading time is not shown: the archive gives a word count, not a reading time.")}
+    {confirm("topic names come from the May 2026 relaunch post; the slug map is an editorial proposal from titles and subtitles and still needs Matteo's approval")}
+    {tbd("Reading time is not shown: the archive gives a word count, not a reading time.")}
     {tbd("Posts before 2025, including the Workforce Futurist archive, are not imported.")}
+    {topic_hubs}
     <p class="source-note">Essay list is a snapshot from the Work3 Substack archive on {esc(snapshot_label)}.{esc(byline_note)}</p>
     <div class="filters">
       {topic_filter}
@@ -933,7 +998,7 @@ def articles():
 </section>"""
     return page(
         "Essays on the future of work | Work3",
-        "Work3's essays on AI, jobs, skills, ownership and careers, by Matteo Cellini and Andy Spence. Filter by author or start with the most read.",
+        "Work3's essays on AI, jobs, skills, ownership and careers, by Matteo Cellini and Andy Spence. Filter by topic or author, or start with the most read.",
         "articles",
         "articles",
         body,
@@ -944,12 +1009,11 @@ def video():
     body = f"""<section class="section">
   <div class="wrap">
     <h1>Video</h1>
-    <p>Short, opinionated pieces, and the occasional longer conversation.</p>
-    {tbd("confirm format and length")}
+    <p>Talks, interviews and longer conversations from Andy Spence and Matteo Cellini.</p>
     {tbd("Walt reported a video of that name planned for Wed 16 Dec. Matteo to confirm title, URL and publish time. No player is embedded.")}
     <h2>Talks on video</h2>
-    {video_button("oMHWoD5OOYU", "60 seconds at Next Learning 2025")}
-    {confirm("this is the right clip")}
+    {speaking_videos()}
+    <p><a href="{esc(ANDY_CHANNEL)}">Andy Spence on YouTube</a></p>
     <h2>Interviews</h2>
     <article class="video-entry" id="cosmico">
       <h3>Siamo OSSESSIONATI dal lavoro</h3>
@@ -967,19 +1031,16 @@ def video():
     video_ld = {
         "@context": "https://schema.org",
         "@graph": [
-            {
-                "@type": "VideoObject",
-                "name": "60 seconds at Next Learning 2025",
-                "description": "60 seconds at Next Learning 2025",
-                "embedUrl": "https://www.youtube-nocookie.com/embed/oMHWoD5OOYU",
-                "thumbnailUrl": "https://i.ytimg.com/vi/oMHWoD5OOYU/hqdefault.jpg",
-            },
+            youtube_ld(SPEAKER_REEL_ID, SPEAKER_REEL_TITLE, "Speaker reel from Next Learning 2025.", SPEAKER_REEL_URL, "2026-11-18"),
+            youtube_ld(EIGHTFOLD_ID, EIGHTFOLD_TITLE, EIGHTFOLD_TITLE, EIGHTFOLD_URL, "2025-08-05"),
+            youtube_ld(RESKILLING_ID, RESKILLING_TITLE, RESKILLING_TITLE, RESKILLING_URL, "2025-07-09"),
+            youtube_ld(WORK_MATTERS_ID, WORK_MATTERS_TITLE, WORK_MATTERS_TITLE, WORK_MATTERS_URL, "2026-06-22"),
             cosmico_video_ld(),
         ],
     }
     return page(
         "Work3 video: future of work in short films",
-        "Short videos and interviews from Work3 on AI, jobs and the future of work, by Matteo Cellini and Andy Spence. Watch here or on YouTube.",
+        "Talks and interviews from Andy Spence and Matteo Cellini on AI, jobs and the future of work. Watch here or on YouTube.",
         "video",
         "video",
         body,
@@ -1035,11 +1096,18 @@ def talks():
     {bullets(stages)}
     {confirm("dates from published pages")}
     {tbd("Public links for these stages were not in the brief, so the names are text only.")}
+    <h2>Talks on video</h2>
+    {speaking_videos()}
     <h2>Podcasts</h2>
     {tbd("Matteo to confirm whether the Workforce Futurist podcast is still active and whether Work3 has its own. The speaker-page URL was not copied into the brief, so it is not linked.")}
     <p>Matteo has been a guest on:</p>
     <ul>
       <li><a href="https://open.spotify.com/episode/2vx2vTMhXadsj0sGYbYrMu">Human Cloud, Ep. 82</a>, 6 February 2023.</li>
+    </ul>
+    <p>Andy has appeared on:</p>
+    <ul>
+      <li><a href="{esc(RESKILLING_URL)}">The Rethinking Work Show: Reskilling for the Age of AI</a></li>
+      <li><a href="{esc(WORK_MATTERS_URL)}">The Work Matters Podcast: AI Adoption Is Not the Goal. Work Redesign Is.</a></li>
     </ul>
     <h2>Interviews</h2>
     <article class="video-entry" id="cosmico">
@@ -1060,7 +1128,14 @@ def talks():
     <p><a class="button" href="/services/speaking/">Speaking</a></p>
   </div>
 </section>"""
-    talks_ld = {"@context": "https://schema.org", **cosmico_video_ld()}
+    talks_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            youtube_ld(SPEAKER_REEL_ID, SPEAKER_REEL_TITLE, "Speaker reel from Next Learning 2025.", SPEAKER_REEL_URL, "2026-11-18"),
+            youtube_ld(EIGHTFOLD_ID, EIGHTFOLD_TITLE, EIGHTFOLD_TITLE, EIGHTFOLD_URL, "2025-08-05"),
+            cosmico_video_ld(),
+        ],
+    }
     return page(
         "Talks, podcasts and live sessions | Work3",
         "Where to hear Matteo Cellini and Andy Spence: conference keynotes, podcasts, interviews and the monthly Work3 Brains Trust live conversation.",
@@ -1308,17 +1383,21 @@ def newsletter():
       </article>
       <article class="card">
         <h3>Futurist</h3>
-        <p>$8 per month or $80 per year. All essays, the round-up, Brains Trust invitations, the mega trends PDF report and future quarterly reports, early access to the tools we are building.</p>
+        <p class="plan-price">$8 per month or $80 per year</p>
+        <p>All essays, the round-up, Brains Trust invitations, the mega trends PDF report and future quarterly reports, early access to the tools we are building.</p>
+        <p><a class="button paid-subscribe" href="{esc(PAID_SUBSCRIBE)}&amp;utm_medium=newsletter&amp;utm_content=futurist-monthly">Subscribe monthly, $8</a></p>
+        <p><a class="button secondary paid-subscribe" href="{esc(PAID_SUBSCRIBE)}&amp;utm_medium=newsletter&amp;utm_content=futurist-yearly">Subscribe yearly, $80</a></p>
         {confirm("prices and benefits from the May 2026 post; check the live Substack plan page before launch")}
       </article>
       <article class="card">
         <h3>Founding Member</h3>
-        <p>$250 per year, limited to 100 people. Everything in Futurist, plus 1:1 time with Andy and Matteo and input on the roadmap.</p>
+        <p class="plan-price">$250 per year</p>
+        <p>Limited to 100 people. Everything in Futurist, plus 1:1 time with Andy and Matteo and input on the roadmap.</p>
+        <p><a class="button paid-subscribe" href="{esc(PAID_SUBSCRIBE)}&amp;utm_medium=newsletter&amp;utm_content=founding">Become a Founding Member</a></p>
         {confirm("still on sale and how many seats are left")}
       </article>
     </div>
-    {tbd("Builder to test the URL pattern that preselects a Substack plan. Paid plans are not linked to a guessed plan URL.")}
-    <p><a href="https://wrk3.substack.com/subscribe">Open the Substack subscribe page</a>. This link does not preselect a plan.</p>
+    <p><a class="paid-subscribe" href="{esc(PAID_SUBSCRIBE)}">Open the Substack subscribe page</a>. Choose the plan on Substack. These links do not preselect a plan.</p>
   </div>
 </section>
 <section class="section">
@@ -1347,11 +1426,62 @@ def newsletter():
 
 
 def privacy():
+    if umami_ready():
+        umami_now = "Umami is loaded on this site. It is cookieless and does not collect personal data."
+    else:
+        umami_now = "Umami is not loaded on this site yet, because no Umami website ID is configured."
+    if pixel_ready():
+        pixel_now = (
+            "The Meta pixel loads only after you choose Accept in the cookie banner. "
+            "You can change that choice later with Cookie settings in the footer."
+        )
+        cookie_now = "If you accept advertising cookies, we store that choice in your browser so we do not ask on every visit."
+    else:
+        pixel_now = "The Meta pixel is not loaded on this site yet, because no Meta pixel ID is configured."
+        cookie_now = "This site does not currently set analytics or advertising cookies, and Cookie settings stay hidden until the pixel is configured."
     body = f"""<section class="section">
-  <div class="wrap narrow">
+  <div class="wrap narrow privacy-policy">
     <h1>Privacy</h1>
-    {tbd("legal text. This is not the privacy policy. It needs: controller identity, what the enquiry form collects and that FormSubmit.co delivers it by email to hello@work3.ai, Substack as newsletter processor, Umami analytics (no cookies, no personal data), Meta pixel loaded only with consent, retention, contact hello@work3.ai. Matteo to provide the controller details or approve a standard template.")}
-    <p>Contact: <a href="mailto:hello@work3.ai">hello@work3.ai</a></p>
+    <p>This policy explains how Work3 handles personal data when you visit work3.ai, send an enquiry, or subscribe to the newsletter. Last updated 28 December 2026.</p>
+    <!-- Data controller: replace the names below with a legal entity if Matteo provides one. -->
+    <p class="controller-line"><strong>Data controller:</strong> Work3 / Matteo Cellini &amp; Andrew Spence<br>
+    Website: <a href="https://work3.ai/">work3.ai</a><br>
+    Contact: <a href="mailto:hello@work3.ai">hello@work3.ai</a></p>
+    {confirm("controller identity is a working line for Matteo to approve or replace with a legal entity name. No registered address was available.")}
+
+    <h2>Who we are</h2>
+    <p>Work3 is a weekly newsletter and research project run by Matteo Cellini and Andrew Spence. Every website enquiry goes to both of them at hello@work3.ai.</p>
+
+    <h2>What we collect</h2>
+    <h3>Enquiries</h3>
+    <p>The contact form asks for your name, work email, organisation (optional), enquiry type and message. You also confirm that Work3 can use these details to reply to you. We use FormSubmit.co to deliver the form by email to hello@work3.ai. FormSubmit processes the submission so it can reach that inbox. We use the details only to reply and to continue the conversation you started.</p>
+    <h3>Newsletter</h3>
+    <p>Subscribe forms on this site send you to Substack at wrk3.substack.com. Substack is the processor for newsletter signups, billing for paid plans, and the emails themselves. If you subscribe, Substack collects the email address and any details you give on its pages, under Substack's own terms and privacy policy.</p>
+    <h3>Analytics and advertising cookies</h3>
+    <p>{esc(umami_now)} When Umami is enabled, it is used to see which pages help readers. It does not use cookies and it does not collect personal data.</p>
+    <p>{esc(pixel_now)} When the Meta pixel is enabled, it is used to measure ads and loads only with your permission.</p>
+    <p>{esc(cookie_now)}</p>
+
+    <h2>Why we use the data</h2>
+    <ul>
+      <li>To reply to enquiries you send us.</li>
+      <li>To send the newsletter if you subscribe on Substack.</li>
+      <li>To understand, in aggregate, which pages are useful, if analytics is enabled.</li>
+      <li>To measure advertising, if you accept the Meta pixel.</li>
+    </ul>
+    <p>The legal bases are your consent (enquiry checkbox, newsletter signup, and advertising cookies) and our legitimate interest in answering you and running the site.</p>
+
+    <h2>Who we share it with</h2>
+    <p>We do not sell your data. We share it only with the processors named above: FormSubmit.co for enquiry delivery, Substack for the newsletter, Umami for cookieless analytics when configured, and Meta for the advertising pixel when you consent and the pixel is configured. Those services may process data outside your country. Their own policies apply to that processing.</p>
+
+    <h2>How long we keep it</h2>
+    <p>Enquiry emails are kept for as long as needed to handle the request and any follow-up, then deleted or archived when they are no longer needed. Newsletter data is kept by Substack for as long as you remain subscribed, or as their policy describes. Browser consent for the Meta pixel stays until you clear it or change Cookie settings.</p>
+
+    <h2>Your rights</h2>
+    <p>If GDPR applies to you, you can ask for access, correction, deletion, restriction, or a copy of your personal data, and you can object to certain processing. You can withdraw consent at any time. You can also complain to your local data protection authority. To exercise these rights, email <a href="mailto:hello@work3.ai">hello@work3.ai</a>. For newsletter data held by Substack, you can also use Substack's own account and unsubscribe tools.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy: <a href="mailto:hello@work3.ai">hello@work3.ai</a>.</p>
   </div>
 </section>"""
     return page(
@@ -1360,7 +1490,6 @@ def privacy():
         "privacy",
         "privacy",
         body,
-        robots="noindex",
     )
 
 
@@ -1380,6 +1509,60 @@ def thanks():
         body,
         robots="noindex",
         page_id="thanks",
+    )
+
+
+def join():
+    essays = [
+        ("Death of Entry Level Jobs", "https://wrk3.substack.com/p/death-of-entry-level-jobs"),
+        ("The AI Adoption Illusion", "https://wrk3.substack.com/p/the-ai-adoption-illusion"),
+        ("What Comes After the Job?", "https://wrk3.substack.com/p/what-comes-after-the-job"),
+        ("The Decentralised Workforce", "https://wrk3.substack.com/p/the-decentralised-workforce"),
+    ]
+    essay_html = "".join(
+        f'<li><a href="{esc(url)}">{esc(title)}</a></li>' for title, url in essays
+    )
+    body = f"""<section class="hero band-dark">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <h1>The future of work, minus the press release.</h1>
+    <p class="lede">Join nearly 30,000 HR, people and workforce leaders who read Work3. Weekly essays by Matteo Cellini and Andy Spence on AI, jobs, skills and ownership. Free. Unsubscribe whenever you like.</p>
+    {subscribe_form("Free. One email a week.", "join-hero", convert=True)}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>Who reads Work3</h2>
+    <p>29,873 subscribers worldwide. 43% of readers are in the US, followed by Europe and Asia. HR leaders, organisational designers, strategists, founders and technology decision-makers.</p>
+    <ul class="proof">
+      <li><p class="proof-value">29,873</p><p class="proof-label">subscribers</p></li>
+      <li><p class="proof-value">24%</p><p class="proof-label">open rate (last 6 months)</p></li>
+      <li><p class="proof-value">43%</p><p class="proof-label">of readers are in the US, followed by Europe and Asia</p></li>
+    </ul>
+  </div>
+</section>
+<section class="section band-dark chapter">
+  <div class="wrap">
+    <h2>Start with these essays</h2>
+    <ul>{essay_html}</ul>
+    {quotes_block()}
+  </div>
+</section>
+<section class="section band-dark chapter cta-band">
+  <div class="wrap">
+    <h2>One email a week. Mostly arguments.</h2>
+    {subscribe_form(form_id="join-end", convert=True)}
+  </div>
+</section>"""
+    return page(
+        "Join Work3: weekly essays on the future of work",
+        "Join nearly 30,000 HR, people and workforce leaders. Free weekly essays by Matteo Cellini and Andy Spence on AI, jobs, skills and ownership.",
+        "join",
+        "join",
+        body,
+        og_name="join",
+        page_id="join",
+        layout="landing",
     )
 
 
@@ -1426,6 +1609,7 @@ def render_og():
         "newsletter": ("One email a week about work, and why it keeps changing", "why it keeps changing"),
         "privacy": ("Privacy", "Privacy"),
         "thanks": ("Got it.", "Got it."),
+        "join": ("The future of work, minus the press release.", "minus the press release."),
         "not-found": ("This page left the building.", "left the building."),
     }
     out_dir = ROOT / "assets" / "og"
@@ -1512,12 +1696,13 @@ def sitemap():
         "about/",
         "contact/",
         "newsletter/",
+        "join/",
     ]
     urls = []
     for path in paths:
         loc = SITE + "/" + path
         urls.append(
-            f"  <url><loc>{loc}</loc><lastmod>2026-12-21</lastmod></url>"
+            f"  <url><loc>{loc}</loc><lastmod>2026-12-28</lastmod></url>"
         )
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -1550,14 +1735,26 @@ def check():
     problems = []
     if "hello@work3.co" in text or "work3.co" in text:
         problems.append("old work3.co address is still in the HTML")
-    if "REPLACE_WITH_UMAMI_WEBSITE_ID" not in text:
-        problems.append("Umami placeholder missing")
-    if 'src="https://cloud.umami.is/script.js"' in text:
-        problems.append("Umami script tag loads while the website ID is still a placeholder")
+    analytics = load_json("analytics.json")
+    umami_id = analytics.get("umamiWebsiteId") or ""
+    pixel_id = analytics.get("metaPixelId") or ""
     js = (ROOT / "assets" / "site.js").read_text(encoding="utf-8")
-    if "REPLACE_WITH_META_PIXEL_ID" not in js:
-        problems.append("Meta pixel placeholder missing")
-    if "1473589161254534" in js or "1473589161254534" in text:
+    analytics_blob = json.dumps(analytics)
+    if umami_id.startswith("REPLACE_WITH_"):
+        if umami_id not in text:
+            problems.append("Umami placeholder missing")
+        if 'src="https://cloud.umami.is/script.js"' in text:
+            problems.append("Umami script tag loads while the website ID is still a placeholder")
+    elif umami_id not in text:
+        problems.append("Umami website ID from analytics.json is missing in HTML")
+    if pixel_id.startswith("REPLACE_WITH_"):
+        if pixel_id not in js and pixel_id not in text:
+            problems.append("Meta pixel placeholder missing")
+        if "fbevents.js" in text:
+            problems.append("Meta pixel script tag loads while the pixel ID is still a placeholder")
+    elif pixel_id not in text and pixel_id not in js:
+        problems.append("Meta pixel ID from analytics.json is missing")
+    if "1473589161254534" in js or "1473589161254534" in text or "1473589161254534" in analytics_blob:
         problems.append("retired Meta pixel id is still present")
     if "https://formsubmit.co/hello@work3.ai" not in text:
         problems.append("FormSubmit action missing")
@@ -1595,6 +1792,7 @@ def check():
         "research/index.html",
         "consulting/index.html",
         "subscribe/index.html",
+        "join/index.html",
         "sitemap.xml",
         "robots.txt",
     ]
@@ -1646,6 +1844,7 @@ def main():
         "newsletter/index.html": newsletter(),
         "privacy/index.html": privacy(),
         "thanks/index.html": thanks(),
+        "join/index.html": join(),
         "404.html": missing(),
         "services/consulting.html": redirect("/services/advisory/", "Advisory"),
         "services/speaking.html": redirect("/services/speaking/", "Speaking"),

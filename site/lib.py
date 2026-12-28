@@ -8,6 +8,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://work3.ai"
 PLACEHOLDERS = []
+ANALYTICS = json.loads((ROOT / "site" / "data" / "analytics.json").read_text(encoding="utf-8"))
+UMAMI_WEBSITE_ID = ANALYTICS.get("umamiWebsiteId") or "REPLACE_WITH_UMAMI_WEBSITE_ID"
+META_PIXEL_ID = ANALYTICS.get("metaPixelId") or "REPLACE_WITH_META_PIXEL_ID"
+PAID_SUBSCRIBE = "https://wrk3.substack.com/subscribe?utm_source=work3-site"
+
+
+def is_placeholder_id(value):
+    return (not value) or str(value).startswith("REPLACE_WITH_")
+
+
+def umami_ready():
+    return not is_placeholder_id(UMAMI_WEBSITE_ID)
+
+
+def pixel_ready():
+    return not is_placeholder_id(META_PIXEL_ID)
 
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
@@ -83,13 +99,14 @@ def essay_card(post, topic=""):
     </article>"""
 
 
-def subscribe_form(micro=None, form_id="sub"):
+def subscribe_form(micro=None, form_id="sub", convert=False):
     note = ""
     if micro:
         note += f'<p class="micro" id="{form_id}-note">{esc(micro)}</p>'
     note += "<p class=\"micro\">You'll finish on Substack. Confirm from the email they send.</p>"
     described = f' aria-describedby="{form_id}-note"' if micro else ""
-    return f"""<form class="subscribe-form" action="https://wrk3.substack.com/subscribe" method="get" novalidate>
+    convert_attr = ' data-convert="1"' if convert else ""
+    return f"""<form class="subscribe-form" action="https://wrk3.substack.com/subscribe" method="get" novalidate{convert_attr}>
       <label class="sr-only" for="{form_id}-email">Email</label>
       <input id="{form_id}-email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required{described}>
       <button class="button" type="submit">Subscribe free</button>
@@ -148,14 +165,15 @@ def head(title, description, path, robots=None, og_name="home", json_ld=None):
   <link rel="preload" href="/assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/newsreader-latin-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css">
-  <!-- Umami Cloud, cookieless, no consent required.
-       Matteo has no Umami account yet. REPLACE_WITH_UMAMI_WEBSITE_ID is a placeholder.
-       The script below returns immediately while the ID still starts with REPLACE_WITH_,
-       so cloud.umami.is is not requested and no pageview is sent.
-       When the real website ID exists, replace only that string. The ID is not a secret. -->
+  <!-- Analytics IDs live in site/data/analytics.json. Rebuild after changing them.
+       Placeholder IDs that start with REPLACE_WITH_ never load Umami or the Meta pixel. -->
   <script>
+    window.WORK3_ANALYTICS = {{
+      umamiWebsiteId: "{esc(UMAMI_WEBSITE_ID)}",
+      metaPixelId: "{esc(META_PIXEL_ID)}"
+    }};
     (function () {{
-      var websiteId = "REPLACE_WITH_UMAMI_WEBSITE_ID";
+      var websiteId = window.WORK3_ANALYTICS.umamiWebsiteId;
       if (!websiteId || websiteId.indexOf("REPLACE_WITH_") === 0) return;
       var script = document.createElement("script");
       script.defer = true;
@@ -172,7 +190,15 @@ def current(key, active):
     return ' aria-current="page"' if key == active else ""
 
 
-def header(active):
+def header(active, layout="site"):
+    if layout == "landing":
+        return """<a class="skip" href="#main">Skip to content</a>
+<header class="site-header landing-header">
+  <div class="header-inner">
+    <a class="brand" href="/join/"><img src="/assets/work3-symbol-transparent.png" width="40" height="40" alt="Work3"></a>
+    <a class="landing-privacy" href="/privacy/">Privacy</a>
+  </div>
+</header>"""
     service_keys = {"services", "speaking", "workshops", "advisory", "research"}
     services_current = ' aria-current="page"' if active in service_keys else ""
     return f"""<a class="skip" href="#main">Skip to content</a>
@@ -204,10 +230,19 @@ def header(active):
 
 
 def cookie_banner():
-    return """<div class="cookie-banner" id="cookie-banner" hidden>
+    if not pixel_ready():
+        return ""
+    if umami_ready():
+        copy = (
+            "We use Umami, a cookieless analytics tool, to see which pages help readers. "
+            "With your permission we also load the Meta pixel to measure our ads."
+        )
+    else:
+        copy = "With your permission we load the Meta pixel to measure our ads."
+    return f"""<div class="cookie-banner" id="cookie-banner" hidden>
   <div class="cookie-inner" role="dialog" aria-labelledby="cookie-title">
     <h2 id="cookie-title" class="sr-only">Cookies</h2>
-    <p>We use Umami, a cookieless analytics tool, to see which pages help readers. With your permission we also load the Meta pixel to measure our ads.</p>
+    <p>{esc(copy)}</p>
     <div class="cookie-actions">
       <button type="button" class="button" id="cookie-accept">Accept</button>
       <button type="button" class="button secondary" id="cookie-reject">Reject</button>
@@ -219,13 +254,39 @@ def cookie_banner():
 
 
 _FOOTER = None
+_LANDING_FOOTER = None
 
 
-def footer():
-    global _FOOTER
+def footer(layout="site"):
+    global _FOOTER, _LANDING_FOOTER
+    if layout == "landing":
+        if _LANDING_FOOTER is None:
+            _LANDING_FOOTER = _landing_footer_html()
+        return _LANDING_FOOTER
     if _FOOTER is None:
         _FOOTER = _footer_html()
     return _FOOTER
+
+
+def cookie_settings_html():
+    if not pixel_ready():
+        return ""
+    return '<p><button type="button" class="link-button" id="cookie-settings">Cookie settings</button></p>'
+
+
+def _landing_footer_html():
+    return f"""<footer class="site-footer band-dark landing-footer">
+  <div class="wrap">
+    <p>Work3. Research and writing on work after jobs.</p>
+    <div class="footer-base">
+      <p><a href="/privacy/">Privacy</a> · <a href="mailto:hello@work3.ai">hello@work3.ai</a></p>
+      {cookie_settings_html()}
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>"""
 
 
 def _footer_html():
@@ -271,7 +332,7 @@ def _footer_html():
     {('<h2>Social</h2>' + social) if social else ''}
     <div class="footer-base">
       <p>Sponsored content is always labelled.</p>
-      <p><button type="button" class="link-button" id="cookie-settings">Cookie settings</button></p>
+      {cookie_settings_html()}
     </div>
   </div>
 </footer>
@@ -280,7 +341,7 @@ def _footer_html():
 </html>"""
 
 
-def page(title, description, path, active, body, robots=None, og_name=None, json_ld=None, page_id=None):
+def page(title, description, path, active, body, robots=None, og_name=None, json_ld=None, page_id=None, layout="site"):
     og_name = og_name or (path.strip("/") or "home").split("/")[-1] or "home"
     if path in {"", "index.html"}:
         og_name = "home"
@@ -288,10 +349,10 @@ def page(title, description, path, active, body, robots=None, og_name=None, json
     return (
         head(title, description, path, robots=robots, og_name=og_name, json_ld=json_ld)
         + f'\n<body data-page="{esc(pid)}">\n'
-        + header(active)
+        + header(active, layout=layout)
         + cookie_banner()
         + f'\n<main id="main">\n{body}\n</main>\n'
-        + footer()
+        + footer(layout=layout)
     )
 
 

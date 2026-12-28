@@ -1,0 +1,5 @@
+{
+  "note": "Single config point for analytics IDs. Leave the REPLACE_WITH_ values until a verified Umami website ID exists and Matteo confirms the Meta Pixel ID. Do not insert the live Work3 pixel until that confirmation: the build currently treats it as retired. After replacing a value, rebuild so every page picks it up.",
+  "umamiWebsiteId": "REPLACE_WITH_UMAMI_WEBSITE_ID",
+  "metaPixelId": "REPLACE_WITH_META_PIXEL_ID"
+}

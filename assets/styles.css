@@ -505,7 +505,24 @@ main > .section:first-child:not(.hero) h1 { max-width: 16ch; }
     radial-gradient(ellipse 55% 45% at 100% 0%, rgba(243, 16, 157, 0.18), transparent 62%),
     radial-gradient(ellipse 40% 35% at 0% 100%, rgba(255, 31, 79, 0.1), transparent 58%);
 }
+.landing-header .header-inner { justify-content: space-between; }
+.landing-privacy { margin-left: auto; color: var(--ink); font-weight: 600; text-decoration: none; }
+.landing-privacy:hover { color: var(--magenta-deep); }
+.landing-footer { padding-top: 36px; }
+.topic-hubs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 18px 0 28px; }
+.topic-hubs a {
+  display: block; background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+  padding: 16px 18px; color: var(--ink); text-decoration: none; font-weight: 600;
+}
+.topic-hubs a:hover, .topic-hubs a[aria-current="true"] { border-color: var(--magenta); color: var(--magenta-deep); }
+.video-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.video-grid .video-entry { max-width: none; }
+.plan-price { font-family: var(--display); font-size: 1.7rem; letter-spacing: -0.03em; margin: 0 0 0.6rem; }
+.privacy-policy h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-top: 2rem; }
+.privacy-policy h3 { font-size: 1.2rem; margin-top: 1.2rem; }
+.controller-line { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
 @media (max-width: 800px) {
+  .video-grid { grid-template-columns: 1fr; }
   .bento, .essay-editorial, .service-panel, .quote-support, .signup-row { grid-template-columns: 1fr; }
   .bento-tile:nth-child(n) { grid-column: auto; grid-row: auto; min-height: 0; }
   .service-panel:nth-child(even) .panel-copy { order: 0; }
