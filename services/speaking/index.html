@@ -29,14 +29,15 @@
   <link rel="preload" href="/assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/newsreader-latin-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css">
-  <!-- Umami Cloud, cookieless, no consent required.
-       Matteo has no Umami account yet. REPLACE_WITH_UMAMI_WEBSITE_ID is a placeholder.
-       The script below returns immediately while the ID still starts with REPLACE_WITH_,
-       so cloud.umami.is is not requested and no pageview is sent.
-       When the real website ID exists, replace only that string. The ID is not a secret. -->
+  <!-- Analytics IDs live in site/data/analytics.json. Rebuild after changing them.
+       Placeholder IDs that start with REPLACE_WITH_ never load Umami or the Meta pixel. -->
   <script>
+    window.WORK3_ANALYTICS = {
+      umamiWebsiteId: "REPLACE_WITH_UMAMI_WEBSITE_ID",
+      metaPixelId: "REPLACE_WITH_META_PIXEL_ID"
+    };
     (function () {
-      var websiteId = "REPLACE_WITH_UMAMI_WEBSITE_ID";
+      var websiteId = window.WORK3_ANALYTICS.umamiWebsiteId;
       if (!websiteId || websiteId.indexOf("REPLACE_WITH_") === 0) return;
       var script = document.createElement("script");
       script.defer = true;
@@ -45,7 +46,7 @@
       document.head.appendChild(script);
     })();
   </script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoObject", "name": "60 seconds at Next Learning 2025", "description": "60 seconds at Next Learning 2025", "embedUrl": "https://www.youtube-nocookie.com/embed/oMHWoD5OOYU", "thumbnailUrl": "https://i.ytimg.com/vi/oMHWoD5OOYU/hqdefault.jpg"}, {"@type": "VideoObject", "name": "Siamo OSSESSIONATI dal lavoro", "description": "Italian-language interview with Matteo Cellini on Cosmico's series Lavoro in corso, hosted by Paolo Gervasi. They discuss how AI changes delegation, opening company processes to freelancers, the Work3 newsletter, and Matteo's experience at Alkemy.", "thumbnailUrl": "https://i.ytimg.com/vi/x07Xb1z1BW8/maxresdefault.jpg", "embedUrl": "https://www.youtube-nocookie.com/embed/x07Xb1z1BW8", "contentUrl": "https://www.youtube.com/watch?v=x07Xb1z1BW8", "uploadDate": "2026-05-29", "inLanguage": "it"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoObject", "name": "Andy Spence | Future of Work Keynote Speaker | Next Learning 2025", "description": "Speaker reel from Next Learning 2025.", "thumbnailUrl": "https://i.ytimg.com/vi/a5PoJ1Hbc2o/hqdefault.jpg", "embedUrl": "https://www.youtube-nocookie.com/embed/a5PoJ1Hbc2o", "contentUrl": "https://www.youtube.com/watch?v=a5PoJ1Hbc2o", "uploadDate": "2026-11-18"}, {"@type": "VideoObject", "name": "Keynote: Rewriting the rules of work: Mega trends shaping the future of HR", "description": "Keynote: Rewriting the rules of work: Mega trends shaping the future of HR", "thumbnailUrl": "https://i.ytimg.com/vi/5NMTIYCQ55M/hqdefault.jpg", "embedUrl": "https://www.youtube-nocookie.com/embed/5NMTIYCQ55M", "contentUrl": "https://www.youtube.com/watch?v=5NMTIYCQ55M", "uploadDate": "2025-08-05"}, {"@type": "VideoObject", "name": "Reskilling for the Age of AI", "description": "Reskilling for the Age of AI", "thumbnailUrl": "https://i.ytimg.com/vi/oMHWoD5OOYU/hqdefault.jpg", "embedUrl": "https://www.youtube-nocookie.com/embed/oMHWoD5OOYU", "contentUrl": "https://www.youtube.com/watch?v=oMHWoD5OOYU", "uploadDate": "2025-07-09"}, {"@type": "VideoObject", "name": "AI Adoption Is Not the Goal. Work Redesign Is. | Andy Spence", "description": "AI Adoption Is Not the Goal. Work Redesign Is. | Andy Spence", "thumbnailUrl": "https://i.ytimg.com/vi/pcKObZS0jAE/hqdefault.jpg", "embedUrl": "https://www.youtube-nocookie.com/embed/pcKObZS0jAE", "contentUrl": "https://www.youtube.com/watch?v=pcKObZS0jAE", "uploadDate": "2026-06-22"}, {"@type": "VideoObject", "name": "Siamo OSSESSIONATI dal lavoro", "description": "Italian-language interview with Matteo Cellini on Cosmico's series Lavoro in corso, hosted by Paolo Gervasi. They discuss how AI changes delegation, opening company processes to freelancers, the Work3 newsletter, and Matteo's experience at Alkemy.", "thumbnailUrl": "https://i.ytimg.com/vi/x07Xb1z1BW8/maxresdefault.jpg", "embedUrl": "https://www.youtube-nocookie.com/embed/x07Xb1z1BW8", "contentUrl": "https://www.youtube.com/watch?v=x07Xb1z1BW8", "uploadDate": "2026-05-29", "inLanguage": "it"}]}</script>
 </head>
 <body data-page="speaking">
 <a class="skip" href="#main">Skip to content</a>
@@ -73,18 +74,7 @@
     <a class="button header-subscribe" href="/newsletter/">Subscribe</a>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>
-</header><div class="cookie-banner" id="cookie-banner" hidden>
-  <div class="cookie-inner" role="dialog" aria-labelledby="cookie-title">
-    <h2 id="cookie-title" class="sr-only">Cookies</h2>
-    <p>We use Umami, a cookieless analytics tool, to see which pages help readers. With your permission we also load the Meta pixel to measure our ads.</p>
-    <div class="cookie-actions">
-      <button type="button" class="button" id="cookie-accept">Accept</button>
-      <button type="button" class="button secondary" id="cookie-reject">Reject</button>
-      <a href="/privacy/">Privacy</a>
-    </div>
-  </div>
-</div>
-
+</header>
 <main id="main">
 <section class="hero band-dark">
   <div class="wrap">
@@ -103,11 +93,12 @@
         <h3>Andy Spence</h3>
         <figure class="portrait"><img src="/assets/portraits/andy.jpg" alt="Andy Spence" width="720" height="900"></figure>
         <p>Andy combines a master's in Cognitive Science and Artificial Intelligence with more than 20 years of helping organisations change how they work. He has 13 years of speaking experience across more than 20 countries. Expect a clear point of view, global data, real transformation stories and a dash of humour.</p>
-        <button type="button" class="lite-video" data-youtube-id="oMHWoD5OOYU" data-title="60 seconds at Next Learning 2025">
+        <button type="button" class="lite-video" data-youtube-id="a5PoJ1Hbc2o" data-title="Andy Spence | Future of Work Keynote Speaker | Next Learning 2025">
       <span class="play-mark" aria-hidden="true">Play</span>
-      <span class="sr-only">Play video: 60 seconds at Next Learning 2025. Loads YouTube only after this click.</span>
+      <span class="sr-only">Play video: Andy Spence | Future of Work Keynote Speaker | Next Learning 2025. Loads YouTube only after this click.</span>
     </button>
-        
+        <p class="essay-meta">Speaker reel, 1:07. <a href="https://www.youtube.com/watch?v=a5PoJ1Hbc2o">Watch on YouTube</a>. More talks are below.</p>
+        <p><a href="https://www.youtube.com/@andyspencefutureofwork">Andy Spence on YouTube</a></p>
       </article>
       <article class="card">
         <h3>Matteo Cellini</h3>
@@ -143,10 +134,26 @@
     <h3>Human + AI: Come farli funzionare insieme per sbloccare nuovi scenari ed opportunità nel futuro del lavoro</h3>
     <p>From hype to practice: trends, non-linear careers, and exponential and decentralised organisations. We Make Future 2024, BolognaFiere, 15 June 2024. <a href="https://www.wemakefuture.it/2024/relatori/">Speaker list</a>.</p>
     
+    <h2>Watch Andy on stage and in conversation</h2>
+    <div class="video-grid"><article class="video-entry"><h3>Andy Spence | Future of Work Keynote Speaker | Next Learning 2025</h3><p class="essay-meta">Speaker reel, 1:07. Next Learning 2025.</p><button type="button" class="lite-video" data-youtube-id="a5PoJ1Hbc2o" data-title="Andy Spence | Future of Work Keynote Speaker | Next Learning 2025">
+      <span class="play-mark" aria-hidden="true">Play</span>
+      <span class="sr-only">Play video: Andy Spence | Future of Work Keynote Speaker | Next Learning 2025. Loads YouTube only after this click.</span>
+    </button><p><a href="https://www.youtube.com/watch?v=a5PoJ1Hbc2o">Watch on YouTube</a></p></article><article class="video-entry"><h3>Keynote: Rewriting the rules of work: Mega trends shaping the future of HR</h3><p class="essay-meta">Eightfold keynote, 28:05.</p><button type="button" class="lite-video" data-youtube-id="5NMTIYCQ55M" data-title="Keynote: Rewriting the rules of work: Mega trends shaping the future of HR">
+      <span class="play-mark" aria-hidden="true">Play</span>
+      <span class="sr-only">Play video: Keynote: Rewriting the rules of work: Mega trends shaping the future of HR. Loads YouTube only after this click.</span>
+    </button><p><a href="https://www.youtube.com/watch?v=5NMTIYCQ55M">Watch on YouTube</a></p></article><article class="video-entry"><h3>Reskilling for the Age of AI</h3><p class="essay-meta">The Rethinking Work Show, 48:21.</p><button type="button" class="lite-video" data-youtube-id="oMHWoD5OOYU" data-title="Reskilling for the Age of AI">
+      <span class="play-mark" aria-hidden="true">Play</span>
+      <span class="sr-only">Play video: Reskilling for the Age of AI. Loads YouTube only after this click.</span>
+    </button><p><a href="https://www.youtube.com/watch?v=oMHWoD5OOYU">Watch on YouTube</a></p></article><article class="video-entry"><h3>AI Adoption Is Not the Goal. Work Redesign Is. | Andy Spence</h3><p class="essay-meta">The Work Matters Podcast, 36:15.</p><button type="button" class="lite-video" data-youtube-id="pcKObZS0jAE" data-title="AI Adoption Is Not the Goal. Work Redesign Is. | Andy Spence">
+      <span class="play-mark" aria-hidden="true">Play</span>
+      <span class="sr-only">Play video: AI Adoption Is Not the Goal. Work Redesign Is. | Andy Spence. Loads YouTube only after this click.</span>
+    </button><p><a href="https://www.youtube.com/watch?v=pcKObZS0jAE">Watch on YouTube</a></p></article></div>
     <h2>Podcasts and interviews</h2>
     <ul>
       <li><a href="https://open.spotify.com/episode/2vx2vTMhXadsj0sGYbYrMu">Human Cloud, Ep. 82: Matteo Cellini, CMO and Founder of Work 3</a>, 6 February 2023.</li>
       <li><a href="https://www.youtube.com/watch?v=x07Xb1z1BW8">Cosmico, Lavoro in corso: Siamo OSSESSIONATI dal lavoro</a>. Italian interview with Paolo Gervasi, 29 May 2026.</li>
+      <li><a href="https://www.youtube.com/watch?v=oMHWoD5OOYU">The Rethinking Work Show: Reskilling for the Age of AI</a>.</li>
+      <li><a href="https://www.youtube.com/watch?v=pcKObZS0jAE">The Work Matters Podcast: AI Adoption Is Not the Goal. Work Redesign Is.</a>.</li>
     </ul>
     
   </div>
@@ -231,7 +238,7 @@
     
     <div class="footer-base">
       <p>Sponsored content is always labelled.</p>
-      <p><button type="button" class="link-button" id="cookie-settings">Cookie settings</button></p>
+      
     </div>
   </div>
 </footer>

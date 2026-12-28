@@ -6,7 +6,7 @@
   <title>Privacy | Work3</title>
   <meta name="description" content="How Work3 handles your data when you subscribe, contact us or browse this site.">
   <link rel="canonical" href="https://work3.ai/privacy/">
-  <meta name="robots" content="noindex">
+  
   <meta property="og:site_name" content="Work3">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Privacy | Work3">
@@ -29,14 +29,15 @@
   <link rel="preload" href="/assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/newsreader-latin-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css">
-  <!-- Umami Cloud, cookieless, no consent required.
-       Matteo has no Umami account yet. REPLACE_WITH_UMAMI_WEBSITE_ID is a placeholder.
-       The script below returns immediately while the ID still starts with REPLACE_WITH_,
-       so cloud.umami.is is not requested and no pageview is sent.
-       When the real website ID exists, replace only that string. The ID is not a secret. -->
+  <!-- Analytics IDs live in site/data/analytics.json. Rebuild after changing them.
+       Placeholder IDs that start with REPLACE_WITH_ never load Umami or the Meta pixel. -->
   <script>
+    window.WORK3_ANALYTICS = {
+      umamiWebsiteId: "REPLACE_WITH_UMAMI_WEBSITE_ID",
+      metaPixelId: "REPLACE_WITH_META_PIXEL_ID"
+    };
     (function () {
-      var websiteId = "REPLACE_WITH_UMAMI_WEBSITE_ID";
+      var websiteId = window.WORK3_ANALYTICS.umamiWebsiteId;
       if (!websiteId || websiteId.indexOf("REPLACE_WITH_") === 0) return;
       var script = document.createElement("script");
       script.defer = true;
@@ -73,24 +74,51 @@
     <a class="button header-subscribe" href="/newsletter/">Subscribe</a>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>
-</header><div class="cookie-banner" id="cookie-banner" hidden>
-  <div class="cookie-inner" role="dialog" aria-labelledby="cookie-title">
-    <h2 id="cookie-title" class="sr-only">Cookies</h2>
-    <p>We use Umami, a cookieless analytics tool, to see which pages help readers. With your permission we also load the Meta pixel to measure our ads.</p>
-    <div class="cookie-actions">
-      <button type="button" class="button" id="cookie-accept">Accept</button>
-      <button type="button" class="button secondary" id="cookie-reject">Reject</button>
-      <a href="/privacy/">Privacy</a>
-    </div>
-  </div>
-</div>
-
+</header>
 <main id="main">
 <section class="section">
-  <div class="wrap narrow">
+  <div class="wrap narrow privacy-policy">
     <h1>Privacy</h1>
+    <p>This policy explains how Work3 handles personal data when you visit work3.ai, send an enquiry, or subscribe to the newsletter. Last updated 28 December 2026.</p>
+    <!-- Data controller: replace the names below with a legal entity if Matteo provides one. -->
+    <p class="controller-line"><strong>Data controller:</strong> Work3 / Matteo Cellini &amp; Andrew Spence<br>
+    Website: <a href="https://work3.ai/">work3.ai</a><br>
+    Contact: <a href="mailto:hello@work3.ai">hello@work3.ai</a></p>
     
-    <p>Contact: <a href="mailto:hello@work3.ai">hello@work3.ai</a></p>
+
+    <h2>Who we are</h2>
+    <p>Work3 is a weekly newsletter and research project run by Matteo Cellini and Andrew Spence. Every website enquiry goes to both of them at hello@work3.ai.</p>
+
+    <h2>What we collect</h2>
+    <h3>Enquiries</h3>
+    <p>The contact form asks for your name, work email, organisation (optional), enquiry type and message. You also confirm that Work3 can use these details to reply to you. We use FormSubmit.co to deliver the form by email to hello@work3.ai. FormSubmit processes the submission so it can reach that inbox. We use the details only to reply and to continue the conversation you started.</p>
+    <h3>Newsletter</h3>
+    <p>Subscribe forms on this site send you to Substack at wrk3.substack.com. Substack is the processor for newsletter signups, billing for paid plans, and the emails themselves. If you subscribe, Substack collects the email address and any details you give on its pages, under Substack's own terms and privacy policy.</p>
+    <h3>Analytics and advertising cookies</h3>
+    <p>Umami is not loaded on this site yet, because no Umami website ID is configured. When Umami is enabled, it is used to see which pages help readers. It does not use cookies and it does not collect personal data.</p>
+    <p>The Meta pixel is not loaded on this site yet, because no Meta pixel ID is configured. When the Meta pixel is enabled, it is used to measure ads and loads only with your permission.</p>
+    <p>This site does not currently set analytics or advertising cookies, and Cookie settings stay hidden until the pixel is configured.</p>
+
+    <h2>Why we use the data</h2>
+    <ul>
+      <li>To reply to enquiries you send us.</li>
+      <li>To send the newsletter if you subscribe on Substack.</li>
+      <li>To understand, in aggregate, which pages are useful, if analytics is enabled.</li>
+      <li>To measure advertising, if you accept the Meta pixel.</li>
+    </ul>
+    <p>The legal bases are your consent (enquiry checkbox, newsletter signup, and advertising cookies) and our legitimate interest in answering you and running the site.</p>
+
+    <h2>Who we share it with</h2>
+    <p>We do not sell your data. We share it only with the processors named above: FormSubmit.co for enquiry delivery, Substack for the newsletter, Umami for cookieless analytics when configured, and Meta for the advertising pixel when you consent and the pixel is configured. Those services may process data outside your country. Their own policies apply to that processing.</p>
+
+    <h2>How long we keep it</h2>
+    <p>Enquiry emails are kept for as long as needed to handle the request and any follow-up, then deleted or archived when they are no longer needed. Newsletter data is kept by Substack for as long as you remain subscribed, or as their policy describes. Browser consent for the Meta pixel stays until you clear it or change Cookie settings.</p>
+
+    <h2>Your rights</h2>
+    <p>If GDPR applies to you, you can ask for access, correction, deletion, restriction, or a copy of your personal data, and you can object to certain processing. You can withdraw consent at any time. You can also complain to your local data protection authority. To exercise these rights, email <a href="mailto:hello@work3.ai">hello@work3.ai</a>. For newsletter data held by Substack, you can also use Substack's own account and unsubscribe tools.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy: <a href="mailto:hello@work3.ai">hello@work3.ai</a>.</p>
   </div>
 </section>
 </main>
@@ -132,7 +160,7 @@
     
     <div class="footer-base">
       <p>Sponsored content is always labelled.</p>
-      <p><button type="button" class="link-button" id="cookie-settings">Cookie settings</button></p>
+      
     </div>
   </div>
 </footer>

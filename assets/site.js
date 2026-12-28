@@ -1,10 +1,10 @@
 (function () {
-  // Meta pixel. The ID is not known yet.
-  // Replace REPLACE_WITH_META_PIXEL_ID with the real pixel ID.
+  // Meta pixel ID comes from site/data/analytics.json via window.WORK3_ANALYTICS.
   // While the value still starts with REPLACE_WITH_, this file must not load
   // fbevents.js and must not call fbq, even after cookie consent.
   // Once a real ID is set, the pixel still loads only after Accept.
-  var META_PIXEL_ID = "REPLACE_WITH_META_PIXEL_ID";
+  var analytics = window.WORK3_ANALYTICS || {};
+  var META_PIXEL_ID = analytics.metaPixelId || "REPLACE_WITH_META_PIXEL_ID";
   var CONSENT_KEY = "work3-meta-consent";
 
   function pixelReady() {
@@ -57,9 +57,19 @@
     }
     if (pixelReady() && consent() === "accept" && meta) {
       loadMeta();
-      if (meta === "Lead") window.fbq("track", "Lead");
+      if (meta === "Lead" || meta === "CompleteRegistration") window.fbq("track", meta);
       else window.fbq("trackCustom", meta);
     }
+  }
+
+  function campaignParams(params) {
+    var incoming = new URLSearchParams(window.location.search);
+    incoming.forEach(function (value, key) {
+      if (key.indexOf("utm_") === 0) params.set(key, value);
+    });
+    if (incoming.get("fbclid")) params.set("fbclid", incoming.get("fbclid"));
+    if (!params.get("utm_source")) params.set("utm_source", "work3-site");
+    return params;
   }
 
   var banner = document.getElementById("cookie-banner");
@@ -160,17 +170,24 @@
         button.disabled = true;
         button.textContent = "Continuing...";
       }
-      var params = new URLSearchParams();
+      var params = campaignParams(new URLSearchParams());
       params.set("email", input.value.trim());
-      var incoming = new URLSearchParams(window.location.search);
-      incoming.forEach(function (value, key) {
-        if (key.indexOf("utm_") === 0) params.set(key, value);
-      });
-      if (!params.get("utm_source")) params.set("utm_source", "work3-site");
       track("subscribe_click", "Lead");
+      if (form.getAttribute("data-convert") === "1") {
+        track("join_subscribe", "CompleteRegistration");
+      }
       window.setTimeout(function () {
         window.location.assign("https://wrk3.substack.com/subscribe?" + params.toString());
       }, 180);
+    });
+  });
+
+  document.querySelectorAll("a.paid-subscribe").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var url = new URL(link.href);
+      campaignParams(url.searchParams);
+      link.href = url.toString();
+      track("paid_subscribe_click", "Lead");
     });
   });
 
@@ -285,6 +302,14 @@
         shown += 12;
         apply();
       });
+    }
+    var topicParam = new URLSearchParams(window.location.search).get("topic");
+    var topicSelect = document.getElementById("filter-topic");
+    if (topicParam && topicSelect) {
+      var match = Array.prototype.some.call(topicSelect.options, function (option) {
+        return option.value === topicParam;
+      });
+      if (match) topicSelect.value = topicParam;
     }
     apply();
   }

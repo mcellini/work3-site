@@ -1,9 +1,5 @@
 [
   {
-    "kind": "tbd",
-    "text": "topic slugs. These cards open the essays hub without a topic filter, because posts are not mapped to topics yet."
-  },
-  {
     "kind": "confirm",
     "text": "the published quote is longer; use the exact excerpt Matteo prefers"
   },
@@ -14,10 +10,6 @@
   {
     "kind": "tbd",
     "text": "X, Bluesky, Instagram and a YouTube channel URL are not confirmed. LinkedIn and Substack profiles for Matteo and Andy are on the About page."
-  },
-  {
-    "kind": "confirm",
-    "text": "this is the right clip"
   },
   {
     "kind": "confirm",
@@ -117,14 +109,6 @@
   },
   {
     "kind": "tbd",
-    "text": "Published URL was not in the Work3 archive snapshot of 15 Dec 2026. The title is not linked, so a slug is not guessed."
-  },
-  {
-    "kind": "tbd",
-    "text": "Published URL was not in the Work3 archive snapshot of 15 Dec 2026. The title is not linked, so a slug is not guessed."
-  },
-  {
-    "kind": "tbd",
     "text": "no media kit PDF exists. Download the media kit stays off the page as a file. It is not linked."
   },
   {
@@ -137,11 +121,11 @@
   },
   {
     "kind": "confirm",
-    "text": "topic names come from the May 2026 relaunch post; Substack does not tag posts by topic, so Matteo or Builder must map posts to topics once, in a data file"
+    "text": "topic names come from the May 2026 relaunch post; the slug map is an editorial proposal from titles and subtitles and still needs Matteo's approval"
   },
   {
     "kind": "tbd",
-    "text": "data/topics.json map is empty. Topic filters match nothing until slugs are assigned. Reading time is not shown: the archive gives a word count, not a reading time."
+    "text": "Reading time is not shown: the archive gives a word count, not a reading time."
   },
   {
     "kind": "tbd",
@@ -149,15 +133,7 @@
   },
   {
     "kind": "tbd",
-    "text": "confirm format and length"
-  },
-  {
-    "kind": "tbd",
     "text": "Walt reported a video of that name planned for Wed 16 Dec. Matteo to confirm title, URL and publish time. No player is embedded."
-  },
-  {
-    "kind": "confirm",
-    "text": "this is the right clip"
   },
   {
     "kind": "tbd",
@@ -260,10 +236,6 @@
     "text": "still on sale and how many seats are left"
   },
   {
-    "kind": "tbd",
-    "text": "Builder to test the URL pattern that preselects a Substack plan. Paid plans are not linked to a guessed plan URL."
-  },
-  {
     "kind": "confirm",
     "text": "free plan wording"
   },
@@ -272,7 +244,15 @@
     "text": "cadence. The how-often question stays off the page until the free-tier rhythm is settled."
   },
   {
-    "kind": "tbd",
-    "text": "legal text. This is not the privacy policy. It needs: controller identity, what the enquiry form collects and that FormSubmit.co delivers it by email to hello@work3.ai, Substack as newsletter processor, Umami analytics (no cookies, no personal data), Meta pixel loaded only with consent, retention, contact hello@work3.ai. Matteo to provide the controller details or approve a standard template."
+    "kind": "confirm",
+    "text": "controller identity is a working line for Matteo to approve or replace with a legal entity name. No registered address was available."
+  },
+  {
+    "kind": "confirm",
+    "text": "the published quote is longer; use the exact excerpt Matteo prefers"
+  },
+  {
+    "kind": "confirm",
+    "text": "permission to reuse each name on the site"
   }
 ]
